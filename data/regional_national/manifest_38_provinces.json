@@ -1,0 +1,394 @@
+{
+  "manifest_id": "arunika-regional-manifest-38-provinces-2021-2025",
+  "generated_at": "2026-12-27",
+  "total_provinces": 38,
+  "total_regencies": 514,
+  "expected_national_observations": 7710,
+  "new_phase3_provinces": 34,
+  "new_phase3_verified_observations": 6015,
+  "new_phase3_missing_observations": 0,
+  "unmatched_label_count": 0,
+  "benchmark_discrepancy_count": 0,
+  "provinces": [
+    {
+      "province_bps_code": "11",
+      "province_name": "Aceh",
+      "regency_count": 23,
+      "expected_observations": 345,
+      "verified_observations": 345,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_11_aceh_2021_2025.json"
+    },
+    {
+      "province_bps_code": "12",
+      "province_name": "Sumatera Utara",
+      "regency_count": 33,
+      "expected_observations": 495,
+      "verified_observations": 495,
+      "missing_observations": 0,
+      "status": "verified_phase2_pilot",
+      "file": "data/regional_pilot/regencies_12_sumut_2021_2025.json"
+    },
+    {
+      "province_bps_code": "13",
+      "province_name": "Sumatera Barat",
+      "regency_count": 19,
+      "expected_observations": 285,
+      "verified_observations": 285,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_13_sumatera_barat_2021_2025.json"
+    },
+    {
+      "province_bps_code": "14",
+      "province_name": "Riau",
+      "regency_count": 12,
+      "expected_observations": 180,
+      "verified_observations": 180,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_14_riau_2021_2025.json"
+    },
+    {
+      "province_bps_code": "15",
+      "province_name": "Jambi",
+      "regency_count": 11,
+      "expected_observations": 165,
+      "verified_observations": 165,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_15_jambi_2021_2025.json"
+    },
+    {
+      "province_bps_code": "16",
+      "province_name": "Sumatera Selatan",
+      "regency_count": 17,
+      "expected_observations": 255,
+      "verified_observations": 255,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_16_sumatera_selatan_2021_2025.json"
+    },
+    {
+      "province_bps_code": "17",
+      "province_name": "Bengkulu",
+      "regency_count": 10,
+      "expected_observations": 150,
+      "verified_observations": 150,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_17_bengkulu_2021_2025.json"
+    },
+    {
+      "province_bps_code": "18",
+      "province_name": "Lampung",
+      "regency_count": 15,
+      "expected_observations": 225,
+      "verified_observations": 225,
+      "missing_observations": 0,
+      "status": "verified_phase0_lampung",
+      "file": "web/public/data/lampung_insight_dataset.csv"
+    },
+    {
+      "province_bps_code": "19",
+      "province_name": "Kepulauan Bangka Belitung",
+      "regency_count": 7,
+      "expected_observations": 105,
+      "verified_observations": 105,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_19_kepulauan_bangka_belitung_2021_2025.json"
+    },
+    {
+      "province_bps_code": "21",
+      "province_name": "Kepulauan Riau",
+      "regency_count": 7,
+      "expected_observations": 105,
+      "verified_observations": 105,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_21_kepulauan_riau_2021_2025.json"
+    },
+    {
+      "province_bps_code": "31",
+      "province_name": "DKI Jakarta",
+      "regency_count": 6,
+      "expected_observations": 90,
+      "verified_observations": 90,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_31_dki_jakarta_2021_2025.json"
+    },
+    {
+      "province_bps_code": "32",
+      "province_name": "Jawa Barat",
+      "regency_count": 27,
+      "expected_observations": 405,
+      "verified_observations": 405,
+      "missing_observations": 0,
+      "status": "verified_phase2_pilot",
+      "file": "data/regional_pilot/regencies_32_jabar_2021_2025.json"
+    },
+    {
+      "province_bps_code": "33",
+      "province_name": "Jawa Tengah",
+      "regency_count": 35,
+      "expected_observations": 525,
+      "verified_observations": 525,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_33_jawa_tengah_2021_2025.json"
+    },
+    {
+      "province_bps_code": "34",
+      "province_name": "DI Yogyakarta",
+      "regency_count": 5,
+      "expected_observations": 75,
+      "verified_observations": 75,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_34_di_yogyakarta_2021_2025.json"
+    },
+    {
+      "province_bps_code": "35",
+      "province_name": "Jawa Timur",
+      "regency_count": 38,
+      "expected_observations": 570,
+      "verified_observations": 570,
+      "missing_observations": 0,
+      "status": "verified_phase2_pilot",
+      "file": "data/regional_pilot/regencies_35_jatim_2021_2025.json"
+    },
+    {
+      "province_bps_code": "36",
+      "province_name": "Banten",
+      "regency_count": 8,
+      "expected_observations": 120,
+      "verified_observations": 120,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_36_banten_2021_2025.json"
+    },
+    {
+      "province_bps_code": "51",
+      "province_name": "Bali",
+      "regency_count": 9,
+      "expected_observations": 135,
+      "verified_observations": 135,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_51_bali_2021_2025.json"
+    },
+    {
+      "province_bps_code": "52",
+      "province_name": "Nusa Tenggara Barat",
+      "regency_count": 10,
+      "expected_observations": 150,
+      "verified_observations": 150,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_52_nusa_tenggara_barat_2021_2025.json"
+    },
+    {
+      "province_bps_code": "53",
+      "province_name": "Nusa Tenggara Timur",
+      "regency_count": 22,
+      "expected_observations": 330,
+      "verified_observations": 330,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_53_nusa_tenggara_timur_2021_2025.json"
+    },
+    {
+      "province_bps_code": "61",
+      "province_name": "Kalimantan Barat",
+      "regency_count": 14,
+      "expected_observations": 210,
+      "verified_observations": 210,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_61_kalimantan_barat_2021_2025.json"
+    },
+    {
+      "province_bps_code": "62",
+      "province_name": "Kalimantan Tengah",
+      "regency_count": 14,
+      "expected_observations": 210,
+      "verified_observations": 210,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_62_kalimantan_tengah_2021_2025.json"
+    },
+    {
+      "province_bps_code": "63",
+      "province_name": "Kalimantan Selatan",
+      "regency_count": 13,
+      "expected_observations": 195,
+      "verified_observations": 195,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_63_kalimantan_selatan_2021_2025.json"
+    },
+    {
+      "province_bps_code": "64",
+      "province_name": "Kalimantan Timur",
+      "regency_count": 10,
+      "expected_observations": 150,
+      "verified_observations": 150,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_64_kalimantan_timur_2021_2025.json"
+    },
+    {
+      "province_bps_code": "65",
+      "province_name": "Kalimantan Utara",
+      "regency_count": 5,
+      "expected_observations": 75,
+      "verified_observations": 75,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_65_kalimantan_utara_2021_2025.json"
+    },
+    {
+      "province_bps_code": "71",
+      "province_name": "Sulawesi Utara",
+      "regency_count": 15,
+      "expected_observations": 225,
+      "verified_observations": 225,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_71_sulawesi_utara_2021_2025.json"
+    },
+    {
+      "province_bps_code": "72",
+      "province_name": "Sulawesi Tengah",
+      "regency_count": 13,
+      "expected_observations": 195,
+      "verified_observations": 195,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_72_sulawesi_tengah_2021_2025.json"
+    },
+    {
+      "province_bps_code": "73",
+      "province_name": "Sulawesi Selatan",
+      "regency_count": 24,
+      "expected_observations": 360,
+      "verified_observations": 360,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_73_sulawesi_selatan_2021_2025.json"
+    },
+    {
+      "province_bps_code": "74",
+      "province_name": "Sulawesi Tenggara",
+      "regency_count": 17,
+      "expected_observations": 255,
+      "verified_observations": 255,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_74_sulawesi_tenggara_2021_2025.json"
+    },
+    {
+      "province_bps_code": "75",
+      "province_name": "Gorontalo",
+      "regency_count": 6,
+      "expected_observations": 90,
+      "verified_observations": 90,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_75_gorontalo_2021_2025.json"
+    },
+    {
+      "province_bps_code": "76",
+      "province_name": "Sulawesi Barat",
+      "regency_count": 6,
+      "expected_observations": 90,
+      "verified_observations": 90,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_76_sulawesi_barat_2021_2025.json"
+    },
+    {
+      "province_bps_code": "81",
+      "province_name": "Maluku",
+      "regency_count": 11,
+      "expected_observations": 165,
+      "verified_observations": 165,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_81_maluku_2021_2025.json"
+    },
+    {
+      "province_bps_code": "82",
+      "province_name": "Maluku Utara",
+      "regency_count": 10,
+      "expected_observations": 150,
+      "verified_observations": 150,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_82_maluku_utara_2021_2025.json"
+    },
+    {
+      "province_bps_code": "91",
+      "province_name": "Papua Barat",
+      "regency_count": 7,
+      "expected_observations": 105,
+      "verified_observations": 105,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_91_papua_barat_2021_2025.json"
+    },
+    {
+      "province_bps_code": "92",
+      "province_name": "Papua Barat Daya",
+      "regency_count": 6,
+      "expected_observations": 90,
+      "verified_observations": 90,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_92_papua_barat_daya_2021_2025.json"
+    },
+    {
+      "province_bps_code": "94",
+      "province_name": "Papua",
+      "regency_count": 9,
+      "expected_observations": 135,
+      "verified_observations": 135,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_94_papua_2021_2025.json"
+    },
+    {
+      "province_bps_code": "95",
+      "province_name": "Papua Selatan",
+      "regency_count": 4,
+      "expected_observations": 60,
+      "verified_observations": 60,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_95_papua_selatan_2021_2025.json"
+    },
+    {
+      "province_bps_code": "96",
+      "province_name": "Papua Tengah",
+      "regency_count": 8,
+      "expected_observations": 120,
+      "verified_observations": 120,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_96_papua_tengah_2021_2025.json"
+    },
+    {
+      "province_bps_code": "97",
+      "province_name": "Papua Pegunungan",
+      "regency_count": 8,
+      "expected_observations": 120,
+      "verified_observations": 120,
+      "missing_observations": 0,
+      "status": "verified_phase3_national",
+      "file": "data/regional_national/regencies_97_papua_pegunungan_2021_2025.json"
+    }
+  ]
+}

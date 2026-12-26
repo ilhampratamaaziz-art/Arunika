@@ -1,0 +1,387 @@
+{
+  "generatedAt": "2026-12-27",
+  "totalProvinces": 38,
+  "totalRegencies": 514,
+  "provinces": [
+    {
+      "bpsCode": "11",
+      "name": "Aceh",
+      "kemendagriCode": "11",
+      "islandGroup": "Sumatera",
+      "regencyCount": 23,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "12",
+      "name": "Sumatera Utara",
+      "kemendagriCode": "12",
+      "islandGroup": "Sumatera",
+      "regencyCount": 33,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "13",
+      "name": "Sumatera Barat",
+      "kemendagriCode": "13",
+      "islandGroup": "Sumatera",
+      "regencyCount": 19,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "14",
+      "name": "Riau",
+      "kemendagriCode": "14",
+      "islandGroup": "Sumatera",
+      "regencyCount": 12,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "15",
+      "name": "Jambi",
+      "kemendagriCode": "15",
+      "islandGroup": "Sumatera",
+      "regencyCount": 11,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "16",
+      "name": "Sumatera Selatan",
+      "kemendagriCode": "16",
+      "islandGroup": "Sumatera",
+      "regencyCount": 17,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "17",
+      "name": "Bengkulu",
+      "kemendagriCode": "17",
+      "islandGroup": "Sumatera",
+      "regencyCount": 10,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "18",
+      "name": "Lampung",
+      "kemendagriCode": "18",
+      "islandGroup": "Sumatera",
+      "regencyCount": 15,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "19",
+      "name": "Kepulauan Bangka Belitung",
+      "kemendagriCode": "19",
+      "islandGroup": "Sumatera",
+      "regencyCount": 7,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "21",
+      "name": "Kepulauan Riau",
+      "kemendagriCode": "21",
+      "islandGroup": "Sumatera",
+      "regencyCount": 7,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "31",
+      "name": "DKI Jakarta",
+      "kemendagriCode": "31",
+      "islandGroup": "Jawa",
+      "regencyCount": 6,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "32",
+      "name": "Jawa Barat",
+      "kemendagriCode": "32",
+      "islandGroup": "Jawa",
+      "regencyCount": 27,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "33",
+      "name": "Jawa Tengah",
+      "kemendagriCode": "33",
+      "islandGroup": "Jawa",
+      "regencyCount": 35,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "34",
+      "name": "DI Yogyakarta",
+      "kemendagriCode": "34",
+      "islandGroup": "Jawa",
+      "regencyCount": 5,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "35",
+      "name": "Jawa Timur",
+      "kemendagriCode": "35",
+      "islandGroup": "Jawa",
+      "regencyCount": 38,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "36",
+      "name": "Banten",
+      "kemendagriCode": "36",
+      "islandGroup": "Jawa",
+      "regencyCount": 8,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "51",
+      "name": "Bali",
+      "kemendagriCode": "51",
+      "islandGroup": "Bali dan Nusa Tenggara",
+      "regencyCount": 9,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "52",
+      "name": "Nusa Tenggara Barat",
+      "kemendagriCode": "52",
+      "islandGroup": "Bali dan Nusa Tenggara",
+      "regencyCount": 10,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "53",
+      "name": "Nusa Tenggara Timur",
+      "kemendagriCode": "53",
+      "islandGroup": "Bali dan Nusa Tenggara",
+      "regencyCount": 22,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "61",
+      "name": "Kalimantan Barat",
+      "kemendagriCode": "61",
+      "islandGroup": "Kalimantan",
+      "regencyCount": 14,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "62",
+      "name": "Kalimantan Tengah",
+      "kemendagriCode": "62",
+      "islandGroup": "Kalimantan",
+      "regencyCount": 14,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "63",
+      "name": "Kalimantan Selatan",
+      "kemendagriCode": "63",
+      "islandGroup": "Kalimantan",
+      "regencyCount": 13,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "64",
+      "name": "Kalimantan Timur",
+      "kemendagriCode": "64",
+      "islandGroup": "Kalimantan",
+      "regencyCount": 10,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "65",
+      "name": "Kalimantan Utara",
+      "kemendagriCode": "65",
+      "islandGroup": "Kalimantan",
+      "regencyCount": 5,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "71",
+      "name": "Sulawesi Utara",
+      "kemendagriCode": "71",
+      "islandGroup": "Sulawesi",
+      "regencyCount": 15,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "72",
+      "name": "Sulawesi Tengah",
+      "kemendagriCode": "72",
+      "islandGroup": "Sulawesi",
+      "regencyCount": 13,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "73",
+      "name": "Sulawesi Selatan",
+      "kemendagriCode": "73",
+      "islandGroup": "Sulawesi",
+      "regencyCount": 24,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "74",
+      "name": "Sulawesi Tenggara",
+      "kemendagriCode": "74",
+      "islandGroup": "Sulawesi",
+      "regencyCount": 17,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "75",
+      "name": "Gorontalo",
+      "kemendagriCode": "75",
+      "islandGroup": "Sulawesi",
+      "regencyCount": 6,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "76",
+      "name": "Sulawesi Barat",
+      "kemendagriCode": "76",
+      "islandGroup": "Sulawesi",
+      "regencyCount": 6,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "81",
+      "name": "Maluku",
+      "kemendagriCode": "81",
+      "islandGroup": "Maluku",
+      "regencyCount": 11,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "82",
+      "name": "Maluku Utara",
+      "kemendagriCode": "82",
+      "islandGroup": "Maluku",
+      "regencyCount": 10,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": false,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "91",
+      "name": "Papua Barat",
+      "kemendagriCode": "92",
+      "islandGroup": "Papua",
+      "regencyCount": 7,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": true,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "92",
+      "name": "Papua Barat Daya",
+      "kemendagriCode": "96",
+      "islandGroup": "Papua",
+      "regencyCount": 6,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": true,
+      "isPapuaDob": true
+    },
+    {
+      "bpsCode": "94",
+      "name": "Papua",
+      "kemendagriCode": "91",
+      "islandGroup": "Papua",
+      "regencyCount": 9,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": true,
+      "isPapuaDob": false
+    },
+    {
+      "bpsCode": "95",
+      "name": "Papua Selatan",
+      "kemendagriCode": "93",
+      "islandGroup": "Papua",
+      "regencyCount": 4,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": true,
+      "isPapuaDob": true
+    },
+    {
+      "bpsCode": "96",
+      "name": "Papua Tengah",
+      "kemendagriCode": "94",
+      "islandGroup": "Papua",
+      "regencyCount": 8,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": true,
+      "isPapuaDob": true
+    },
+    {
+      "bpsCode": "97",
+      "name": "Papua Pegunungan",
+      "kemendagriCode": "95",
+      "islandGroup": "Papua",
+      "regencyCount": 8,
+      "hasVerifiedRegencyGeoJson": true,
+      "isPapuaRegion": true,
+      "isPapuaDob": true
+    }
+  ]
+}

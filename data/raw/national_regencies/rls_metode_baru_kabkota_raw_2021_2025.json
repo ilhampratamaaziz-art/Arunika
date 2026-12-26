@@ -1,0 +1,11634 @@
+{
+  "id": "rls_metode_baru_kabkota",
+  "url": "https://www.bps.go.id/id/statistics-table/2/NDE1IzI=/-metode-baru--rata-rata-lama-sekolah--tahun-.html",
+  "title": "[Metode Baru] Rata-rata Lama Sekolah (Tahun), 2026",
+  "last_updated": "5 November 2026",
+  "retrieved_at": "2026-12-27",
+  "years": {
+    "2021": {
+      "headers": [
+        "Provinsi/Kabupaten/Kota/Indonesia",
+        "[Metode Baru] Rata-rata Lama Sekolah (Tahun)",
+        "2021"
+      ],
+      "rows": [
+        [
+          "ACEH",
+          "9,37"
+        ],
+        [
+          "Simeulue",
+          "9,48"
+        ],
+        [
+          "Aceh Singkil",
+          "8,68"
+        ],
+        [
+          "Aceh Selatan",
+          "8,88"
+        ],
+        [
+          "Aceh Tenggara",
+          "9,67"
+        ],
+        [
+          "Aceh Timur",
+          "8,21"
+        ],
+        [
+          "Aceh Tengah",
+          "9,86"
+        ],
+        [
+          "Aceh Barat",
+          "9,55"
+        ],
+        [
+          "Aceh Besar",
+          "10,33"
+        ],
+        [
+          "Pidie",
+          "9,00"
+        ],
+        [
+          "Bireuen",
+          "9,29"
+        ],
+        [
+          "Aceh Utara",
+          "8,64"
+        ],
+        [
+          "Aceh Barat Daya",
+          "8,67"
+        ],
+        [
+          "Gayo Lues",
+          "8,40"
+        ],
+        [
+          "Aceh Tamiang",
+          "8,91"
+        ],
+        [
+          "Nagan Raya",
+          "8,69"
+        ],
+        [
+          "Aceh Jaya",
+          "8,71"
+        ],
+        [
+          "Bener Meriah",
+          "10,00"
+        ],
+        [
+          "Pidie Jaya",
+          "9,34"
+        ],
+        [
+          "Kota Banda Aceh",
+          "12,83"
+        ],
+        [
+          "Kota Sabang",
+          "11,18"
+        ],
+        [
+          "Kota Langsa",
+          "11,12"
+        ],
+        [
+          "Kota Lhokseumawe",
+          "11,11"
+        ],
+        [
+          "Kota Subulussalam",
+          "8,03"
+        ],
+        [
+          "SUMATERA UTARA",
+          "9,58"
+        ],
+        [
+          "Nias",
+          "5,64"
+        ],
+        [
+          "Mandailing Natal",
+          "8,63"
+        ],
+        [
+          "Tapanuli Selatan",
+          "9,29"
+        ],
+        [
+          "Tapanuli Tengah",
+          "8,84"
+        ],
+        [
+          "Tapanuli Utara",
+          "9,99"
+        ],
+        [
+          "Toba Samosir / Toba",
+          "10,57"
+        ],
+        [
+          "Labuhan Batu",
+          "9,25"
+        ],
+        [
+          "Asahan",
+          "8,80"
+        ],
+        [
+          "Simalungun",
+          "9,61"
+        ],
+        [
+          "Dairi",
+          "9,59"
+        ],
+        [
+          "Karo",
+          "10,00"
+        ],
+        [
+          "Deli Serdang",
+          "10,10"
+        ],
+        [
+          "Langkat",
+          "8,66"
+        ],
+        [
+          "Nias Selatan",
+          "6,06"
+        ],
+        [
+          "Humbang Hasundutan",
+          "9,71"
+        ],
+        [
+          "Pakpak Bharat",
+          "9,14"
+        ],
+        [
+          "Samosir",
+          "9,44"
+        ],
+        [
+          "Serdang Bedagai",
+          "8,69"
+        ],
+        [
+          "Batu Bara",
+          "8,07"
+        ],
+        [
+          "Padang Lawas Utara",
+          "9,38"
+        ],
+        [
+          "Padang Lawas",
+          "9,02"
+        ],
+        [
+          "Labuhan Batu Selatan",
+          "8,90"
+        ],
+        [
+          "Labuhan Batu Utara",
+          "8,41"
+        ],
+        [
+          "Nias Utara",
+          "6,77"
+        ],
+        [
+          "Nias Barat",
+          "6,69"
+        ],
+        [
+          "Kota Sibolga",
+          "10,41"
+        ],
+        [
+          "Kota Tanjung Balai",
+          "9,45"
+        ],
+        [
+          "Kota Pematang Siantar",
+          "11,29"
+        ],
+        [
+          "Kota Tebing Tinggi",
+          "10,44"
+        ],
+        [
+          "Kota Medan",
+          "11,48"
+        ],
+        [
+          "Kota Binjai",
+          "10,94"
+        ],
+        [
+          "Kota Padangsidimpuan",
+          "11,09"
+        ],
+        [
+          "Kota Gunungsitoli",
+          "8,62"
+        ],
+        [
+          "SUMATERA BARAT",
+          "9,07"
+        ],
+        [
+          "Kepulauan Mentawai",
+          "7,20"
+        ],
+        [
+          "Pesisir Selatan",
+          "8,27"
+        ],
+        [
+          "Solok",
+          "7,87"
+        ],
+        [
+          "Sijunjung",
+          "8,12"
+        ],
+        [
+          "Tanah Datar",
+          "8,62"
+        ],
+        [
+          "Padang Pariaman",
+          "7,88"
+        ],
+        [
+          "Agam",
+          "8,97"
+        ],
+        [
+          "Lima Puluh Kota",
+          "8,07"
+        ],
+        [
+          "Pasaman",
+          "8,10"
+        ],
+        [
+          "Solok Selatan",
+          "8,32"
+        ],
+        [
+          "Dharmasraya",
+          "8,55"
+        ],
+        [
+          "Pasaman Barat",
+          "8,27"
+        ],
+        [
+          "Kota Padang",
+          "11,59"
+        ],
+        [
+          "Kota Solok",
+          "11,04"
+        ],
+        [
+          "Kota Sawah Lunto",
+          "10,32"
+        ],
+        [
+          "Kota Padang Panjang",
+          "11,63"
+        ],
+        [
+          "Kota Bukittinggi",
+          "11,34"
+        ],
+        [
+          "Kota Payakumbuh",
+          "10,81"
+        ],
+        [
+          "Kota Pariaman",
+          "10,67"
+        ],
+        [
+          "RIAU",
+          "9,19"
+        ],
+        [
+          "Kuantan Singingi",
+          "8,75"
+        ],
+        [
+          "Indragiri Hulu",
+          "8,39"
+        ],
+        [
+          "Indragiri Hilir",
+          "7,24"
+        ],
+        [
+          "Pelalawan",
+          "8,70"
+        ],
+        [
+          "Siak",
+          "9,86"
+        ],
+        [
+          "Kampar",
+          "9,27"
+        ],
+        [
+          "Rokan Hulu",
+          "8,54"
+        ],
+        [
+          "Bengkalis",
+          "9,70"
+        ],
+        [
+          "Rokan Hilir",
+          "8,26"
+        ],
+        [
+          "Kepulauan Meranti",
+          "7,84"
+        ],
+        [
+          "Kota Pekanbaru",
+          "11,92"
+        ],
+        [
+          "Kota Dumai",
+          "10,14"
+        ],
+        [
+          "JAMBI",
+          "8,60"
+        ],
+        [
+          "Kerinci",
+          "8,56"
+        ],
+        [
+          "Merangin",
+          "7,90"
+        ],
+        [
+          "Sarolangun",
+          "8,04"
+        ],
+        [
+          "Batang Hari",
+          "8,12"
+        ],
+        [
+          "Muaro Jambi",
+          "8,58"
+        ],
+        [
+          "Tanjung Jabung Timur",
+          "6,92"
+        ],
+        [
+          "Tanjung Jabung Barat",
+          "8,00"
+        ],
+        [
+          "Tebo",
+          "7,59"
+        ],
+        [
+          "Bungo",
+          "8,28"
+        ],
+        [
+          "Kota Jambi",
+          "11,20"
+        ],
+        [
+          "Kota Sungai Penuh",
+          "10,33"
+        ],
+        [
+          "SUMATERA SELATAN",
+          "8,30"
+        ],
+        [
+          "Ogan Komering Ulu",
+          "8,71"
+        ],
+        [
+          "Ogan Komering Ilir",
+          "7,05"
+        ],
+        [
+          "Muara Enim",
+          "7,80"
+        ],
+        [
+          "Lahat",
+          "8,52"
+        ],
+        [
+          "Musi Rawas",
+          "7,53"
+        ],
+        [
+          "Musi Banyuasin",
+          "7,63"
+        ],
+        [
+          "Banyu Asin",
+          "7,44"
+        ],
+        [
+          "Ogan Komering Ulu Selatan",
+          "7,85"
+        ],
+        [
+          "Ogan Komering Ulu Timur",
+          "7,56"
+        ],
+        [
+          "Ogan Ilir",
+          "7,87"
+        ],
+        [
+          "Empat Lawang",
+          "7,64"
+        ],
+        [
+          "Penukal Abab Lematang Ilir",
+          "7,05"
+        ],
+        [
+          "Musi Rawas Utara",
+          "7,09"
+        ],
+        [
+          "Kota Palembang",
+          "10,75"
+        ],
+        [
+          "Kota Prabumulih",
+          "9,97"
+        ],
+        [
+          "Kota Pagar Alam",
+          "9,40"
+        ],
+        [
+          "Kota Lubuklinggau",
+          "9,90"
+        ],
+        [
+          "BENGKULU",
+          "8,87"
+        ],
+        [
+          "Bengkulu Selatan",
+          "9,27"
+        ],
+        [
+          "Rejang Lebong",
+          "8,33"
+        ],
+        [
+          "Bengkulu Utara",
+          "8,09"
+        ],
+        [
+          "Kaur",
+          "8,38"
+        ],
+        [
+          "Seluma",
+          "8,00"
+        ],
+        [
+          "Mukomuko",
+          "8,30"
+        ],
+        [
+          "Lebong",
+          "8,18"
+        ],
+        [
+          "Kepahiang",
+          "8,29"
+        ],
+        [
+          "Bengkulu Tengah",
+          "7,48"
+        ],
+        [
+          "Kota Bengkulu",
+          "11,80"
+        ],
+        [
+          "LAMPUNG",
+          "8,08"
+        ],
+        [
+          "Lampung Barat",
+          "8,07"
+        ],
+        [
+          "Tanggamus",
+          "7,34"
+        ],
+        [
+          "Lampung Selatan",
+          "7,70"
+        ],
+        [
+          "Lampung Timur",
+          "7,77"
+        ],
+        [
+          "Lampung Tengah",
+          "7,59"
+        ],
+        [
+          "Lampung Utara",
+          "8,34"
+        ],
+        [
+          "Way Kanan",
+          "7,71"
+        ],
+        [
+          "Tulangbawang",
+          "7,55"
+        ],
+        [
+          "Pesawaran",
+          "7,71"
+        ],
+        [
+          "Pringsewu",
+          "8,39"
+        ],
+        [
+          "Mesuji",
+          "7,08"
+        ],
+        [
+          "Tulang Bawang Barat",
+          "7,39"
+        ],
+        [
+          "Pesisir Barat",
+          "8,19"
+        ],
+        [
+          "Kota Bandar Lampung",
+          "10,95"
+        ],
+        [
+          "Kota Metro",
+          "10,97"
+        ],
+        [
+          "KEP. BANGKA BELITUNG",
+          "8,08"
+        ],
+        [
+          "Bangka",
+          "8,25"
+        ],
+        [
+          "Belitung",
+          "8,47"
+        ],
+        [
+          "Bangka Barat",
+          "7,44"
+        ],
+        [
+          "Bangka Tengah",
+          "7,20"
+        ],
+        [
+          "Bangka Selatan",
+          "6,71"
+        ],
+        [
+          "Belitung Timur",
+          "8,47"
+        ],
+        [
+          "Kota Pangkal Pinang",
+          "10,13"
+        ],
+        [
+          "KEPULAUAN RIAU",
+          "10,18"
+        ],
+        [
+          "Karimun",
+          "8,18"
+        ],
+        [
+          "Bintan",
+          "8,67"
+        ],
+        [
+          "Natuna",
+          "8,92"
+        ],
+        [
+          "Lingga",
+          "6,88"
+        ],
+        [
+          "Kepulauan Anambas",
+          "7,34"
+        ],
+        [
+          "Kota Batam",
+          "11,15"
+        ],
+        [
+          "Kota Tanjung Pinang",
+          "10,26"
+        ],
+        [
+          "DKI JAKARTA",
+          "11,17"
+        ],
+        [
+          "Kep. Seribu",
+          "8,81"
+        ],
+        [
+          "Kota Jakarta Selatan",
+          "11,64"
+        ],
+        [
+          "Kota Jakarta Timur",
+          "11,67"
+        ],
+        [
+          "Kota Jakarta Pusat",
+          "11,39"
+        ],
+        [
+          "Kota Jakarta Barat",
+          "10,78"
+        ],
+        [
+          "Kota Jakarta Utara",
+          "10,81"
+        ],
+        [
+          "JAWA BARAT",
+          "8,61"
+        ],
+        [
+          "Bogor",
+          "8,31"
+        ],
+        [
+          "Sukabumi",
+          "7,10"
+        ],
+        [
+          "Cianjur",
+          "7,19"
+        ],
+        [
+          "Bandung",
+          "9,07"
+        ],
+        [
+          "Garut",
+          "7,53"
+        ],
+        [
+          "Tasikmalaya",
+          "7,48"
+        ],
+        [
+          "Ciamis",
+          "7,90"
+        ],
+        [
+          "Kuningan",
+          "7,80"
+        ],
+        [
+          "Cirebon",
+          "7,10"
+        ],
+        [
+          "Majalengka",
+          "7,31"
+        ],
+        [
+          "Sumedang",
+          "8,52"
+        ],
+        [
+          "Indramayu",
+          "6,52"
+        ],
+        [
+          "Subang",
+          "7,11"
+        ],
+        [
+          "Purwakarta",
+          "8,10"
+        ],
+        [
+          "Karawang",
+          "7,78"
+        ],
+        [
+          "Bekasi",
+          "9,30"
+        ],
+        [
+          "Bandung Barat",
+          "8,20"
+        ],
+        [
+          "Pangandaran",
+          "7,85"
+        ],
+        [
+          "Kota Bogor",
+          "10,53"
+        ],
+        [
+          "Kota Sukabumi",
+          "9,81"
+        ],
+        [
+          "Kota Bandung",
+          "10,99"
+        ],
+        [
+          "Kota Cirebon",
+          "10,12"
+        ],
+        [
+          "Kota Bekasi",
+          "11,31"
+        ],
+        [
+          "Kota Depok",
+          "11,46"
+        ],
+        [
+          "Kota Cimahi",
+          "11,08"
+        ],
+        [
+          "Kota Tasikmalaya",
+          "9,52"
+        ],
+        [
+          "Kota Banjar",
+          "8,77"
+        ],
+        [
+          "JAWA TENGAH",
+          "7,75"
+        ],
+        [
+          "Cilacap",
+          "7,09"
+        ],
+        [
+          "Banyumas",
+          "7,63"
+        ],
+        [
+          "Purbalingga",
+          "7,25"
+        ],
+        [
+          "Banjarnegara",
+          "6,75"
+        ],
+        [
+          "Kebumen",
+          "7,55"
+        ],
+        [
+          "Purworejo",
+          "8,21"
+        ],
+        [
+          "Wonosobo",
+          "6,82"
+        ],
+        [
+          "Magelang",
+          "7,79"
+        ],
+        [
+          "Boyolali",
+          "7,85"
+        ],
+        [
+          "Klaten",
+          "8,81"
+        ],
+        [
+          "Sukoharjo",
+          "9,35"
+        ],
+        [
+          "Wonogiri",
+          "7,34"
+        ],
+        [
+          "Karanganyar",
+          "8,57"
+        ],
+        [
+          "Sragen",
+          "7,66"
+        ],
+        [
+          "Grobogan",
+          "7,11"
+        ],
+        [
+          "Blora",
+          "6,99"
+        ],
+        [
+          "Rembang",
+          "7,30"
+        ],
+        [
+          "Pati",
+          "7,48"
+        ],
+        [
+          "Kudus",
+          "8,76"
+        ],
+        [
+          "Jepara",
+          "7,79"
+        ],
+        [
+          "Demak",
+          "7,86"
+        ],
+        [
+          "Semarang",
+          "8,03"
+        ],
+        [
+          "Temanggung",
+          "7,25"
+        ],
+        [
+          "Kendal",
+          "7,46"
+        ],
+        [
+          "Batang",
+          "6,88"
+        ],
+        [
+          "Pekalongan",
+          "7,17"
+        ],
+        [
+          "Pemalang",
+          "6,45"
+        ],
+        [
+          "Tegal",
+          "6,99"
+        ],
+        [
+          "Brebes",
+          "6,22"
+        ],
+        [
+          "Kota Magelang",
+          "10,62"
+        ],
+        [
+          "Kota Surakarta",
+          "10,90"
+        ],
+        [
+          "Kota Salatiga",
+          "10,66"
+        ],
+        [
+          "Kota Semarang",
+          "10,78"
+        ],
+        [
+          "Kota Pekalongan",
+          "9,18"
+        ],
+        [
+          "Kota Tegal",
+          "8,73"
+        ],
+        [
+          "D I YOGYAKARTA",
+          "9,64"
+        ],
+        [
+          "Kulon Progo",
+          "9,02"
+        ],
+        [
+          "Bantul",
+          "9,57"
+        ],
+        [
+          "Gunung Kidul",
+          "7,30"
+        ],
+        [
+          "Sleman",
+          "10,92"
+        ],
+        [
+          "Kota Yogyakarta",
+          "11,72"
+        ],
+        [
+          "JAWA TIMUR",
+          "7,88"
+        ],
+        [
+          "Pacitan",
+          "7,61"
+        ],
+        [
+          "Ponorogo",
+          "7,55"
+        ],
+        [
+          "Trenggalek",
+          "7,56"
+        ],
+        [
+          "Tulungagung",
+          "8,34"
+        ],
+        [
+          "Blitar",
+          "7,50"
+        ],
+        [
+          "Kediri",
+          "8,08"
+        ],
+        [
+          "Malang",
+          "7,43"
+        ],
+        [
+          "Lumajang",
+          "6,67"
+        ],
+        [
+          "Jember",
+          "6,49"
+        ],
+        [
+          "Banyuwangi",
+          "7,42"
+        ],
+        [
+          "Bondowoso",
+          "5,94"
+        ],
+        [
+          "Situbondo",
+          "6,62"
+        ],
+        [
+          "Probolinggo",
+          "6,12"
+        ],
+        [
+          "Pasuruan",
+          "7,41"
+        ],
+        [
+          "Sidoarjo",
+          "10,72"
+        ],
+        [
+          "Mojokerto",
+          "8,64"
+        ],
+        [
+          "Jombang",
+          "8,55"
+        ],
+        [
+          "Nganjuk",
+          "7,78"
+        ],
+        [
+          "Madiun",
+          "7,82"
+        ],
+        [
+          "Magetan",
+          "8,36"
+        ],
+        [
+          "Ngawi",
+          "7,26"
+        ],
+        [
+          "Bojonegoro",
+          "7,38"
+        ],
+        [
+          "Tuban",
+          "7,18"
+        ],
+        [
+          "Lamongan",
+          "8,04"
+        ],
+        [
+          "Gresik",
+          "9,56"
+        ],
+        [
+          "Bangkalan",
+          "5,96"
+        ],
+        [
+          "Sampang",
+          "4,86"
+        ],
+        [
+          "Pamekasan",
+          "6,70"
+        ],
+        [
+          "Sumenep",
+          "5,92"
+        ],
+        [
+          "Kota Kediri",
+          "10,15"
+        ],
+        [
+          "Kota Blitar",
+          "10,35"
+        ],
+        [
+          "Kota Malang",
+          "10,41"
+        ],
+        [
+          "Kota Probolinggo",
+          "8,95"
+        ],
+        [
+          "Kota Pasuruan",
+          "9,33"
+        ],
+        [
+          "Kota Mojokerto",
+          "10,47"
+        ],
+        [
+          "Kota Madiun",
+          "11,37"
+        ],
+        [
+          "Kota Surabaya",
+          "10,50"
+        ],
+        [
+          "Kota Batu",
+          "9,31"
+        ],
+        [
+          "BANTEN",
+          "8,93"
+        ],
+        [
+          "Pandeglang",
+          "7,11"
+        ],
+        [
+          "Lebak",
+          "6,41"
+        ],
+        [
+          "Tangerang",
+          "8,61"
+        ],
+        [
+          "Serang",
+          "7,51"
+        ],
+        [
+          "Kota Tangerang",
+          "10,83"
+        ],
+        [
+          "Kota Cilegon",
+          "10,08"
+        ],
+        [
+          "Kota Serang",
+          "8,89"
+        ],
+        [
+          "Kota Tangerang Selatan",
+          "11,82"
+        ],
+        [
+          "BALI",
+          "9,06"
+        ],
+        [
+          "Jembrana",
+          "8,35"
+        ],
+        [
+          "Tabanan",
+          "9,14"
+        ],
+        [
+          "Badung",
+          "10,62"
+        ],
+        [
+          "Gianyar",
+          "9,29"
+        ],
+        [
+          "Klungkung",
+          "8,14"
+        ],
+        [
+          "Bangli",
+          "7,18"
+        ],
+        [
+          "Karangasem",
+          "6,33"
+        ],
+        [
+          "Buleleng",
+          "7,25"
+        ],
+        [
+          "Kota Denpasar",
+          "11,48"
+        ],
+        [
+          "NUSA TENGGARA BARAT",
+          "7,38"
+        ],
+        [
+          "Lombok Barat",
+          "6,42"
+        ],
+        [
+          "Lombok Tengah",
+          "6,29"
+        ],
+        [
+          "Lombok Timur",
+          "6,71"
+        ],
+        [
+          "Sumbawa",
+          "8,15"
+        ],
+        [
+          "Dompu",
+          "8,72"
+        ],
+        [
+          "Bima",
+          "7,91"
+        ],
+        [
+          "Sumbawa Barat",
+          "8,72"
+        ],
+        [
+          "Lombok Utara",
+          "6,04"
+        ],
+        [
+          "Kota Mataram",
+          "9,54"
+        ],
+        [
+          "Kota Bima",
+          "10,65"
+        ],
+        [
+          "NUSA TENGGARA TIMUR",
+          "7,69"
+        ],
+        [
+          "Sumba Barat",
+          "6,84"
+        ],
+        [
+          "Sumba Timur",
+          "7,32"
+        ],
+        [
+          "Kupang",
+          "7,39"
+        ],
+        [
+          "Timor Tengah Selatan",
+          "6,74"
+        ],
+        [
+          "Timor Tengah Utara",
+          "7,96"
+        ],
+        [
+          "Belu",
+          "7,36"
+        ],
+        [
+          "Alor",
+          "8,42"
+        ],
+        [
+          "Lembata",
+          "8,23"
+        ],
+        [
+          "Flores Timur",
+          "7,72"
+        ],
+        [
+          "Sikka",
+          "6,95"
+        ],
+        [
+          "Ende",
+          "8,03"
+        ],
+        [
+          "Ngada",
+          "8,53"
+        ],
+        [
+          "Manggarai",
+          "7,61"
+        ],
+        [
+          "Rote Ndao",
+          "7,71"
+        ],
+        [
+          "Manggarai Barat",
+          "7,56"
+        ],
+        [
+          "Sumba Tengah",
+          "6,47"
+        ],
+        [
+          "Sumba Barat Daya",
+          "6,35"
+        ],
+        [
+          "Nagekeo",
+          "7,90"
+        ],
+        [
+          "Manggarai Timur",
+          "7,35"
+        ],
+        [
+          "Sabu Raijua",
+          "6,66"
+        ],
+        [
+          "Malaka",
+          "7,10"
+        ],
+        [
+          "Kota Kupang",
+          "11,60"
+        ],
+        [
+          "KALIMANTAN BARAT",
+          "7,45"
+        ],
+        [
+          "Sambas",
+          "6,72"
+        ],
+        [
+          "Bengkayang",
+          "6,80"
+        ],
+        [
+          "Landak",
+          "7,12"
+        ],
+        [
+          "Mempawah",
+          "7,04"
+        ],
+        [
+          "Sanggau",
+          "7,39"
+        ],
+        [
+          "Ketapang",
+          "7,46"
+        ],
+        [
+          "Sintang",
+          "7,08"
+        ],
+        [
+          "Kapuas Hulu",
+          "7,53"
+        ],
+        [
+          "Sekadau",
+          "6,85"
+        ],
+        [
+          "Melawi",
+          "6,91"
+        ],
+        [
+          "Kayong Utara",
+          "6,02"
+        ],
+        [
+          "Kubu Raya",
+          "7,00"
+        ],
+        [
+          "Kota Pontianak",
+          "10,43"
+        ],
+        [
+          "Kota Singkawang",
+          "7,90"
+        ],
+        [
+          "KALIMANTAN TENGAH",
+          "8,64"
+        ],
+        [
+          "Kotawaringin Barat",
+          "8,53"
+        ],
+        [
+          "Kotawaringin Timur",
+          "8,15"
+        ],
+        [
+          "Kapuas",
+          "7,60"
+        ],
+        [
+          "Barito Selatan",
+          "8,95"
+        ],
+        [
+          "Barito Utara",
+          "8,85"
+        ],
+        [
+          "Sukamara",
+          "8,09"
+        ],
+        [
+          "Lamandau",
+          "8,43"
+        ],
+        [
+          "Seruyan",
+          "7,96"
+        ],
+        [
+          "Katingan",
+          "8,68"
+        ],
+        [
+          "Pulang Pisau",
+          "8,19"
+        ],
+        [
+          "Gunung Mas",
+          "9,18"
+        ],
+        [
+          "Barito Timur",
+          "9,23"
+        ],
+        [
+          "Murung Raya",
+          "7,61"
+        ],
+        [
+          "Kota Palangka Raya",
+          "11,53"
+        ],
+        [
+          "KALIMANTAN SELATAN",
+          "8,34"
+        ],
+        [
+          "Tanah Laut",
+          "7,89"
+        ],
+        [
+          "Kotabaru",
+          "7,46"
+        ],
+        [
+          "Banjar",
+          "7,52"
+        ],
+        [
+          "Barito Kuala",
+          "7,55"
+        ],
+        [
+          "Tapin",
+          "7,77"
+        ],
+        [
+          "Hulu Sungai Selatan",
+          "7,76"
+        ],
+        [
+          "Hulu Sungai Tengah",
+          "8,01"
+        ],
+        [
+          "Hulu Sungai Utara",
+          "7,75"
+        ],
+        [
+          "Tabalong",
+          "9,11"
+        ],
+        [
+          "Tanah Bumbu",
+          "7,97"
+        ],
+        [
+          "Balangan",
+          "7,69"
+        ],
+        [
+          "Kota Banjarmasin",
+          "10,20"
+        ],
+        [
+          "Kota Banjar Baru",
+          "10,96"
+        ],
+        [
+          "KALIMANTAN TIMUR",
+          "9,84"
+        ],
+        [
+          "Paser",
+          "8,79"
+        ],
+        [
+          "Kutai Barat",
+          "8,70"
+        ],
+        [
+          "Kutai Kartanegara",
+          "9,23"
+        ],
+        [
+          "Kutai Timur",
+          "9,43"
+        ],
+        [
+          "Berau",
+          "9,53"
+        ],
+        [
+          "Penajam Paser Utara",
+          "8,36"
+        ],
+        [
+          "Mahakam Ulu",
+          "8,18"
+        ],
+        [
+          "Kota Balikpapan",
+          "10,91"
+        ],
+        [
+          "Kota Samarinda",
+          "10,49"
+        ],
+        [
+          "Kota Bontang",
+          "10,80"
+        ],
+        [
+          "KALIMANTAN UTARA",
+          "9,11"
+        ],
+        [
+          "Malinau",
+          "9,40"
+        ],
+        [
+          "Bulungan",
+          "9,19"
+        ],
+        [
+          "Tana Tidung",
+          "8,80"
+        ],
+        [
+          "Nunukan",
+          "8,17"
+        ],
+        [
+          "Kota Tarakan",
+          "9,98"
+        ],
+        [
+          "SULAWESI UTARA",
+          "9,62"
+        ],
+        [
+          "Bolaang Mongondow",
+          "8,03"
+        ],
+        [
+          "Minahasa",
+          "9,73"
+        ],
+        [
+          "Kepulauan Sangihe",
+          "8,34"
+        ],
+        [
+          "Kepulauan Talaud",
+          "9,72"
+        ],
+        [
+          "Minahasa Selatan",
+          "9,09"
+        ],
+        [
+          "Minahasa Utara",
+          "10,00"
+        ],
+        [
+          "Bolaang Mongondow Utara",
+          "8,41"
+        ],
+        [
+          "Siau Tagulandang Biaro",
+          "9,03"
+        ],
+        [
+          "Minahasa Tenggara",
+          "9,11"
+        ],
+        [
+          "Bolaang Mongondow Selatan",
+          "8,15"
+        ],
+        [
+          "Bolaang Mongondow Timur",
+          "7,93"
+        ],
+        [
+          "Kota Manado",
+          "11,42"
+        ],
+        [
+          "Kota Bitung",
+          "9,89"
+        ],
+        [
+          "Kota Tomohon",
+          "10,74"
+        ],
+        [
+          "Kota Kotamobagu",
+          "10,31"
+        ],
+        [
+          "SULAWESI TENGAH",
+          "8,89"
+        ],
+        [
+          "Banggai Kepulauan",
+          "8,44"
+        ],
+        [
+          "Banggai",
+          "8,53"
+        ],
+        [
+          "Morowali",
+          "9,34"
+        ],
+        [
+          "Poso",
+          "9,50"
+        ],
+        [
+          "Donggala",
+          "7,98"
+        ],
+        [
+          "Toli-Toli",
+          "8,76"
+        ],
+        [
+          "Buol",
+          "9,08"
+        ],
+        [
+          "Parigi Moutong",
+          "7,74"
+        ],
+        [
+          "Tojo Una-Una",
+          "8,40"
+        ],
+        [
+          "Sigi",
+          "8,82"
+        ],
+        [
+          "Banggai Laut",
+          "8,63"
+        ],
+        [
+          "Morowali Utara",
+          "8,72"
+        ],
+        [
+          "Kota Palu",
+          "11,72"
+        ],
+        [
+          "SULAWESI SELATAN",
+          "8,46"
+        ],
+        [
+          "Kepulauan Selayar",
+          "8,08"
+        ],
+        [
+          "Bulukumba",
+          "7,82"
+        ],
+        [
+          "Bantaeng",
+          "6,77"
+        ],
+        [
+          "Jeneponto",
+          "6,60"
+        ],
+        [
+          "Takalar",
+          "7,49"
+        ],
+        [
+          "Gowa",
+          "8,20"
+        ],
+        [
+          "Sinjai",
+          "7,78"
+        ],
+        [
+          "Maros",
+          "8,01"
+        ],
+        [
+          "Pangkajene dan Kepulauan",
+          "7,92"
+        ],
+        [
+          "Barru",
+          "8,24"
+        ],
+        [
+          "Bone",
+          "7,23"
+        ],
+        [
+          "Soppeng",
+          "7,82"
+        ],
+        [
+          "Wajo",
+          "7,05"
+        ],
+        [
+          "Sidenreng Rappang",
+          "7,94"
+        ],
+        [
+          "Pinrang",
+          "7,87"
+        ],
+        [
+          "Enrekang",
+          "8,91"
+        ],
+        [
+          "Luwu",
+          "8,35"
+        ],
+        [
+          "Tana Toraja",
+          "8,51"
+        ],
+        [
+          "Luwu Utara",
+          "7,86"
+        ],
+        [
+          "Luwu Timur",
+          "8,81"
+        ],
+        [
+          "Toraja Utara",
+          "8,25"
+        ],
+        [
+          "Kota Makasar",
+          "11,43"
+        ],
+        [
+          "Kota Parepare",
+          "10,65"
+        ],
+        [
+          "Kota Palopo",
+          "10,94"
+        ],
+        [
+          "SULAWESI TENGGARA",
+          "9,13"
+        ],
+        [
+          "Buton",
+          "7,92"
+        ],
+        [
+          "Muna",
+          "8,46"
+        ],
+        [
+          "Konawe",
+          "9,21"
+        ],
+        [
+          "Kolaka",
+          "8,99"
+        ],
+        [
+          "Konawe Selatan",
+          "8,11"
+        ],
+        [
+          "Bombana",
+          "8,04"
+        ],
+        [
+          "Wakatobi",
+          "8,16"
+        ],
+        [
+          "Kolaka Utara",
+          "8,22"
+        ],
+        [
+          "Buton Utara",
+          "8,93"
+        ],
+        [
+          "Konawe Utara",
+          "9,30"
+        ],
+        [
+          "Kolaka Timur",
+          "7,84"
+        ],
+        [
+          "Konawe Kepulauan",
+          "9,42"
+        ],
+        [
+          "Muna Barat",
+          "7,30"
+        ],
+        [
+          "Buton Tengah",
+          "7,31"
+        ],
+        [
+          "Buton Selatan",
+          "7,54"
+        ],
+        [
+          "Kota Kendari",
+          "12,51"
+        ],
+        [
+          "Kota Baubau",
+          "10,91"
+        ],
+        [
+          "GORONTALO",
+          "7,90"
+        ],
+        [
+          "Boalemo",
+          "7,00"
+        ],
+        [
+          "Gorontalo",
+          "7,30"
+        ],
+        [
+          "Pohuwato",
+          "7,26"
+        ],
+        [
+          "Bone Bolango",
+          "8,32"
+        ],
+        [
+          "Gorontalo Utara",
+          "7,15"
+        ],
+        [
+          "Kota Gorontalo",
+          "10,37"
+        ],
+        [
+          "SULAWESI BARAT",
+          "7,96"
+        ],
+        [
+          "Majene",
+          "8,91"
+        ],
+        [
+          "Polewali Mandar",
+          "7,44"
+        ],
+        [
+          "Mamasa",
+          "7,88"
+        ],
+        [
+          "Mamuju",
+          "7,96"
+        ],
+        [
+          "Mamuju Utara / Pasangkayu",
+          "8,09"
+        ],
+        [
+          "Mamuju Tengah",
+          "7,51"
+        ],
+        [
+          "MALUKU",
+          "10,03"
+        ],
+        [
+          "Maluku Tenggara Barat / Kepulauan Tanimbar",
+          "9,69"
+        ],
+        [
+          "Maluku Tenggara",
+          "9,76"
+        ],
+        [
+          "Maluku Tengah",
+          "9,68"
+        ],
+        [
+          "Buru",
+          "8,79"
+        ],
+        [
+          "Kepulauan Aru",
+          "8,83"
+        ],
+        [
+          "Seram Bagian Barat",
+          "8,92"
+        ],
+        [
+          "Seram Bagian Timur",
+          "8,46"
+        ],
+        [
+          "Maluku Barat Daya",
+          "8,59"
+        ],
+        [
+          "Buru Selatan",
+          "7,95"
+        ],
+        [
+          "Kota Ambon",
+          "12,20"
+        ],
+        [
+          "Kota Tual",
+          "10,53"
+        ],
+        [
+          "MALUKU UTARA",
+          "9,09"
+        ],
+        [
+          "Halmahera Barat",
+          "8,37"
+        ],
+        [
+          "Halmahera Tengah",
+          "9,01"
+        ],
+        [
+          "Kepulauan Sula",
+          "9,00"
+        ],
+        [
+          "Halmahera Selatan",
+          "8,10"
+        ],
+        [
+          "Halmahera Utara",
+          "8,62"
+        ],
+        [
+          "Halmahera Timur",
+          "8,27"
+        ],
+        [
+          "Pulau Morotai",
+          "7,40"
+        ],
+        [
+          "Pulau Taliabu",
+          "7,67"
+        ],
+        [
+          "Kota Ternate",
+          "11,81"
+        ],
+        [
+          "Kota Tidore Kepulauan",
+          "9,95"
+        ],
+        [
+          "PAPUA BARAT",
+          "7,69"
+        ],
+        [
+          "Fakfak",
+          "8,97"
+        ],
+        [
+          "Kaimana",
+          "8,58"
+        ],
+        [
+          "Teluk Wondama",
+          "7,08"
+        ],
+        [
+          "Teluk Bintuni",
+          "8,22"
+        ],
+        [
+          "Manokwari",
+          "8,34"
+        ],
+        [
+          "Sorong Selatan",
+          "7,49"
+        ],
+        [
+          "Sorong",
+          "8,33"
+        ],
+        [
+          "Raja Ampat",
+          "8,02"
+        ],
+        [
+          "Tambrauw",
+          "5,39"
+        ],
+        [
+          "Maybrat",
+          "6,96"
+        ],
+        [
+          "Manokwari Selatan",
+          "6,63"
+        ],
+        [
+          "Pegunungan Arfak",
+          "5,12"
+        ],
+        [
+          "Kota Sorong",
+          "11,19"
+        ],
+        [
+          "PAPUA BARAT DAYA",
+          "-"
+        ],
+        [
+          "Raja Ampat",
+          "-"
+        ],
+        [
+          "Sorong",
+          "-"
+        ],
+        [
+          "Sorong Selatan",
+          "-"
+        ],
+        [
+          "Maybrat",
+          "-"
+        ],
+        [
+          "Tambrauw",
+          "-"
+        ],
+        [
+          "Kota Sorong",
+          "-"
+        ],
+        [
+          "PAPUA",
+          "6,76"
+        ],
+        [
+          "Merauke",
+          "8,73"
+        ],
+        [
+          "Jayawijaya",
+          "5,60"
+        ],
+        [
+          "Jayapura",
+          "10,05"
+        ],
+        [
+          "Nabire",
+          "10,01"
+        ],
+        [
+          "Kepulauan Yapen",
+          "9,47"
+        ],
+        [
+          "Biak Numfor",
+          "10,34"
+        ],
+        [
+          "Paniai",
+          "4,77"
+        ],
+        [
+          "Puncak Jaya",
+          "3,74"
+        ],
+        [
+          "Mimika",
+          "10,18"
+        ],
+        [
+          "Boven Digoel",
+          "8,79"
+        ],
+        [
+          "Mappi",
+          "6,51"
+        ],
+        [
+          "Asmat",
+          "5,08"
+        ],
+        [
+          "Yahukimo",
+          "4,27"
+        ],
+        [
+          "Pegunungan Bintang",
+          "3,04"
+        ],
+        [
+          "Tolikara",
+          "3,65"
+        ],
+        [
+          "Sarmi",
+          "8,83"
+        ],
+        [
+          "Keerom",
+          "8,02"
+        ],
+        [
+          "Waropen",
+          "9,21"
+        ],
+        [
+          "Supiori",
+          "8,87"
+        ],
+        [
+          "Mamberamo Raya",
+          "5,87"
+        ],
+        [
+          "Nduga",
+          "1,42"
+        ],
+        [
+          "Lanny Jaya",
+          "3,43"
+        ],
+        [
+          "Mamberamo Tengah",
+          "3,33"
+        ],
+        [
+          "Yalimo",
+          "3,01"
+        ],
+        [
+          "Puncak",
+          "2,16"
+        ],
+        [
+          "Dogiyai",
+          "4,94"
+        ],
+        [
+          "Intan Jaya",
+          "3,09"
+        ],
+        [
+          "Deiyai",
+          "3,25"
+        ],
+        [
+          "Kota Jayapura",
+          "11,57"
+        ],
+        [
+          "PAPUA SELATAN",
+          "-"
+        ],
+        [
+          "Merauke",
+          "-"
+        ],
+        [
+          "Boven Digoel",
+          "-"
+        ],
+        [
+          "Mappi",
+          "-"
+        ],
+        [
+          "Asmat",
+          "-"
+        ],
+        [
+          "PAPUA TENGAH",
+          "-"
+        ],
+        [
+          "Mimika",
+          "-"
+        ],
+        [
+          "Dogiyai",
+          "-"
+        ],
+        [
+          "Deiyai",
+          "-"
+        ],
+        [
+          "Nabire",
+          "-"
+        ],
+        [
+          "Paniai",
+          "-"
+        ],
+        [
+          "Intan Jaya",
+          "-"
+        ],
+        [
+          "Puncak",
+          "-"
+        ],
+        [
+          "Puncak Jaya",
+          "-"
+        ],
+        [
+          "PAPUA PEGUNUNGAN",
+          "-"
+        ],
+        [
+          "Nduga",
+          "-"
+        ],
+        [
+          "Jayawijaya",
+          "-"
+        ],
+        [
+          "Lanny Jaya",
+          "-"
+        ],
+        [
+          "Tolikara",
+          "-"
+        ],
+        [
+          "Mamberamo Tengah",
+          "-"
+        ],
+        [
+          "Yalimo",
+          "-"
+        ],
+        [
+          "Yahukimo",
+          "-"
+        ],
+        [
+          "Pegunungan Bintang",
+          "-"
+        ],
+        [
+          "INDONESIA",
+          "8,54"
+        ]
+      ]
+    },
+    "2022": {
+      "headers": [
+        "Provinsi/Kabupaten/Kota/Indonesia",
+        "[Metode Baru] Rata-rata Lama Sekolah (Tahun)",
+        "2022"
+      ],
+      "rows": [
+        [
+          "ACEH",
+          "9,44"
+        ],
+        [
+          "Simeulue",
+          "9,73"
+        ],
+        [
+          "Aceh Singkil",
+          "8,69"
+        ],
+        [
+          "Aceh Selatan",
+          "8,89"
+        ],
+        [
+          "Aceh Tenggara",
+          "9,92"
+        ],
+        [
+          "Aceh Timur",
+          "8,32"
+        ],
+        [
+          "Aceh Tengah",
+          "9,87"
+        ],
+        [
+          "Aceh Barat",
+          "9,87"
+        ],
+        [
+          "Aceh Besar",
+          "10,35"
+        ],
+        [
+          "Pidie",
+          "9,02"
+        ],
+        [
+          "Bireuen",
+          "9,31"
+        ],
+        [
+          "Aceh Utara",
+          "8,73"
+        ],
+        [
+          "Aceh Barat Daya",
+          "8,68"
+        ],
+        [
+          "Gayo Lues",
+          "8,41"
+        ],
+        [
+          "Aceh Tamiang",
+          "9,04"
+        ],
+        [
+          "Nagan Raya",
+          "8,95"
+        ],
+        [
+          "Aceh Jaya",
+          "8,72"
+        ],
+        [
+          "Bener Meriah",
+          "10,01"
+        ],
+        [
+          "Pidie Jaya",
+          "9,53"
+        ],
+        [
+          "Kota Banda Aceh",
+          "13,03"
+        ],
+        [
+          "Kota Sabang",
+          "11,19"
+        ],
+        [
+          "Kota Langsa",
+          "11,14"
+        ],
+        [
+          "Kota Lhokseumawe",
+          "11,12"
+        ],
+        [
+          "Kota Subulussalam",
+          "8,22"
+        ],
+        [
+          "SUMATERA UTARA",
+          "9,71"
+        ],
+        [
+          "Nias",
+          "5,88"
+        ],
+        [
+          "Mandailing Natal",
+          "8,76"
+        ],
+        [
+          "Tapanuli Selatan",
+          "9,34"
+        ],
+        [
+          "Tapanuli Tengah",
+          "8,86"
+        ],
+        [
+          "Tapanuli Utara",
+          "10,00"
+        ],
+        [
+          "Toba Samosir / Toba",
+          "10,58"
+        ],
+        [
+          "Labuhan Batu",
+          "9,40"
+        ],
+        [
+          "Asahan",
+          "8,82"
+        ],
+        [
+          "Simalungun",
+          "9,63"
+        ],
+        [
+          "Dairi",
+          "9,72"
+        ],
+        [
+          "Karo",
+          "10,02"
+        ],
+        [
+          "Deli Serdang",
+          "10,27"
+        ],
+        [
+          "Langkat",
+          "8,68"
+        ],
+        [
+          "Nias Selatan",
+          "6,23"
+        ],
+        [
+          "Humbang Hasundutan",
+          "10,00"
+        ],
+        [
+          "Pakpak Bharat",
+          "9,39"
+        ],
+        [
+          "Samosir",
+          "9,46"
+        ],
+        [
+          "Serdang Bedagai",
+          "8,71"
+        ],
+        [
+          "Batu Bara",
+          "8,26"
+        ],
+        [
+          "Padang Lawas Utara",
+          "9,46"
+        ],
+        [
+          "Padang Lawas",
+          "9,31"
+        ],
+        [
+          "Labuhan Batu Selatan",
+          "8,92"
+        ],
+        [
+          "Labuhan Batu Utara",
+          "8,64"
+        ],
+        [
+          "Nias Utara",
+          "6,78"
+        ],
+        [
+          "Nias Barat",
+          "6,97"
+        ],
+        [
+          "Kota Sibolga",
+          "10,43"
+        ],
+        [
+          "Kota Tanjung Balai",
+          "9,55"
+        ],
+        [
+          "Kota Pematang Siantar",
+          "11,31"
+        ],
+        [
+          "Kota Tebing Tinggi",
+          "10,65"
+        ],
+        [
+          "Kota Medan",
+          "11,50"
+        ],
+        [
+          "Kota Binjai",
+          "11,18"
+        ],
+        [
+          "Kota Padangsidimpuan",
+          "11,11"
+        ],
+        [
+          "Kota Gunungsitoli",
+          "8,64"
+        ],
+        [
+          "SUMATERA BARAT",
+          "9,18"
+        ],
+        [
+          "Kepulauan Mentawai",
+          "7,48"
+        ],
+        [
+          "Pesisir Selatan",
+          "8,43"
+        ],
+        [
+          "Solok",
+          "7,89"
+        ],
+        [
+          "Sijunjung",
+          "8,30"
+        ],
+        [
+          "Tanah Datar",
+          "8,90"
+        ],
+        [
+          "Padang Pariaman",
+          "8,16"
+        ],
+        [
+          "Agam",
+          "8,98"
+        ],
+        [
+          "Lima Puluh Kota",
+          "8,08"
+        ],
+        [
+          "Pasaman",
+          "8,11"
+        ],
+        [
+          "Solok Selatan",
+          "8,41"
+        ],
+        [
+          "Dharmasraya",
+          "8,56"
+        ],
+        [
+          "Pasaman Barat",
+          "8,55"
+        ],
+        [
+          "Kota Padang",
+          "11,60"
+        ],
+        [
+          "Kota Solok",
+          "11,35"
+        ],
+        [
+          "Kota Sawah Lunto",
+          "10,43"
+        ],
+        [
+          "Kota Padang Panjang",
+          "11,92"
+        ],
+        [
+          "Kota Bukittinggi",
+          "11,63"
+        ],
+        [
+          "Kota Payakumbuh",
+          "10,82"
+        ],
+        [
+          "Kota Pariaman",
+          "10,78"
+        ],
+        [
+          "RIAU",
+          "9,22"
+        ],
+        [
+          "Kuantan Singingi",
+          "8,76"
+        ],
+        [
+          "Indragiri Hulu",
+          "8,40"
+        ],
+        [
+          "Indragiri Hilir",
+          "7,26"
+        ],
+        [
+          "Pelalawan",
+          "8,72"
+        ],
+        [
+          "Siak",
+          "9,87"
+        ],
+        [
+          "Kampar",
+          "9,39"
+        ],
+        [
+          "Rokan Hulu",
+          "8,55"
+        ],
+        [
+          "Bengkalis",
+          "9,71"
+        ],
+        [
+          "Rokan Hilir",
+          "8,28"
+        ],
+        [
+          "Kepulauan Meranti",
+          "7,88"
+        ],
+        [
+          "Kota Pekanbaru",
+          "11,93"
+        ],
+        [
+          "Kota Dumai",
+          "10,15"
+        ],
+        [
+          "JAMBI",
+          "8,68"
+        ],
+        [
+          "Kerinci",
+          "8,57"
+        ],
+        [
+          "Merangin",
+          "7,91"
+        ],
+        [
+          "Sarolangun",
+          "8,12"
+        ],
+        [
+          "Batang Hari",
+          "8,21"
+        ],
+        [
+          "Muaro Jambi",
+          "8,59"
+        ],
+        [
+          "Tanjung Jabung Timur",
+          "7,19"
+        ],
+        [
+          "Tanjung Jabung Barat",
+          "8,18"
+        ],
+        [
+          "Tebo",
+          "7,70"
+        ],
+        [
+          "Bungo",
+          "8,29"
+        ],
+        [
+          "Kota Jambi",
+          "11,21"
+        ],
+        [
+          "Kota Sungai Penuh",
+          "10,34"
+        ],
+        [
+          "SUMATERA SELATAN",
+          "8,37"
+        ],
+        [
+          "Ogan Komering Ulu",
+          "8,73"
+        ],
+        [
+          "Ogan Komering Ilir",
+          "7,07"
+        ],
+        [
+          "Muara Enim",
+          "7,90"
+        ],
+        [
+          "Lahat",
+          "8,53"
+        ],
+        [
+          "Musi Rawas",
+          "7,55"
+        ],
+        [
+          "Musi Banyuasin",
+          "7,65"
+        ],
+        [
+          "Banyu Asin",
+          "7,45"
+        ],
+        [
+          "Ogan Komering Ulu Selatan",
+          "7,86"
+        ],
+        [
+          "Ogan Komering Ulu Timur",
+          "7,80"
+        ],
+        [
+          "Ogan Ilir",
+          "7,91"
+        ],
+        [
+          "Empat Lawang",
+          "7,65"
+        ],
+        [
+          "Penukal Abab Lematang Ilir",
+          "7,06"
+        ],
+        [
+          "Musi Rawas Utara",
+          "7,26"
+        ],
+        [
+          "Kota Palembang",
+          "10,91"
+        ],
+        [
+          "Kota Prabumulih",
+          "10,20"
+        ],
+        [
+          "Kota Pagar Alam",
+          "9,41"
+        ],
+        [
+          "Kota Lubuklinggau",
+          "9,91"
+        ],
+        [
+          "BENGKULU",
+          "8,91"
+        ],
+        [
+          "Bengkulu Selatan",
+          "9,39"
+        ],
+        [
+          "Rejang Lebong",
+          "8,55"
+        ],
+        [
+          "Bengkulu Utara",
+          "8,10"
+        ],
+        [
+          "Kaur",
+          "8,39"
+        ],
+        [
+          "Seluma",
+          "8,09"
+        ],
+        [
+          "Mukomuko",
+          "8,31"
+        ],
+        [
+          "Lebong",
+          "8,24"
+        ],
+        [
+          "Kepahiang",
+          "8,30"
+        ],
+        [
+          "Bengkulu Tengah",
+          "7,49"
+        ],
+        [
+          "Kota Bengkulu",
+          "11,82"
+        ],
+        [
+          "LAMPUNG",
+          "8,18"
+        ],
+        [
+          "Lampung Barat",
+          "8,20"
+        ],
+        [
+          "Tanggamus",
+          "7,35"
+        ],
+        [
+          "Lampung Selatan",
+          "7,72"
+        ],
+        [
+          "Lampung Timur",
+          "8,04"
+        ],
+        [
+          "Lampung Tengah",
+          "7,64"
+        ],
+        [
+          "Lampung Utara",
+          "8,35"
+        ],
+        [
+          "Way Kanan",
+          "7,72"
+        ],
+        [
+          "Tulangbawang",
+          "7,56"
+        ],
+        [
+          "Pesawaran",
+          "7,77"
+        ],
+        [
+          "Pringsewu",
+          "8,40"
+        ],
+        [
+          "Mesuji",
+          "7,09"
+        ],
+        [
+          "Tulang Bawang Barat",
+          "7,72"
+        ],
+        [
+          "Pesisir Barat",
+          "8,53"
+        ],
+        [
+          "Kota Bandar Lampung",
+          "10,96"
+        ],
+        [
+          "Kota Metro",
+          "10,98"
+        ],
+        [
+          "KEP. BANGKA BELITUNG",
+          "8,11"
+        ],
+        [
+          "Bangka",
+          "8,27"
+        ],
+        [
+          "Belitung",
+          "8,74"
+        ],
+        [
+          "Bangka Barat",
+          "7,46"
+        ],
+        [
+          "Bangka Tengah",
+          "7,22"
+        ],
+        [
+          "Bangka Selatan",
+          "6,89"
+        ],
+        [
+          "Belitung Timur",
+          "8,67"
+        ],
+        [
+          "Kota Pangkal Pinang",
+          "10,27"
+        ],
+        [
+          "KEPULAUAN RIAU",
+          "10,37"
+        ],
+        [
+          "Karimun",
+          "8,48"
+        ],
+        [
+          "Bintan",
+          "8,70"
+        ],
+        [
+          "Natuna",
+          "8,96"
+        ],
+        [
+          "Lingga",
+          "7,12"
+        ],
+        [
+          "Kepulauan Anambas",
+          "7,38"
+        ],
+        [
+          "Kota Batam",
+          "11,17"
+        ],
+        [
+          "Kota Tanjung Pinang",
+          "10,49"
+        ],
+        [
+          "DKI JAKARTA",
+          "11,31"
+        ],
+        [
+          "Kep. Seribu",
+          "9,02"
+        ],
+        [
+          "Kota Jakarta Selatan",
+          "11,66"
+        ],
+        [
+          "Kota Jakarta Timur",
+          "11,73"
+        ],
+        [
+          "Kota Jakarta Pusat",
+          "11,53"
+        ],
+        [
+          "Kota Jakarta Barat",
+          "11,13"
+        ],
+        [
+          "Kota Jakarta Utara",
+          "10,82"
+        ],
+        [
+          "JAWA BARAT",
+          "8,78"
+        ],
+        [
+          "Bogor",
+          "8,34"
+        ],
+        [
+          "Sukabumi",
+          "7,11"
+        ],
+        [
+          "Cianjur",
+          "7,20"
+        ],
+        [
+          "Bandung",
+          "9,08"
+        ],
+        [
+          "Garut",
+          "7,83"
+        ],
+        [
+          "Tasikmalaya",
+          "7,73"
+        ],
+        [
+          "Ciamis",
+          "8,00"
+        ],
+        [
+          "Kuningan",
+          "7,88"
+        ],
+        [
+          "Cirebon",
+          "7,40"
+        ],
+        [
+          "Majalengka",
+          "7,49"
+        ],
+        [
+          "Sumedang",
+          "8,72"
+        ],
+        [
+          "Indramayu",
+          "6,83"
+        ],
+        [
+          "Subang",
+          "7,20"
+        ],
+        [
+          "Purwakarta",
+          "8,11"
+        ],
+        [
+          "Karawang",
+          "7,96"
+        ],
+        [
+          "Bekasi",
+          "9,53"
+        ],
+        [
+          "Bandung Barat",
+          "8,22"
+        ],
+        [
+          "Pangandaran",
+          "8,03"
+        ],
+        [
+          "Kota Bogor",
+          "10,63"
+        ],
+        [
+          "Kota Sukabumi",
+          "10,14"
+        ],
+        [
+          "Kota Bandung",
+          "11,00"
+        ],
+        [
+          "Kota Cirebon",
+          "10,33"
+        ],
+        [
+          "Kota Bekasi",
+          "11,44"
+        ],
+        [
+          "Kota Depok",
+          "11,47"
+        ],
+        [
+          "Kota Cimahi",
+          "11,21"
+        ],
+        [
+          "Kota Tasikmalaya",
+          "9,53"
+        ],
+        [
+          "Kota Banjar",
+          "8,78"
+        ],
+        [
+          "JAWA TENGAH",
+          "7,93"
+        ],
+        [
+          "Cilacap",
+          "7,18"
+        ],
+        [
+          "Banyumas",
+          "7,78"
+        ],
+        [
+          "Purbalingga",
+          "7,33"
+        ],
+        [
+          "Banjarnegara",
+          "6,84"
+        ],
+        [
+          "Kebumen",
+          "7,85"
+        ],
+        [
+          "Purworejo",
+          "8,32"
+        ],
+        [
+          "Wonosobo",
+          "6,88"
+        ],
+        [
+          "Magelang",
+          "7,81"
+        ],
+        [
+          "Boyolali",
+          "8,08"
+        ],
+        [
+          "Klaten",
+          "9,09"
+        ],
+        [
+          "Sukoharjo",
+          "9,62"
+        ],
+        [
+          "Wonogiri",
+          "7,42"
+        ],
+        [
+          "Karanganyar",
+          "8,79"
+        ],
+        [
+          "Sragen",
+          "7,79"
+        ],
+        [
+          "Grobogan",
+          "7,26"
+        ],
+        [
+          "Blora",
+          "7,01"
+        ],
+        [
+          "Rembang",
+          "7,41"
+        ],
+        [
+          "Pati",
+          "7,79"
+        ],
+        [
+          "Kudus",
+          "9,06"
+        ],
+        [
+          "Jepara",
+          "8,09"
+        ],
+        [
+          "Demak",
+          "8,10"
+        ],
+        [
+          "Semarang",
+          "8,05"
+        ],
+        [
+          "Temanggung",
+          "7,41"
+        ],
+        [
+          "Kendal",
+          "7,71"
+        ],
+        [
+          "Batang",
+          "6,90"
+        ],
+        [
+          "Pekalongan",
+          "7,46"
+        ],
+        [
+          "Pemalang",
+          "6,50"
+        ],
+        [
+          "Tegal",
+          "7,25"
+        ],
+        [
+          "Brebes",
+          "6,35"
+        ],
+        [
+          "Kota Magelang",
+          "10,94"
+        ],
+        [
+          "Kota Surakarta",
+          "10,92"
+        ],
+        [
+          "Kota Salatiga",
+          "10,95"
+        ],
+        [
+          "Kota Semarang",
+          "10,80"
+        ],
+        [
+          "Kota Pekalongan",
+          "9,20"
+        ],
+        [
+          "Kota Tegal",
+          "9,00"
+        ],
+        [
+          "D I YOGYAKARTA",
+          "9,75"
+        ],
+        [
+          "Kulon Progo",
+          "9,17"
+        ],
+        [
+          "Bantul",
+          "9,59"
+        ],
+        [
+          "Gunung Kidul",
+          "7,31"
+        ],
+        [
+          "Sleman",
+          "10,94"
+        ],
+        [
+          "Kota Yogyakarta",
+          "11,89"
+        ],
+        [
+          "JAWA TIMUR",
+          "8,03"
+        ],
+        [
+          "Pacitan",
+          "7,82"
+        ],
+        [
+          "Ponorogo",
+          "7,77"
+        ],
+        [
+          "Trenggalek",
+          "7,89"
+        ],
+        [
+          "Tulungagung",
+          "8,65"
+        ],
+        [
+          "Blitar",
+          "7,82"
+        ],
+        [
+          "Kediri",
+          "8,23"
+        ],
+        [
+          "Malang",
+          "7,68"
+        ],
+        [
+          "Lumajang",
+          "6,87"
+        ],
+        [
+          "Jember",
+          "6,50"
+        ],
+        [
+          "Banyuwangi",
+          "7,66"
+        ],
+        [
+          "Bondowoso",
+          "6,22"
+        ],
+        [
+          "Situbondo",
+          "6,63"
+        ],
+        [
+          "Probolinggo",
+          "6,13"
+        ],
+        [
+          "Pasuruan",
+          "7,42"
+        ],
+        [
+          "Sidoarjo",
+          "10,77"
+        ],
+        [
+          "Mojokerto",
+          "8,97"
+        ],
+        [
+          "Jombang",
+          "8,76"
+        ],
+        [
+          "Nganjuk",
+          "8,12"
+        ],
+        [
+          "Madiun",
+          "7,94"
+        ],
+        [
+          "Magetan",
+          "8,66"
+        ],
+        [
+          "Ngawi",
+          "7,59"
+        ],
+        [
+          "Bojonegoro",
+          "7,43"
+        ],
+        [
+          "Tuban",
+          "7,37"
+        ],
+        [
+          "Lamongan",
+          "8,33"
+        ],
+        [
+          "Gresik",
+          "9,75"
+        ],
+        [
+          "Bangkalan",
+          "5,97"
+        ],
+        [
+          "Sampang",
+          "5,06"
+        ],
+        [
+          "Pamekasan",
+          "6,88"
+        ],
+        [
+          "Sumenep",
+          "5,93"
+        ],
+        [
+          "Kota Kediri",
+          "10,45"
+        ],
+        [
+          "Kota Blitar",
+          "10,65"
+        ],
+        [
+          "Kota Malang",
+          "10,69"
+        ],
+        [
+          "Kota Probolinggo",
+          "9,29"
+        ],
+        [
+          "Kota Pasuruan",
+          "9,67"
+        ],
+        [
+          "Kota Mojokerto",
+          "10,80"
+        ],
+        [
+          "Kota Madiun",
+          "11,67"
+        ],
+        [
+          "Kota Surabaya",
+          "10,51"
+        ],
+        [
+          "Kota Batu",
+          "9,63"
+        ],
+        [
+          "BANTEN",
+          "9,13"
+        ],
+        [
+          "Pandeglang",
+          "7,13"
+        ],
+        [
+          "Lebak",
+          "6,59"
+        ],
+        [
+          "Tangerang",
+          "8,92"
+        ],
+        [
+          "Serang",
+          "7,78"
+        ],
+        [
+          "Kota Tangerang",
+          "10,84"
+        ],
+        [
+          "Kota Cilegon",
+          "10,34"
+        ],
+        [
+          "Kota Serang",
+          "8,90"
+        ],
+        [
+          "Kota Tangerang Selatan",
+          "11,84"
+        ],
+        [
+          "BALI",
+          "9,39"
+        ],
+        [
+          "Jembrana",
+          "8,64"
+        ],
+        [
+          "Tabanan",
+          "9,15"
+        ],
+        [
+          "Badung",
+          "10,64"
+        ],
+        [
+          "Gianyar",
+          "9,55"
+        ],
+        [
+          "Klungkung",
+          "8,46"
+        ],
+        [
+          "Bangli",
+          "7,47"
+        ],
+        [
+          "Karangasem",
+          "6,67"
+        ],
+        [
+          "Buleleng",
+          "7,56"
+        ],
+        [
+          "Kota Denpasar",
+          "11,50"
+        ],
+        [
+          "NUSA TENGGARA BARAT",
+          "7,61"
+        ],
+        [
+          "Lombok Barat",
+          "6,60"
+        ],
+        [
+          "Lombok Tengah",
+          "6,44"
+        ],
+        [
+          "Lombok Timur",
+          "7,04"
+        ],
+        [
+          "Sumbawa",
+          "8,21"
+        ],
+        [
+          "Dompu",
+          "8,73"
+        ],
+        [
+          "Bima",
+          "8,17"
+        ],
+        [
+          "Sumbawa Barat",
+          "8,90"
+        ],
+        [
+          "Lombok Utara",
+          "6,30"
+        ],
+        [
+          "Kota Mataram",
+          "9,55"
+        ],
+        [
+          "Kota Bima",
+          "10,94"
+        ],
+        [
+          "NUSA TENGGARA TIMUR",
+          "7,70"
+        ],
+        [
+          "Sumba Barat",
+          "6,85"
+        ],
+        [
+          "Sumba Timur",
+          "7,33"
+        ],
+        [
+          "Kupang",
+          "7,41"
+        ],
+        [
+          "Timor Tengah Selatan",
+          "6,76"
+        ],
+        [
+          "Timor Tengah Utara",
+          "7,97"
+        ],
+        [
+          "Belu",
+          "7,38"
+        ],
+        [
+          "Alor",
+          "8,43"
+        ],
+        [
+          "Lembata",
+          "8,25"
+        ],
+        [
+          "Flores Timur",
+          "7,79"
+        ],
+        [
+          "Sikka",
+          "6,96"
+        ],
+        [
+          "Ende",
+          "8,09"
+        ],
+        [
+          "Ngada",
+          "8,54"
+        ],
+        [
+          "Manggarai",
+          "7,62"
+        ],
+        [
+          "Rote Ndao",
+          "7,76"
+        ],
+        [
+          "Manggarai Barat",
+          "7,80"
+        ],
+        [
+          "Sumba Tengah",
+          "6,73"
+        ],
+        [
+          "Sumba Barat Daya",
+          "6,37"
+        ],
+        [
+          "Nagekeo",
+          "7,91"
+        ],
+        [
+          "Manggarai Timur",
+          "7,42"
+        ],
+        [
+          "Sabu Raijua",
+          "6,77"
+        ],
+        [
+          "Malaka",
+          "7,12"
+        ],
+        [
+          "Kota Kupang",
+          "11,61"
+        ],
+        [
+          "KALIMANTAN BARAT",
+          "7,59"
+        ],
+        [
+          "Sambas",
+          "6,74"
+        ],
+        [
+          "Bengkayang",
+          "7,00"
+        ],
+        [
+          "Landak",
+          "7,15"
+        ],
+        [
+          "Mempawah",
+          "7,17"
+        ],
+        [
+          "Sanggau",
+          "7,41"
+        ],
+        [
+          "Ketapang",
+          "7,48"
+        ],
+        [
+          "Sintang",
+          "7,36"
+        ],
+        [
+          "Kapuas Hulu",
+          "7,59"
+        ],
+        [
+          "Sekadau",
+          "7,12"
+        ],
+        [
+          "Melawi",
+          "7,18"
+        ],
+        [
+          "Kayong Utara",
+          "6,21"
+        ],
+        [
+          "Kubu Raya",
+          "7,02"
+        ],
+        [
+          "Kota Pontianak",
+          "10,44"
+        ],
+        [
+          "Kota Singkawang",
+          "8,19"
+        ],
+        [
+          "KALIMANTAN TENGAH",
+          "8,65"
+        ],
+        [
+          "Kotawaringin Barat",
+          "8,54"
+        ],
+        [
+          "Kotawaringin Timur",
+          "8,16"
+        ],
+        [
+          "Kapuas",
+          "7,64"
+        ],
+        [
+          "Barito Selatan",
+          "9,01"
+        ],
+        [
+          "Barito Utara",
+          "8,90"
+        ],
+        [
+          "Sukamara",
+          "8,10"
+        ],
+        [
+          "Lamandau",
+          "8,53"
+        ],
+        [
+          "Seruyan",
+          "7,99"
+        ],
+        [
+          "Katingan",
+          "8,78"
+        ],
+        [
+          "Pulang Pisau",
+          "8,26"
+        ],
+        [
+          "Gunung Mas",
+          "9,24"
+        ],
+        [
+          "Barito Timur",
+          "9,32"
+        ],
+        [
+          "Murung Raya",
+          "7,66"
+        ],
+        [
+          "Kota Palangka Raya",
+          "11,55"
+        ],
+        [
+          "KALIMANTAN SELATAN",
+          "8,46"
+        ],
+        [
+          "Tanah Laut",
+          "7,90"
+        ],
+        [
+          "Kotabaru",
+          "7,47"
+        ],
+        [
+          "Banjar",
+          "7,71"
+        ],
+        [
+          "Barito Kuala",
+          "7,63"
+        ],
+        [
+          "Tapin",
+          "7,95"
+        ],
+        [
+          "Hulu Sungai Selatan",
+          "7,79"
+        ],
+        [
+          "Hulu Sungai Tengah",
+          "8,28"
+        ],
+        [
+          "Hulu Sungai Utara",
+          "7,76"
+        ],
+        [
+          "Tabalong",
+          "9,12"
+        ],
+        [
+          "Tanah Bumbu",
+          "8,25"
+        ],
+        [
+          "Balangan",
+          "7,85"
+        ],
+        [
+          "Kota Banjarmasin",
+          "10,21"
+        ],
+        [
+          "Kota Banjar Baru",
+          "10,98"
+        ],
+        [
+          "KALIMANTAN TIMUR",
+          "9,92"
+        ],
+        [
+          "Paser",
+          "8,80"
+        ],
+        [
+          "Kutai Barat",
+          "8,78"
+        ],
+        [
+          "Kutai Kartanegara",
+          "9,24"
+        ],
+        [
+          "Kutai Timur",
+          "9,44"
+        ],
+        [
+          "Berau",
+          "9,54"
+        ],
+        [
+          "Penajam Paser Utara",
+          "8,51"
+        ],
+        [
+          "Mahakam Ulu",
+          "8,36"
+        ],
+        [
+          "Kota Balikpapan",
+          "10,92"
+        ],
+        [
+          "Kota Samarinda",
+          "10,71"
+        ],
+        [
+          "Kota Bontang",
+          "10,81"
+        ],
+        [
+          "KALIMANTAN UTARA",
+          "9,27"
+        ],
+        [
+          "Malinau",
+          "9,41"
+        ],
+        [
+          "Bulungan",
+          "9,20"
+        ],
+        [
+          "Tana Tidung",
+          "8,97"
+        ],
+        [
+          "Nunukan",
+          "8,24"
+        ],
+        [
+          "Kota Tarakan",
+          "10,08"
+        ],
+        [
+          "SULAWESI UTARA",
+          "9,68"
+        ],
+        [
+          "Bolaang Mongondow",
+          "8,17"
+        ],
+        [
+          "Minahasa",
+          "9,82"
+        ],
+        [
+          "Kepulauan Sangihe",
+          "8,49"
+        ],
+        [
+          "Kepulauan Talaud",
+          "9,73"
+        ],
+        [
+          "Minahasa Selatan",
+          "9,19"
+        ],
+        [
+          "Minahasa Utara",
+          "10,18"
+        ],
+        [
+          "Bolaang Mongondow Utara",
+          "8,57"
+        ],
+        [
+          "Siau Tagulandang Biaro",
+          "9,21"
+        ],
+        [
+          "Minahasa Tenggara",
+          "9,12"
+        ],
+        [
+          "Bolaang Mongondow Selatan",
+          "8,16"
+        ],
+        [
+          "Bolaang Mongondow Timur",
+          "8,09"
+        ],
+        [
+          "Kota Manado",
+          "11,43"
+        ],
+        [
+          "Kota Bitung",
+          "9,91"
+        ],
+        [
+          "Kota Tomohon",
+          "10,75"
+        ],
+        [
+          "Kota Kotamobagu",
+          "10,32"
+        ],
+        [
+          "SULAWESI TENGAH",
+          "8,89"
+        ],
+        [
+          "Banggai Kepulauan",
+          "8,46"
+        ],
+        [
+          "Banggai",
+          "8,54"
+        ],
+        [
+          "Morowali",
+          "9,35"
+        ],
+        [
+          "Poso",
+          "9,52"
+        ],
+        [
+          "Donggala",
+          "7,98"
+        ],
+        [
+          "Toli-Toli",
+          "8,76"
+        ],
+        [
+          "Buol",
+          "9,08"
+        ],
+        [
+          "Parigi Moutong",
+          "7,77"
+        ],
+        [
+          "Tojo Una-Una",
+          "8,41"
+        ],
+        [
+          "Sigi",
+          "8,84"
+        ],
+        [
+          "Banggai Laut",
+          "8,63"
+        ],
+        [
+          "Morowali Utara",
+          "8,75"
+        ],
+        [
+          "Kota Palu",
+          "11,73"
+        ],
+        [
+          "SULAWESI SELATAN",
+          "8,63"
+        ],
+        [
+          "Kepulauan Selayar",
+          "8,09"
+        ],
+        [
+          "Bulukumba",
+          "8,01"
+        ],
+        [
+          "Bantaeng",
+          "6,81"
+        ],
+        [
+          "Jeneponto",
+          "6,75"
+        ],
+        [
+          "Takalar",
+          "7,64"
+        ],
+        [
+          "Gowa",
+          "8,40"
+        ],
+        [
+          "Sinjai",
+          "7,79"
+        ],
+        [
+          "Maros",
+          "8,02"
+        ],
+        [
+          "Pangkajene dan Kepulauan",
+          "8,05"
+        ],
+        [
+          "Barru",
+          "8,25"
+        ],
+        [
+          "Bone",
+          "7,36"
+        ],
+        [
+          "Soppeng",
+          "7,96"
+        ],
+        [
+          "Wajo",
+          "7,16"
+        ],
+        [
+          "Sidenreng Rappang",
+          "8,04"
+        ],
+        [
+          "Pinrang",
+          "8,04"
+        ],
+        [
+          "Enrekang",
+          "8,93"
+        ],
+        [
+          "Luwu",
+          "8,48"
+        ],
+        [
+          "Tana Toraja",
+          "8,52"
+        ],
+        [
+          "Luwu Utara",
+          "7,87"
+        ],
+        [
+          "Luwu Timur",
+          "8,92"
+        ],
+        [
+          "Toraja Utara",
+          "8,26"
+        ],
+        [
+          "Kota Makasar",
+          "11,55"
+        ],
+        [
+          "Kota Parepare",
+          "10,66"
+        ],
+        [
+          "Kota Palopo",
+          "11,09"
+        ],
+        [
+          "SULAWESI TENGGARA",
+          "9,25"
+        ],
+        [
+          "Buton",
+          "8,25"
+        ],
+        [
+          "Muna",
+          "8,52"
+        ],
+        [
+          "Konawe",
+          "9,30"
+        ],
+        [
+          "Kolaka",
+          "9,06"
+        ],
+        [
+          "Konawe Selatan",
+          "8,27"
+        ],
+        [
+          "Bombana",
+          "8,05"
+        ],
+        [
+          "Wakatobi",
+          "8,50"
+        ],
+        [
+          "Kolaka Utara",
+          "8,54"
+        ],
+        [
+          "Buton Utara",
+          "9,11"
+        ],
+        [
+          "Konawe Utara",
+          "9,53"
+        ],
+        [
+          "Kolaka Timur",
+          "8,15"
+        ],
+        [
+          "Konawe Kepulauan",
+          "9,43"
+        ],
+        [
+          "Muna Barat",
+          "7,60"
+        ],
+        [
+          "Buton Tengah",
+          "7,33"
+        ],
+        [
+          "Buton Selatan",
+          "7,64"
+        ],
+        [
+          "Kota Kendari",
+          "12,52"
+        ],
+        [
+          "Kota Baubau",
+          "10,92"
+        ],
+        [
+          "GORONTALO",
+          "8,02"
+        ],
+        [
+          "Boalemo",
+          "7,03"
+        ],
+        [
+          "Gorontalo",
+          "7,61"
+        ],
+        [
+          "Pohuwato",
+          "7,35"
+        ],
+        [
+          "Bone Bolango",
+          "8,33"
+        ],
+        [
+          "Gorontalo Utara",
+          "7,16"
+        ],
+        [
+          "Kota Gorontalo",
+          "10,39"
+        ],
+        [
+          "SULAWESI BARAT",
+          "8,08"
+        ],
+        [
+          "Majene",
+          "9,10"
+        ],
+        [
+          "Polewali Mandar",
+          "7,60"
+        ],
+        [
+          "Mamasa",
+          "8,00"
+        ],
+        [
+          "Mamuju",
+          "8,09"
+        ],
+        [
+          "Mamuju Utara / Pasangkayu",
+          "8,11"
+        ],
+        [
+          "Mamuju Tengah",
+          "7,61"
+        ],
+        [
+          "MALUKU",
+          "10,19"
+        ],
+        [
+          "Maluku Tenggara Barat / Kepulauan Tanimbar",
+          "9,77"
+        ],
+        [
+          "Maluku Tenggara",
+          "9,78"
+        ],
+        [
+          "Maluku Tengah",
+          "9,76"
+        ],
+        [
+          "Buru",
+          "8,99"
+        ],
+        [
+          "Kepulauan Aru",
+          "8,87"
+        ],
+        [
+          "Seram Bagian Barat",
+          "9,24"
+        ],
+        [
+          "Seram Bagian Timur",
+          "8,71"
+        ],
+        [
+          "Maluku Barat Daya",
+          "8,77"
+        ],
+        [
+          "Buru Selatan",
+          "8,06"
+        ],
+        [
+          "Kota Ambon",
+          "12,21"
+        ],
+        [
+          "Kota Tual",
+          "10,54"
+        ],
+        [
+          "MALUKU UTARA",
+          "9,24"
+        ],
+        [
+          "Halmahera Barat",
+          "8,57"
+        ],
+        [
+          "Halmahera Tengah",
+          "9,02"
+        ],
+        [
+          "Kepulauan Sula",
+          "9,02"
+        ],
+        [
+          "Halmahera Selatan",
+          "8,16"
+        ],
+        [
+          "Halmahera Utara",
+          "8,63"
+        ],
+        [
+          "Halmahera Timur",
+          "8,52"
+        ],
+        [
+          "Pulau Morotai",
+          "7,42"
+        ],
+        [
+          "Pulau Taliabu",
+          "7,94"
+        ],
+        [
+          "Kota Ternate",
+          "12,06"
+        ],
+        [
+          "Kota Tidore Kepulauan",
+          "9,96"
+        ],
+        [
+          "PAPUA BARAT",
+          "7,84"
+        ],
+        [
+          "Fakfak",
+          "9,08"
+        ],
+        [
+          "Kaimana",
+          "8,74"
+        ],
+        [
+          "Teluk Wondama",
+          "7,20"
+        ],
+        [
+          "Teluk Bintuni",
+          "8,35"
+        ],
+        [
+          "Manokwari",
+          "8,45"
+        ],
+        [
+          "Sorong Selatan",
+          "7,58"
+        ],
+        [
+          "Sorong",
+          "8,52"
+        ],
+        [
+          "Raja Ampat",
+          "8,16"
+        ],
+        [
+          "Tambrauw",
+          "5,64"
+        ],
+        [
+          "Maybrat",
+          "7,19"
+        ],
+        [
+          "Manokwari Selatan",
+          "6,90"
+        ],
+        [
+          "Pegunungan Arfak",
+          "5,34"
+        ],
+        [
+          "Kota Sorong",
+          "11,32"
+        ],
+        [
+          "PAPUA BARAT DAYA",
+          "-"
+        ],
+        [
+          "Raja Ampat",
+          "-"
+        ],
+        [
+          "Sorong",
+          "-"
+        ],
+        [
+          "Sorong Selatan",
+          "-"
+        ],
+        [
+          "Maybrat",
+          "-"
+        ],
+        [
+          "Tambrauw",
+          "-"
+        ],
+        [
+          "Kota Sorong",
+          "-"
+        ],
+        [
+          "PAPUA",
+          "7,02"
+        ],
+        [
+          "Merauke",
+          "9,04"
+        ],
+        [
+          "Jayawijaya",
+          "5,74"
+        ],
+        [
+          "Jayapura",
+          "10,27"
+        ],
+        [
+          "Nabire",
+          "10,16"
+        ],
+        [
+          "Kepulauan Yapen",
+          "9,69"
+        ],
+        [
+          "Biak Numfor",
+          "10,53"
+        ],
+        [
+          "Paniai",
+          "4,78"
+        ],
+        [
+          "Puncak Jaya",
+          "4,03"
+        ],
+        [
+          "Mimika",
+          "10,20"
+        ],
+        [
+          "Boven Digoel",
+          "9,03"
+        ],
+        [
+          "Mappi",
+          "6,78"
+        ],
+        [
+          "Asmat",
+          "5,36"
+        ],
+        [
+          "Yahukimo",
+          "4,28"
+        ],
+        [
+          "Pegunungan Bintang",
+          "3,23"
+        ],
+        [
+          "Tolikara",
+          "3,67"
+        ],
+        [
+          "Sarmi",
+          "9,15"
+        ],
+        [
+          "Keerom",
+          "8,31"
+        ],
+        [
+          "Waropen",
+          "9,40"
+        ],
+        [
+          "Supiori",
+          "9,09"
+        ],
+        [
+          "Mamberamo Raya",
+          "6,12"
+        ],
+        [
+          "Nduga",
+          "1,58"
+        ],
+        [
+          "Lanny Jaya",
+          "3,59"
+        ],
+        [
+          "Mamberamo Tengah",
+          "3,48"
+        ],
+        [
+          "Yalimo",
+          "3,19"
+        ],
+        [
+          "Puncak",
+          "2,17"
+        ],
+        [
+          "Dogiyai",
+          "4,96"
+        ],
+        [
+          "Intan Jaya",
+          "3,26"
+        ],
+        [
+          "Deiyai",
+          "3,26"
+        ],
+        [
+          "Kota Jayapura",
+          "11,74"
+        ],
+        [
+          "PAPUA SELATAN",
+          "-"
+        ],
+        [
+          "Merauke",
+          "-"
+        ],
+        [
+          "Boven Digoel",
+          "-"
+        ],
+        [
+          "Mappi",
+          "-"
+        ],
+        [
+          "Asmat",
+          "-"
+        ],
+        [
+          "PAPUA TENGAH",
+          "-"
+        ],
+        [
+          "Mimika",
+          "-"
+        ],
+        [
+          "Dogiyai",
+          "-"
+        ],
+        [
+          "Deiyai",
+          "-"
+        ],
+        [
+          "Nabire",
+          "-"
+        ],
+        [
+          "Paniai",
+          "-"
+        ],
+        [
+          "Intan Jaya",
+          "-"
+        ],
+        [
+          "Puncak",
+          "-"
+        ],
+        [
+          "Puncak Jaya",
+          "-"
+        ],
+        [
+          "PAPUA PEGUNUNGAN",
+          "-"
+        ],
+        [
+          "Nduga",
+          "-"
+        ],
+        [
+          "Jayawijaya",
+          "-"
+        ],
+        [
+          "Lanny Jaya",
+          "-"
+        ],
+        [
+          "Tolikara",
+          "-"
+        ],
+        [
+          "Mamberamo Tengah",
+          "-"
+        ],
+        [
+          "Yalimo",
+          "-"
+        ],
+        [
+          "Yahukimo",
+          "-"
+        ],
+        [
+          "Pegunungan Bintang",
+          "-"
+        ],
+        [
+          "INDONESIA",
+          "8,69"
+        ]
+      ]
+    },
+    "2023": {
+      "headers": [
+        "Provinsi/Kabupaten/Kota/Indonesia",
+        "[Metode Baru] Rata-rata Lama Sekolah (Tahun)",
+        "2023"
+      ],
+      "rows": [
+        [
+          "ACEH",
+          "9,55"
+        ],
+        [
+          "Simeulue",
+          "9,81"
+        ],
+        [
+          "Aceh Singkil",
+          "8,70"
+        ],
+        [
+          "Aceh Selatan",
+          "8,91"
+        ],
+        [
+          "Aceh Tenggara",
+          "10,09"
+        ],
+        [
+          "Aceh Timur",
+          "8,47"
+        ],
+        [
+          "Aceh Tengah",
+          "9,89"
+        ],
+        [
+          "Aceh Barat",
+          "9,98"
+        ],
+        [
+          "Aceh Besar",
+          "10,36"
+        ],
+        [
+          "Pidie",
+          "9,03"
+        ],
+        [
+          "Bireuen",
+          "9,32"
+        ],
+        [
+          "Aceh Utara",
+          "8,85"
+        ],
+        [
+          "Aceh Barat Daya",
+          "8,77"
+        ],
+        [
+          "Gayo Lues",
+          "8,42"
+        ],
+        [
+          "Aceh Tamiang",
+          "9,24"
+        ],
+        [
+          "Nagan Raya",
+          "8,96"
+        ],
+        [
+          "Aceh Jaya",
+          "8,74"
+        ],
+        [
+          "Bener Meriah",
+          "10,12"
+        ],
+        [
+          "Pidie Jaya",
+          "9,58"
+        ],
+        [
+          "Kota Banda Aceh",
+          "13,04"
+        ],
+        [
+          "Kota Sabang",
+          "11,20"
+        ],
+        [
+          "Kota Langsa",
+          "11,27"
+        ],
+        [
+          "Kota Lhokseumawe",
+          "11,27"
+        ],
+        [
+          "Kota Subulussalam",
+          "8,32"
+        ],
+        [
+          "SUMATERA UTARA",
+          "9,82"
+        ],
+        [
+          "Nias",
+          "6,14"
+        ],
+        [
+          "Mandailing Natal",
+          "8,84"
+        ],
+        [
+          "Tapanuli Selatan",
+          "9,51"
+        ],
+        [
+          "Tapanuli Tengah",
+          "8,87"
+        ],
+        [
+          "Tapanuli Utara",
+          "10,09"
+        ],
+        [
+          "Toba Samosir / Toba",
+          "10,59"
+        ],
+        [
+          "Labuhan Batu",
+          "9,49"
+        ],
+        [
+          "Asahan",
+          "8,83"
+        ],
+        [
+          "Simalungun",
+          "9,72"
+        ],
+        [
+          "Dairi",
+          "9,88"
+        ],
+        [
+          "Karo",
+          "10,03"
+        ],
+        [
+          "Deli Serdang",
+          "10,28"
+        ],
+        [
+          "Langkat",
+          "8,73"
+        ],
+        [
+          "Nias Selatan",
+          "6,48"
+        ],
+        [
+          "Humbang Hasundutan",
+          "10,01"
+        ],
+        [
+          "Pakpak Bharat",
+          "9,61"
+        ],
+        [
+          "Samosir",
+          "9,47"
+        ],
+        [
+          "Serdang Bedagai",
+          "8,85"
+        ],
+        [
+          "Batu Bara",
+          "8,50"
+        ],
+        [
+          "Padang Lawas Utara",
+          "9,55"
+        ],
+        [
+          "Padang Lawas",
+          "9,43"
+        ],
+        [
+          "Labuhan Batu Selatan",
+          "8,93"
+        ],
+        [
+          "Labuhan Batu Utara",
+          "8,87"
+        ],
+        [
+          "Nias Utara",
+          "6,85"
+        ],
+        [
+          "Nias Barat",
+          "7,07"
+        ],
+        [
+          "Kota Sibolga",
+          "10,44"
+        ],
+        [
+          "Kota Tanjung Balai",
+          "9,68"
+        ],
+        [
+          "Kota Pematang Siantar",
+          "11,58"
+        ],
+        [
+          "Kota Tebing Tinggi",
+          "10,86"
+        ],
+        [
+          "Kota Medan",
+          "11,62"
+        ],
+        [
+          "Kota Binjai",
+          "11,19"
+        ],
+        [
+          "Kota Padangsidimpuan",
+          "11,12"
+        ],
+        [
+          "Kota Gunungsitoli",
+          "8,65"
+        ],
+        [
+          "SUMATERA BARAT",
+          "9,28"
+        ],
+        [
+          "Kepulauan Mentawai",
+          "7,76"
+        ],
+        [
+          "Pesisir Selatan",
+          "8,58"
+        ],
+        [
+          "Solok",
+          "7,90"
+        ],
+        [
+          "Sijunjung",
+          "8,57"
+        ],
+        [
+          "Tanah Datar",
+          "9,02"
+        ],
+        [
+          "Padang Pariaman",
+          "8,41"
+        ],
+        [
+          "Agam",
+          "9,22"
+        ],
+        [
+          "Lima Puluh Kota",
+          "8,12"
+        ],
+        [
+          "Pasaman",
+          "8,13"
+        ],
+        [
+          "Solok Selatan",
+          "8,69"
+        ],
+        [
+          "Dharmasraya",
+          "8,71"
+        ],
+        [
+          "Pasaman Barat",
+          "8,81"
+        ],
+        [
+          "Kota Padang",
+          "11,62"
+        ],
+        [
+          "Kota Solok",
+          "11,36"
+        ],
+        [
+          "Kota Sawah Lunto",
+          "10,44"
+        ],
+        [
+          "Kota Padang Panjang",
+          "11,94"
+        ],
+        [
+          "Kota Bukittinggi",
+          "11,64"
+        ],
+        [
+          "Kota Payakumbuh",
+          "10,88"
+        ],
+        [
+          "Kota Pariaman",
+          "10,79"
+        ],
+        [
+          "RIAU",
+          "9,32"
+        ],
+        [
+          "Kuantan Singingi",
+          "8,90"
+        ],
+        [
+          "Indragiri Hulu",
+          "8,42"
+        ],
+        [
+          "Indragiri Hilir",
+          "7,31"
+        ],
+        [
+          "Pelalawan",
+          "8,73"
+        ],
+        [
+          "Siak",
+          "9,88"
+        ],
+        [
+          "Kampar",
+          "9,40"
+        ],
+        [
+          "Rokan Hulu",
+          "8,81"
+        ],
+        [
+          "Bengkalis",
+          "9,73"
+        ],
+        [
+          "Rokan Hilir",
+          "8,52"
+        ],
+        [
+          "Kepulauan Meranti",
+          "7,99"
+        ],
+        [
+          "Kota Pekanbaru",
+          "11,94"
+        ],
+        [
+          "Kota Dumai",
+          "10,16"
+        ],
+        [
+          "JAMBI",
+          "8,81"
+        ],
+        [
+          "Kerinci",
+          "8,59"
+        ],
+        [
+          "Merangin",
+          "8,13"
+        ],
+        [
+          "Sarolangun",
+          "8,14"
+        ],
+        [
+          "Batang Hari",
+          "8,22"
+        ],
+        [
+          "Muaro Jambi",
+          "8,69"
+        ],
+        [
+          "Tanjung Jabung Timur",
+          "7,43"
+        ],
+        [
+          "Tanjung Jabung Barat",
+          "8,31"
+        ],
+        [
+          "Tebo",
+          "7,94"
+        ],
+        [
+          "Bungo",
+          "8,39"
+        ],
+        [
+          "Kota Jambi",
+          "11,32"
+        ],
+        [
+          "Kota Sungai Penuh",
+          "10,36"
+        ],
+        [
+          "SUMATERA SELATAN",
+          "8,50"
+        ],
+        [
+          "Ogan Komering Ulu",
+          "8,85"
+        ],
+        [
+          "Ogan Komering Ilir",
+          "7,08"
+        ],
+        [
+          "Muara Enim",
+          "8,14"
+        ],
+        [
+          "Lahat",
+          "8,56"
+        ],
+        [
+          "Musi Rawas",
+          "7,56"
+        ],
+        [
+          "Musi Banyuasin",
+          "7,68"
+        ],
+        [
+          "Banyu Asin",
+          "7,46"
+        ],
+        [
+          "Ogan Komering Ulu Selatan",
+          "8,05"
+        ],
+        [
+          "Ogan Komering Ulu Timur",
+          "8,07"
+        ],
+        [
+          "Ogan Ilir",
+          "8,08"
+        ],
+        [
+          "Empat Lawang",
+          "7,66"
+        ],
+        [
+          "Penukal Abab Lematang Ilir",
+          "7,08"
+        ],
+        [
+          "Musi Rawas Utara",
+          "7,50"
+        ],
+        [
+          "Kota Palembang",
+          "10,92"
+        ],
+        [
+          "Kota Prabumulih",
+          "10,35"
+        ],
+        [
+          "Kota Pagar Alam",
+          "9,43"
+        ],
+        [
+          "Kota Lubuklinggau",
+          "9,93"
+        ],
+        [
+          "BENGKULU",
+          "9,03"
+        ],
+        [
+          "Bengkulu Selatan",
+          "9,41"
+        ],
+        [
+          "Rejang Lebong",
+          "8,80"
+        ],
+        [
+          "Bengkulu Utara",
+          "8,11"
+        ],
+        [
+          "Kaur",
+          "8,41"
+        ],
+        [
+          "Seluma",
+          "8,13"
+        ],
+        [
+          "Mukomuko",
+          "8,56"
+        ],
+        [
+          "Lebong",
+          "8,26"
+        ],
+        [
+          "Kepahiang",
+          "8,36"
+        ],
+        [
+          "Bengkulu Tengah",
+          "7,51"
+        ],
+        [
+          "Kota Bengkulu",
+          "11,83"
+        ],
+        [
+          "LAMPUNG",
+          "8,29"
+        ],
+        [
+          "Lampung Barat",
+          "8,36"
+        ],
+        [
+          "Tanggamus",
+          "7,36"
+        ],
+        [
+          "Lampung Selatan",
+          "7,77"
+        ],
+        [
+          "Lampung Timur",
+          "8,14"
+        ],
+        [
+          "Lampung Tengah",
+          "7,81"
+        ],
+        [
+          "Lampung Utara",
+          "8,36"
+        ],
+        [
+          "Way Kanan",
+          "7,74"
+        ],
+        [
+          "Tulangbawang",
+          "7,57"
+        ],
+        [
+          "Pesawaran",
+          "7,99"
+        ],
+        [
+          "Pringsewu",
+          "8,42"
+        ],
+        [
+          "Mesuji",
+          "7,11"
+        ],
+        [
+          "Tulang Bawang Barat",
+          "7,79"
+        ],
+        [
+          "Pesisir Barat",
+          "8,70"
+        ],
+        [
+          "Kota Bandar Lampung",
+          "10,97"
+        ],
+        [
+          "Kota Metro",
+          "11,00"
+        ],
+        [
+          "KEP. BANGKA BELITUNG",
+          "8,25"
+        ],
+        [
+          "Bangka",
+          "8,32"
+        ],
+        [
+          "Belitung",
+          "8,98"
+        ],
+        [
+          "Bangka Barat",
+          "7,47"
+        ],
+        [
+          "Bangka Tengah",
+          "7,23"
+        ],
+        [
+          "Bangka Selatan",
+          "6,91"
+        ],
+        [
+          "Belitung Timur",
+          "8,90"
+        ],
+        [
+          "Kota Pangkal Pinang",
+          "10,50"
+        ],
+        [
+          "KEPULAUAN RIAU",
+          "10,41"
+        ],
+        [
+          "Karimun",
+          "8,69"
+        ],
+        [
+          "Bintan",
+          "8,92"
+        ],
+        [
+          "Natuna",
+          "9,08"
+        ],
+        [
+          "Lingga",
+          "7,35"
+        ],
+        [
+          "Kepulauan Anambas",
+          "7,40"
+        ],
+        [
+          "Kota Batam",
+          "11,19"
+        ],
+        [
+          "Kota Tanjung Pinang",
+          "10,65"
+        ],
+        [
+          "DKI JAKARTA",
+          "11,45"
+        ],
+        [
+          "Kep. Seribu",
+          "9,03"
+        ],
+        [
+          "Kota Jakarta Selatan",
+          "11,75"
+        ],
+        [
+          "Kota Jakarta Timur",
+          "11,88"
+        ],
+        [
+          "Kota Jakarta Pusat",
+          "11,54"
+        ],
+        [
+          "Kota Jakarta Barat",
+          "11,23"
+        ],
+        [
+          "Kota Jakarta Utara",
+          "10,84"
+        ],
+        [
+          "JAWA BARAT",
+          "8,83"
+        ],
+        [
+          "Bogor",
+          "8,37"
+        ],
+        [
+          "Sukabumi",
+          "7,33"
+        ],
+        [
+          "Cianjur",
+          "7,22"
+        ],
+        [
+          "Bandung",
+          "9,10"
+        ],
+        [
+          "Garut",
+          "7,84"
+        ],
+        [
+          "Tasikmalaya",
+          "7,96"
+        ],
+        [
+          "Ciamis",
+          "8,09"
+        ],
+        [
+          "Kuningan",
+          "7,89"
+        ],
+        [
+          "Cirebon",
+          "7,64"
+        ],
+        [
+          "Majalengka",
+          "7,52"
+        ],
+        [
+          "Sumedang",
+          "8,73"
+        ],
+        [
+          "Indramayu",
+          "6,94"
+        ],
+        [
+          "Subang",
+          "7,45"
+        ],
+        [
+          "Purwakarta",
+          "8,13"
+        ],
+        [
+          "Karawang",
+          "8,04"
+        ],
+        [
+          "Bekasi",
+          "9,57"
+        ],
+        [
+          "Bandung Barat",
+          "8,23"
+        ],
+        [
+          "Pangandaran",
+          "8,04"
+        ],
+        [
+          "Kota Bogor",
+          "10,64"
+        ],
+        [
+          "Kota Sukabumi",
+          "10,37"
+        ],
+        [
+          "Kota Bandung",
+          "11,06"
+        ],
+        [
+          "Kota Cirebon",
+          "10,37"
+        ],
+        [
+          "Kota Bekasi",
+          "11,66"
+        ],
+        [
+          "Kota Depok",
+          "11,58"
+        ],
+        [
+          "Kota Cimahi",
+          "11,39"
+        ],
+        [
+          "Kota Tasikmalaya",
+          "9,54"
+        ],
+        [
+          "Kota Banjar",
+          "8,79"
+        ],
+        [
+          "JAWA TENGAH",
+          "8,01"
+        ],
+        [
+          "Cilacap",
+          "7,39"
+        ],
+        [
+          "Banyumas",
+          "7,87"
+        ],
+        [
+          "Purbalingga",
+          "7,34"
+        ],
+        [
+          "Banjarnegara",
+          "6,86"
+        ],
+        [
+          "Kebumen",
+          "7,86"
+        ],
+        [
+          "Purworejo",
+          "8,46"
+        ],
+        [
+          "Wonosobo",
+          "6,89"
+        ],
+        [
+          "Magelang",
+          "7,82"
+        ],
+        [
+          "Boyolali",
+          "8,09"
+        ],
+        [
+          "Klaten",
+          "9,27"
+        ],
+        [
+          "Sukoharjo",
+          "9,84"
+        ],
+        [
+          "Wonogiri",
+          "7,67"
+        ],
+        [
+          "Karanganyar",
+          "9,02"
+        ],
+        [
+          "Sragen",
+          "7,87"
+        ],
+        [
+          "Grobogan",
+          "7,28"
+        ],
+        [
+          "Blora",
+          "7,08"
+        ],
+        [
+          "Rembang",
+          "7,72"
+        ],
+        [
+          "Pati",
+          "7,80"
+        ],
+        [
+          "Kudus",
+          "9,34"
+        ],
+        [
+          "Jepara",
+          "8,26"
+        ],
+        [
+          "Demak",
+          "8,27"
+        ],
+        [
+          "Semarang",
+          "8,07"
+        ],
+        [
+          "Temanggung",
+          "7,50"
+        ],
+        [
+          "Kendal",
+          "7,73"
+        ],
+        [
+          "Batang",
+          "7,07"
+        ],
+        [
+          "Pekalongan",
+          "7,47"
+        ],
+        [
+          "Pemalang",
+          "6,55"
+        ],
+        [
+          "Tegal",
+          "7,34"
+        ],
+        [
+          "Brebes",
+          "6,40"
+        ],
+        [
+          "Kota Magelang",
+          "11,20"
+        ],
+        [
+          "Kota Surakarta",
+          "11,00"
+        ],
+        [
+          "Kota Salatiga",
+          "11,24"
+        ],
+        [
+          "Kota Semarang",
+          "10,81"
+        ],
+        [
+          "Kota Pekalongan",
+          "9,29"
+        ],
+        [
+          "Kota Tegal",
+          "9,24"
+        ],
+        [
+          "D I YOGYAKARTA",
+          "9,83"
+        ],
+        [
+          "Kulon Progo",
+          "9,18"
+        ],
+        [
+          "Bantul",
+          "9,79"
+        ],
+        [
+          "Gunung Kidul",
+          "7,32"
+        ],
+        [
+          "Sleman",
+          "11,01"
+        ],
+        [
+          "Kota Yogyakarta",
+          "12,11"
+        ],
+        [
+          "JAWA TIMUR",
+          "8,11"
+        ],
+        [
+          "Pacitan",
+          "7,88"
+        ],
+        [
+          "Ponorogo",
+          "7,78"
+        ],
+        [
+          "Trenggalek",
+          "7,90"
+        ],
+        [
+          "Tulungagung",
+          "8,66"
+        ],
+        [
+          "Blitar",
+          "7,83"
+        ],
+        [
+          "Kediri",
+          "8,24"
+        ],
+        [
+          "Malang",
+          "7,75"
+        ],
+        [
+          "Lumajang",
+          "7,14"
+        ],
+        [
+          "Jember",
+          "6,52"
+        ],
+        [
+          "Banyuwangi",
+          "7,76"
+        ],
+        [
+          "Bondowoso",
+          "6,36"
+        ],
+        [
+          "Situbondo",
+          "6,90"
+        ],
+        [
+          "Probolinggo",
+          "6,29"
+        ],
+        [
+          "Pasuruan",
+          "7,44"
+        ],
+        [
+          "Sidoarjo",
+          "10,78"
+        ],
+        [
+          "Mojokerto",
+          "9,11"
+        ],
+        [
+          "Jombang",
+          "8,77"
+        ],
+        [
+          "Nganjuk",
+          "8,24"
+        ],
+        [
+          "Madiun",
+          "7,95"
+        ],
+        [
+          "Magetan",
+          "8,67"
+        ],
+        [
+          "Ngawi",
+          "7,78"
+        ],
+        [
+          "Bojonegoro",
+          "7,45"
+        ],
+        [
+          "Tuban",
+          "7,40"
+        ],
+        [
+          "Lamongan",
+          "8,34"
+        ],
+        [
+          "Gresik",
+          "10,01"
+        ],
+        [
+          "Bangkalan",
+          "5,99"
+        ],
+        [
+          "Sampang",
+          "5,07"
+        ],
+        [
+          "Pamekasan",
+          "7,15"
+        ],
+        [
+          "Sumenep",
+          "5,94"
+        ],
+        [
+          "Kota Kediri",
+          "10,69"
+        ],
+        [
+          "Kota Blitar",
+          "10,78"
+        ],
+        [
+          "Kota Malang",
+          "10,94"
+        ],
+        [
+          "Kota Probolinggo",
+          "9,56"
+        ],
+        [
+          "Kota Pasuruan",
+          "9,78"
+        ],
+        [
+          "Kota Mojokerto",
+          "11,05"
+        ],
+        [
+          "Kota Madiun",
+          "11,82"
+        ],
+        [
+          "Kota Surabaya",
+          "10,70"
+        ],
+        [
+          "Kota Batu",
+          "9,85"
+        ],
+        [
+          "BANTEN",
+          "9,15"
+        ],
+        [
+          "Pandeglang",
+          "7,15"
+        ],
+        [
+          "Lebak",
+          "6,60"
+        ],
+        [
+          "Tangerang",
+          "8,93"
+        ],
+        [
+          "Serang",
+          "7,79"
+        ],
+        [
+          "Kota Tangerang",
+          "10,91"
+        ],
+        [
+          "Kota Cilegon",
+          "10,38"
+        ],
+        [
+          "Kota Serang",
+          "8,91"
+        ],
+        [
+          "Kota Tangerang Selatan",
+          "11,85"
+        ],
+        [
+          "BALI",
+          "9,45"
+        ],
+        [
+          "Jembrana",
+          "8,65"
+        ],
+        [
+          "Tabanan",
+          "9,35"
+        ],
+        [
+          "Badung",
+          "10,90"
+        ],
+        [
+          "Gianyar",
+          "9,80"
+        ],
+        [
+          "Klungkung",
+          "8,48"
+        ],
+        [
+          "Bangli",
+          "7,57"
+        ],
+        [
+          "Karangasem",
+          "6,68"
+        ],
+        [
+          "Buleleng",
+          "7,57"
+        ],
+        [
+          "Kota Denpasar",
+          "11,52"
+        ],
+        [
+          "NUSA TENGGARA BARAT",
+          "7,74"
+        ],
+        [
+          "Lombok Barat",
+          "6,87"
+        ],
+        [
+          "Lombok Tengah",
+          "6,61"
+        ],
+        [
+          "Lombok Timur",
+          "7,12"
+        ],
+        [
+          "Sumbawa",
+          "8,52"
+        ],
+        [
+          "Dompu",
+          "8,97"
+        ],
+        [
+          "Bima",
+          "8,29"
+        ],
+        [
+          "Sumbawa Barat",
+          "8,98"
+        ],
+        [
+          "Lombok Utara",
+          "6,39"
+        ],
+        [
+          "Kota Mataram",
+          "9,56"
+        ],
+        [
+          "Kota Bima",
+          "10,95"
+        ],
+        [
+          "NUSA TENGGARA TIMUR",
+          "7,82"
+        ],
+        [
+          "Sumba Barat",
+          "6,92"
+        ],
+        [
+          "Sumba Timur",
+          "7,57"
+        ],
+        [
+          "Kupang",
+          "7,42"
+        ],
+        [
+          "Timor Tengah Selatan",
+          "6,97"
+        ],
+        [
+          "Timor Tengah Utara",
+          "8,16"
+        ],
+        [
+          "Belu",
+          "7,39"
+        ],
+        [
+          "Alor",
+          "8,45"
+        ],
+        [
+          "Lembata",
+          "8,26"
+        ],
+        [
+          "Flores Timur",
+          "8,04"
+        ],
+        [
+          "Sikka",
+          "6,98"
+        ],
+        [
+          "Ende",
+          "8,20"
+        ],
+        [
+          "Ngada",
+          "8,82"
+        ],
+        [
+          "Manggarai",
+          "7,63"
+        ],
+        [
+          "Rote Ndao",
+          "7,82"
+        ],
+        [
+          "Manggarai Barat",
+          "7,94"
+        ],
+        [
+          "Sumba Tengah",
+          "7,00"
+        ],
+        [
+          "Sumba Barat Daya",
+          "6,38"
+        ],
+        [
+          "Nagekeo",
+          "8,14"
+        ],
+        [
+          "Manggarai Timur",
+          "7,70"
+        ],
+        [
+          "Sabu Raijua",
+          "6,98"
+        ],
+        [
+          "Malaka",
+          "7,13"
+        ],
+        [
+          "Kota Kupang",
+          "11,62"
+        ],
+        [
+          "KALIMANTAN BARAT",
+          "7,71"
+        ],
+        [
+          "Sambas",
+          "6,75"
+        ],
+        [
+          "Bengkayang",
+          "7,22"
+        ],
+        [
+          "Landak",
+          "7,24"
+        ],
+        [
+          "Mempawah",
+          "7,20"
+        ],
+        [
+          "Sanggau",
+          "7,44"
+        ],
+        [
+          "Ketapang",
+          "7,55"
+        ],
+        [
+          "Sintang",
+          "7,64"
+        ],
+        [
+          "Kapuas Hulu",
+          "7,82"
+        ],
+        [
+          "Sekadau",
+          "7,13"
+        ],
+        [
+          "Melawi",
+          "7,42"
+        ],
+        [
+          "Kayong Utara",
+          "6,35"
+        ],
+        [
+          "Kubu Raya",
+          "7,04"
+        ],
+        [
+          "Kota Pontianak",
+          "10,45"
+        ],
+        [
+          "Kota Singkawang",
+          "8,21"
+        ],
+        [
+          "KALIMANTAN TENGAH",
+          "8,73"
+        ],
+        [
+          "Kotawaringin Barat",
+          "8,66"
+        ],
+        [
+          "Kotawaringin Timur",
+          "8,17"
+        ],
+        [
+          "Kapuas",
+          "7,84"
+        ],
+        [
+          "Barito Selatan",
+          "9,13"
+        ],
+        [
+          "Barito Utara",
+          "8,91"
+        ],
+        [
+          "Sukamara",
+          "8,17"
+        ],
+        [
+          "Lamandau",
+          "8,67"
+        ],
+        [
+          "Seruyan",
+          "8,00"
+        ],
+        [
+          "Katingan",
+          "8,85"
+        ],
+        [
+          "Pulang Pisau",
+          "8,27"
+        ],
+        [
+          "Gunung Mas",
+          "9,25"
+        ],
+        [
+          "Barito Timur",
+          "9,45"
+        ],
+        [
+          "Murung Raya",
+          "7,81"
+        ],
+        [
+          "Kota Palangka Raya",
+          "11,65"
+        ],
+        [
+          "KALIMANTAN SELATAN",
+          "8,55"
+        ],
+        [
+          "Tanah Laut",
+          "7,92"
+        ],
+        [
+          "Kotabaru",
+          "7,55"
+        ],
+        [
+          "Banjar",
+          "7,94"
+        ],
+        [
+          "Barito Kuala",
+          "7,74"
+        ],
+        [
+          "Tapin",
+          "8,05"
+        ],
+        [
+          "Hulu Sungai Selatan",
+          "7,86"
+        ],
+        [
+          "Hulu Sungai Tengah",
+          "8,29"
+        ],
+        [
+          "Hulu Sungai Utara",
+          "7,77"
+        ],
+        [
+          "Tabalong",
+          "9,14"
+        ],
+        [
+          "Tanah Bumbu",
+          "8,30"
+        ],
+        [
+          "Balangan",
+          "8,03"
+        ],
+        [
+          "Kota Banjarmasin",
+          "10,24"
+        ],
+        [
+          "Kota Banjar Baru",
+          "10,99"
+        ],
+        [
+          "KALIMANTAN TIMUR",
+          "9,99"
+        ],
+        [
+          "Paser",
+          "8,91"
+        ],
+        [
+          "Kutai Barat",
+          "8,85"
+        ],
+        [
+          "Kutai Kartanegara",
+          "9,26"
+        ],
+        [
+          "Kutai Timur",
+          "9,45"
+        ],
+        [
+          "Berau",
+          "9,56"
+        ],
+        [
+          "Penajam Paser Utara",
+          "8,53"
+        ],
+        [
+          "Mahakam Ulu",
+          "8,49"
+        ],
+        [
+          "Kota Balikpapan",
+          "10,93"
+        ],
+        [
+          "Kota Samarinda",
+          "10,93"
+        ],
+        [
+          "Kota Bontang",
+          "10,92"
+        ],
+        [
+          "KALIMANTAN UTARA",
+          "9,34"
+        ],
+        [
+          "Malinau",
+          "9,43"
+        ],
+        [
+          "Bulungan",
+          "9,21"
+        ],
+        [
+          "Tana Tidung",
+          "9,04"
+        ],
+        [
+          "Nunukan",
+          "8,26"
+        ],
+        [
+          "Kota Tarakan",
+          "10,36"
+        ],
+        [
+          "SULAWESI UTARA",
+          "9,77"
+        ],
+        [
+          "Bolaang Mongondow",
+          "8,36"
+        ],
+        [
+          "Minahasa",
+          "10,11"
+        ],
+        [
+          "Kepulauan Sangihe",
+          "8,64"
+        ],
+        [
+          "Kepulauan Talaud",
+          "9,91"
+        ],
+        [
+          "Minahasa Selatan",
+          "9,41"
+        ],
+        [
+          "Minahasa Utara",
+          "10,30"
+        ],
+        [
+          "Bolaang Mongondow Utara",
+          "8,58"
+        ],
+        [
+          "Siau Tagulandang Biaro",
+          "9,25"
+        ],
+        [
+          "Minahasa Tenggara",
+          "9,13"
+        ],
+        [
+          "Bolaang Mongondow Selatan",
+          "8,17"
+        ],
+        [
+          "Bolaang Mongondow Timur",
+          "8,27"
+        ],
+        [
+          "Kota Manado",
+          "11,44"
+        ],
+        [
+          "Kota Bitung",
+          "9,94"
+        ],
+        [
+          "Kota Tomohon",
+          "10,99"
+        ],
+        [
+          "Kota Kotamobagu",
+          "10,33"
+        ],
+        [
+          "SULAWESI TENGAH",
+          "8,96"
+        ],
+        [
+          "Banggai Kepulauan",
+          "8,62"
+        ],
+        [
+          "Banggai",
+          "8,63"
+        ],
+        [
+          "Morowali",
+          "9,37"
+        ],
+        [
+          "Poso",
+          "9,53"
+        ],
+        [
+          "Donggala",
+          "7,99"
+        ],
+        [
+          "Toli-Toli",
+          "8,77"
+        ],
+        [
+          "Buol",
+          "9,09"
+        ],
+        [
+          "Parigi Moutong",
+          "8,04"
+        ],
+        [
+          "Tojo Una-Una",
+          "8,51"
+        ],
+        [
+          "Sigi",
+          "9,03"
+        ],
+        [
+          "Banggai Laut",
+          "8,64"
+        ],
+        [
+          "Morowali Utara",
+          "8,94"
+        ],
+        [
+          "Kota Palu",
+          "11,74"
+        ],
+        [
+          "SULAWESI SELATAN",
+          "8,76"
+        ],
+        [
+          "Kepulauan Selayar",
+          "8,35"
+        ],
+        [
+          "Bulukumba",
+          "8,26"
+        ],
+        [
+          "Bantaeng",
+          "7,09"
+        ],
+        [
+          "Jeneponto",
+          "7,00"
+        ],
+        [
+          "Takalar",
+          "7,66"
+        ],
+        [
+          "Gowa",
+          "8,41"
+        ],
+        [
+          "Sinjai",
+          "7,80"
+        ],
+        [
+          "Maros",
+          "8,03"
+        ],
+        [
+          "Pangkajene dan Kepulauan",
+          "8,31"
+        ],
+        [
+          "Barru",
+          "8,54"
+        ],
+        [
+          "Bone",
+          "7,54"
+        ],
+        [
+          "Soppeng",
+          "8,27"
+        ],
+        [
+          "Wajo",
+          "7,45"
+        ],
+        [
+          "Sidenreng Rappang",
+          "8,20"
+        ],
+        [
+          "Pinrang",
+          "8,30"
+        ],
+        [
+          "Enrekang",
+          "8,94"
+        ],
+        [
+          "Luwu",
+          "8,73"
+        ],
+        [
+          "Tana Toraja",
+          "8,60"
+        ],
+        [
+          "Luwu Utara",
+          "8,14"
+        ],
+        [
+          "Luwu Timur",
+          "8,93"
+        ],
+        [
+          "Toraja Utara",
+          "8,51"
+        ],
+        [
+          "Kota Makasar",
+          "11,56"
+        ],
+        [
+          "Kota Parepare",
+          "10,70"
+        ],
+        [
+          "Kota Palopo",
+          "11,13"
+        ],
+        [
+          "SULAWESI TENGGARA",
+          "9,31"
+        ],
+        [
+          "Buton",
+          "8,49"
+        ],
+        [
+          "Muna",
+          "8,53"
+        ],
+        [
+          "Konawe",
+          "9,56"
+        ],
+        [
+          "Kolaka",
+          "9,35"
+        ],
+        [
+          "Konawe Selatan",
+          "8,51"
+        ],
+        [
+          "Bombana",
+          "8,07"
+        ],
+        [
+          "Wakatobi",
+          "8,51"
+        ],
+        [
+          "Kolaka Utara",
+          "8,81"
+        ],
+        [
+          "Buton Utara",
+          "9,12"
+        ],
+        [
+          "Konawe Utara",
+          "9,60"
+        ],
+        [
+          "Kolaka Timur",
+          "8,40"
+        ],
+        [
+          "Konawe Kepulauan",
+          "9,45"
+        ],
+        [
+          "Muna Barat",
+          "7,86"
+        ],
+        [
+          "Buton Tengah",
+          "7,34"
+        ],
+        [
+          "Buton Selatan",
+          "7,65"
+        ],
+        [
+          "Kota Kendari",
+          "12,53"
+        ],
+        [
+          "Kota Baubau",
+          "11,02"
+        ],
+        [
+          "GORONTALO",
+          "8,10"
+        ],
+        [
+          "Boalemo",
+          "7,30"
+        ],
+        [
+          "Gorontalo",
+          "7,79"
+        ],
+        [
+          "Pohuwato",
+          "7,59"
+        ],
+        [
+          "Bone Bolango",
+          "8,35"
+        ],
+        [
+          "Gorontalo Utara",
+          "7,17"
+        ],
+        [
+          "Kota Gorontalo",
+          "10,40"
+        ],
+        [
+          "SULAWESI BARAT",
+          "8,13"
+        ],
+        [
+          "Majene",
+          "9,28"
+        ],
+        [
+          "Polewali Mandar",
+          "7,71"
+        ],
+        [
+          "Mamasa",
+          "8,11"
+        ],
+        [
+          "Mamuju",
+          "8,16"
+        ],
+        [
+          "Mamuju Utara / Pasangkayu",
+          "8,12"
+        ],
+        [
+          "Mamuju Tengah",
+          "7,73"
+        ],
+        [
+          "MALUKU",
+          "10,20"
+        ],
+        [
+          "Maluku Tenggara Barat / Kepulauan Tanimbar",
+          "9,91"
+        ],
+        [
+          "Maluku Tenggara",
+          "9,79"
+        ],
+        [
+          "Maluku Tengah",
+          "9,78"
+        ],
+        [
+          "Buru",
+          "9,01"
+        ],
+        [
+          "Kepulauan Aru",
+          "8,97"
+        ],
+        [
+          "Seram Bagian Barat",
+          "9,35"
+        ],
+        [
+          "Seram Bagian Timur",
+          "8,82"
+        ],
+        [
+          "Maluku Barat Daya",
+          "8,92"
+        ],
+        [
+          "Buru Selatan",
+          "8,23"
+        ],
+        [
+          "Kota Ambon",
+          "12,22"
+        ],
+        [
+          "Kota Tual",
+          "10,66"
+        ],
+        [
+          "MALUKU UTARA",
+          "9,26"
+        ],
+        [
+          "Halmahera Barat",
+          "8,58"
+        ],
+        [
+          "Halmahera Tengah",
+          "9,19"
+        ],
+        [
+          "Kepulauan Sula",
+          "9,04"
+        ],
+        [
+          "Halmahera Selatan",
+          "8,17"
+        ],
+        [
+          "Halmahera Utara",
+          "8,65"
+        ],
+        [
+          "Halmahera Timur",
+          "8,66"
+        ],
+        [
+          "Pulau Morotai",
+          "7,55"
+        ],
+        [
+          "Pulau Taliabu",
+          "7,97"
+        ],
+        [
+          "Kota Ternate",
+          "12,07"
+        ],
+        [
+          "Kota Tidore Kepulauan",
+          "9,97"
+        ],
+        [
+          "PAPUA BARAT",
+          "7,93"
+        ],
+        [
+          "Fakfak",
+          "9,17"
+        ],
+        [
+          "Kaimana",
+          "8,80"
+        ],
+        [
+          "Teluk Wondama",
+          "7,27"
+        ],
+        [
+          "Teluk Bintuni",
+          "8,51"
+        ],
+        [
+          "Manokwari",
+          "8,54"
+        ],
+        [
+          "Sorong Selatan",
+          "7,62"
+        ],
+        [
+          "Sorong",
+          "8,61"
+        ],
+        [
+          "Raja Ampat",
+          "8,24"
+        ],
+        [
+          "Tambrauw",
+          "5,71"
+        ],
+        [
+          "Maybrat",
+          "7,32"
+        ],
+        [
+          "Manokwari Selatan",
+          "6,96"
+        ],
+        [
+          "Pegunungan Arfak",
+          "5,51"
+        ],
+        [
+          "Kota Sorong",
+          "11,50"
+        ],
+        [
+          "PAPUA BARAT DAYA",
+          "-"
+        ],
+        [
+          "Raja Ampat",
+          "-"
+        ],
+        [
+          "Sorong",
+          "-"
+        ],
+        [
+          "Sorong Selatan",
+          "-"
+        ],
+        [
+          "Maybrat",
+          "-"
+        ],
+        [
+          "Tambrauw",
+          "-"
+        ],
+        [
+          "Kota Sorong",
+          "-"
+        ],
+        [
+          "PAPUA",
+          "7,15"
+        ],
+        [
+          "Merauke",
+          "9,25"
+        ],
+        [
+          "Jayawijaya",
+          "5,98"
+        ],
+        [
+          "Jayapura",
+          "10,32"
+        ],
+        [
+          "Nabire",
+          "10,33"
+        ],
+        [
+          "Kepulauan Yapen",
+          "9,70"
+        ],
+        [
+          "Biak Numfor",
+          "10,54"
+        ],
+        [
+          "Paniai",
+          "4,79"
+        ],
+        [
+          "Puncak Jaya",
+          "4,23"
+        ],
+        [
+          "Mimika",
+          "10,47"
+        ],
+        [
+          "Boven Digoel",
+          "9,25"
+        ],
+        [
+          "Mappi",
+          "6,95"
+        ],
+        [
+          "Asmat",
+          "5,58"
+        ],
+        [
+          "Yahukimo",
+          "4,34"
+        ],
+        [
+          "Pegunungan Bintang",
+          "3,37"
+        ],
+        [
+          "Tolikara",
+          "3,68"
+        ],
+        [
+          "Sarmi",
+          "9,36"
+        ],
+        [
+          "Keerom",
+          "8,57"
+        ],
+        [
+          "Waropen",
+          "9,41"
+        ],
+        [
+          "Supiori",
+          "9,20"
+        ],
+        [
+          "Mamberamo Raya",
+          "6,28"
+        ],
+        [
+          "Nduga",
+          "1,71"
+        ],
+        [
+          "Lanny Jaya",
+          "3,71"
+        ],
+        [
+          "Mamberamo Tengah",
+          "3,63"
+        ],
+        [
+          "Yalimo",
+          "3,34"
+        ],
+        [
+          "Puncak",
+          "2,19"
+        ],
+        [
+          "Dogiyai",
+          "4,97"
+        ],
+        [
+          "Intan Jaya",
+          "3,27"
+        ],
+        [
+          "Deiyai",
+          "3,27"
+        ],
+        [
+          "Kota Jayapura",
+          "11,84"
+        ],
+        [
+          "PAPUA SELATAN",
+          "-"
+        ],
+        [
+          "Merauke",
+          "-"
+        ],
+        [
+          "Boven Digoel",
+          "-"
+        ],
+        [
+          "Mappi",
+          "-"
+        ],
+        [
+          "Asmat",
+          "-"
+        ],
+        [
+          "PAPUA TENGAH",
+          "-"
+        ],
+        [
+          "Mimika",
+          "-"
+        ],
+        [
+          "Dogiyai",
+          "-"
+        ],
+        [
+          "Deiyai",
+          "-"
+        ],
+        [
+          "Nabire",
+          "-"
+        ],
+        [
+          "Paniai",
+          "-"
+        ],
+        [
+          "Intan Jaya",
+          "-"
+        ],
+        [
+          "Puncak",
+          "-"
+        ],
+        [
+          "Puncak Jaya",
+          "-"
+        ],
+        [
+          "PAPUA PEGUNUNGAN",
+          "-"
+        ],
+        [
+          "Nduga",
+          "-"
+        ],
+        [
+          "Jayawijaya",
+          "-"
+        ],
+        [
+          "Lanny Jaya",
+          "-"
+        ],
+        [
+          "Tolikara",
+          "-"
+        ],
+        [
+          "Mamberamo Tengah",
+          "-"
+        ],
+        [
+          "Yalimo",
+          "-"
+        ],
+        [
+          "Yahukimo",
+          "-"
+        ],
+        [
+          "Pegunungan Bintang",
+          "-"
+        ],
+        [
+          "INDONESIA",
+          "8,77"
+        ]
+      ]
+    },
+    "2024": {
+      "headers": [
+        "Provinsi/Kabupaten/Kota/Indonesia",
+        "[Metode Baru] Rata-rata Lama Sekolah (Tahun)",
+        "2024"
+      ],
+      "rows": [
+        [
+          "ACEH",
+          "9,64"
+        ],
+        [
+          "Simeulue",
+          "9,89"
+        ],
+        [
+          "Aceh Singkil",
+          "8,72"
+        ],
+        [
+          "Aceh Selatan",
+          "8,92"
+        ],
+        [
+          "Aceh Tenggara",
+          "10,10"
+        ],
+        [
+          "Aceh Timur",
+          "8,48"
+        ],
+        [
+          "Aceh Tengah",
+          "10,03"
+        ],
+        [
+          "Aceh Barat",
+          "9,99"
+        ],
+        [
+          "Aceh Besar",
+          "10,37"
+        ],
+        [
+          "Pidie",
+          "9,04"
+        ],
+        [
+          "Bireuen",
+          "9,59"
+        ],
+        [
+          "Aceh Utara",
+          "9,11"
+        ],
+        [
+          "Aceh Barat Daya",
+          "8,78"
+        ],
+        [
+          "Gayo Lues",
+          "8,44"
+        ],
+        [
+          "Aceh Tamiang",
+          "9,30"
+        ],
+        [
+          "Nagan Raya",
+          "9,25"
+        ],
+        [
+          "Aceh Jaya",
+          "9,02"
+        ],
+        [
+          "Bener Meriah",
+          "10,13"
+        ],
+        [
+          "Pidie Jaya",
+          "9,59"
+        ],
+        [
+          "Kota Banda Aceh",
+          "13,10"
+        ],
+        [
+          "Kota Sabang",
+          "11,22"
+        ],
+        [
+          "Kota Langsa",
+          "11,28"
+        ],
+        [
+          "Kota Lhokseumawe",
+          "11,31"
+        ],
+        [
+          "Kota Subulussalam",
+          "8,43"
+        ],
+        [
+          "SUMATERA UTARA",
+          "9,93"
+        ],
+        [
+          "Nias",
+          "6,40"
+        ],
+        [
+          "Mandailing Natal",
+          "9,11"
+        ],
+        [
+          "Tapanuli Selatan",
+          "9,56"
+        ],
+        [
+          "Tapanuli Tengah",
+          "8,92"
+        ],
+        [
+          "Tapanuli Utara",
+          "10,31"
+        ],
+        [
+          "Toba Samosir / Toba",
+          "10,77"
+        ],
+        [
+          "Labuhan Batu",
+          "9,50"
+        ],
+        [
+          "Asahan",
+          "8,85"
+        ],
+        [
+          "Simalungun",
+          "9,73"
+        ],
+        [
+          "Dairi",
+          "9,89"
+        ],
+        [
+          "Karo",
+          "10,12"
+        ],
+        [
+          "Deli Serdang",
+          "10,29"
+        ],
+        [
+          "Langkat",
+          "8,74"
+        ],
+        [
+          "Nias Selatan",
+          "6,52"
+        ],
+        [
+          "Humbang Hasundutan",
+          "10,13"
+        ],
+        [
+          "Pakpak Bharat",
+          "9,73"
+        ],
+        [
+          "Samosir",
+          "9,61"
+        ],
+        [
+          "Serdang Bedagai",
+          "9,12"
+        ],
+        [
+          "Batu Bara",
+          "8,51"
+        ],
+        [
+          "Padang Lawas Utara",
+          "9,82"
+        ],
+        [
+          "Padang Lawas",
+          "9,63"
+        ],
+        [
+          "Labuhan Batu Selatan",
+          "9,19"
+        ],
+        [
+          "Labuhan Batu Utara",
+          "9,14"
+        ],
+        [
+          "Nias Utara",
+          "7,05"
+        ],
+        [
+          "Nias Barat",
+          "7,26"
+        ],
+        [
+          "Kota Sibolga",
+          "10,45"
+        ],
+        [
+          "Kota Tanjung Balai",
+          "9,69"
+        ],
+        [
+          "Kota Pematang Siantar",
+          "11,82"
+        ],
+        [
+          "Kota Tebing Tinggi",
+          "10,87"
+        ],
+        [
+          "Kota Medan",
+          "11,79"
+        ],
+        [
+          "Kota Binjai",
+          "11,20"
+        ],
+        [
+          "Kota Padangsidimpuan",
+          "11,13"
+        ],
+        [
+          "Kota Gunungsitoli",
+          "8,76"
+        ],
+        [
+          "SUMATERA BARAT",
+          "9,44"
+        ],
+        [
+          "Kepulauan Mentawai",
+          "8,03"
+        ],
+        [
+          "Pesisir Selatan",
+          "8,81"
+        ],
+        [
+          "Solok",
+          "7,91"
+        ],
+        [
+          "Sijunjung",
+          "8,62"
+        ],
+        [
+          "Tanah Datar",
+          "9,29"
+        ],
+        [
+          "Padang Pariaman",
+          "8,42"
+        ],
+        [
+          "Agam",
+          "9,23"
+        ],
+        [
+          "Lima Puluh Kota",
+          "8,13"
+        ],
+        [
+          "Pasaman",
+          "8,14"
+        ],
+        [
+          "Solok Selatan",
+          "8,85"
+        ],
+        [
+          "Dharmasraya",
+          "8,98"
+        ],
+        [
+          "Pasaman Barat",
+          "8,99"
+        ],
+        [
+          "Kota Padang",
+          "11,63"
+        ],
+        [
+          "Kota Solok",
+          "11,37"
+        ],
+        [
+          "Kota Sawah Lunto",
+          "10,53"
+        ],
+        [
+          "Kota Padang Panjang",
+          "12,00"
+        ],
+        [
+          "Kota Bukittinggi",
+          "11,65"
+        ],
+        [
+          "Kota Payakumbuh",
+          "10,89"
+        ],
+        [
+          "Kota Pariaman",
+          "11,06"
+        ],
+        [
+          "RIAU",
+          "9,43"
+        ],
+        [
+          "Kuantan Singingi",
+          "9,14"
+        ],
+        [
+          "Indragiri Hulu",
+          "8,43"
+        ],
+        [
+          "Indragiri Hilir",
+          "7,32"
+        ],
+        [
+          "Pelalawan",
+          "8,96"
+        ],
+        [
+          "Siak",
+          "9,92"
+        ],
+        [
+          "Kampar",
+          "9,58"
+        ],
+        [
+          "Rokan Hulu",
+          "8,94"
+        ],
+        [
+          "Bengkalis",
+          "9,74"
+        ],
+        [
+          "Rokan Hilir",
+          "8,53"
+        ],
+        [
+          "Kepulauan Meranti",
+          "8,12"
+        ],
+        [
+          "Kota Pekanbaru",
+          "11,96"
+        ],
+        [
+          "Kota Dumai",
+          "10,29"
+        ],
+        [
+          "JAMBI",
+          "8,90"
+        ],
+        [
+          "Kerinci",
+          "8,60"
+        ],
+        [
+          "Merangin",
+          "8,40"
+        ],
+        [
+          "Sarolangun",
+          "8,35"
+        ],
+        [
+          "Batang Hari",
+          "8,35"
+        ],
+        [
+          "Muaro Jambi",
+          "8,70"
+        ],
+        [
+          "Tanjung Jabung Timur",
+          "7,70"
+        ],
+        [
+          "Tanjung Jabung Barat",
+          "8,32"
+        ],
+        [
+          "Tebo",
+          "8,04"
+        ],
+        [
+          "Bungo",
+          "8,60"
+        ],
+        [
+          "Kota Jambi",
+          "11,51"
+        ],
+        [
+          "Kota Sungai Penuh",
+          "10,48"
+        ],
+        [
+          "SUMATERA SELATAN",
+          "8,57"
+        ],
+        [
+          "Ogan Komering Ulu",
+          "8,86"
+        ],
+        [
+          "Ogan Komering Ilir",
+          "7,19"
+        ],
+        [
+          "Muara Enim",
+          "8,27"
+        ],
+        [
+          "Lahat",
+          "8,69"
+        ],
+        [
+          "Musi Rawas",
+          "7,57"
+        ],
+        [
+          "Musi Banyuasin",
+          "7,95"
+        ],
+        [
+          "Banyu Asin",
+          "7,48"
+        ],
+        [
+          "Ogan Komering Ulu Selatan",
+          "8,25"
+        ],
+        [
+          "Ogan Komering Ulu Timur",
+          "8,08"
+        ],
+        [
+          "Ogan Ilir",
+          "8,09"
+        ],
+        [
+          "Empat Lawang",
+          "7,68"
+        ],
+        [
+          "Penukal Abab Lematang Ilir",
+          "7,27"
+        ],
+        [
+          "Musi Rawas Utara",
+          "7,51"
+        ],
+        [
+          "Kota Palembang",
+          "10,93"
+        ],
+        [
+          "Kota Prabumulih",
+          "10,36"
+        ],
+        [
+          "Kota Pagar Alam",
+          "9,44"
+        ],
+        [
+          "Kota Lubuklinggau",
+          "9,94"
+        ],
+        [
+          "BENGKULU",
+          "9,04"
+        ],
+        [
+          "Bengkulu Selatan",
+          "9,42"
+        ],
+        [
+          "Rejang Lebong",
+          "8,81"
+        ],
+        [
+          "Bengkulu Utara",
+          "8,32"
+        ],
+        [
+          "Kaur",
+          "8,47"
+        ],
+        [
+          "Seluma",
+          "8,14"
+        ],
+        [
+          "Mukomuko",
+          "8,57"
+        ],
+        [
+          "Lebong",
+          "8,41"
+        ],
+        [
+          "Kepahiang",
+          "8,37"
+        ],
+        [
+          "Bengkulu Tengah",
+          "7,71"
+        ],
+        [
+          "Kota Bengkulu",
+          "11,84"
+        ],
+        [
+          "LAMPUNG",
+          "8,36"
+        ],
+        [
+          "Lampung Barat",
+          "8,56"
+        ],
+        [
+          "Tanggamus",
+          "7,38"
+        ],
+        [
+          "Lampung Selatan",
+          "7,78"
+        ],
+        [
+          "Lampung Timur",
+          "8,20"
+        ],
+        [
+          "Lampung Tengah",
+          "7,97"
+        ],
+        [
+          "Lampung Utara",
+          "8,38"
+        ],
+        [
+          "Way Kanan",
+          "7,75"
+        ],
+        [
+          "Tulangbawang",
+          "7,65"
+        ],
+        [
+          "Pesawaran",
+          "8,00"
+        ],
+        [
+          "Pringsewu",
+          "8,53"
+        ],
+        [
+          "Mesuji",
+          "7,21"
+        ],
+        [
+          "Tulang Bawang Barat",
+          "7,80"
+        ],
+        [
+          "Pesisir Barat",
+          "8,73"
+        ],
+        [
+          "Kota Bandar Lampung",
+          "10,99"
+        ],
+        [
+          "Kota Metro",
+          "11,01"
+        ],
+        [
+          "KEP. BANGKA BELITUNG",
+          "8,33"
+        ],
+        [
+          "Bangka",
+          "8,45"
+        ],
+        [
+          "Belitung",
+          "9,05"
+        ],
+        [
+          "Bangka Barat",
+          "7,48"
+        ],
+        [
+          "Bangka Tengah",
+          "7,24"
+        ],
+        [
+          "Bangka Selatan",
+          "6,93"
+        ],
+        [
+          "Belitung Timur",
+          "8,99"
+        ],
+        [
+          "Kota Pangkal Pinang",
+          "10,67"
+        ],
+        [
+          "KEPULAUAN RIAU",
+          "10,50"
+        ],
+        [
+          "Karimun",
+          "8,91"
+        ],
+        [
+          "Bintan",
+          "9,15"
+        ],
+        [
+          "Natuna",
+          "9,20"
+        ],
+        [
+          "Lingga",
+          "7,60"
+        ],
+        [
+          "Kepulauan Anambas",
+          "7,53"
+        ],
+        [
+          "Kota Batam",
+          "11,21"
+        ],
+        [
+          "Kota Tanjung Pinang",
+          "10,67"
+        ],
+        [
+          "DKI JAKARTA",
+          "11,49"
+        ],
+        [
+          "Kep. Seribu",
+          "9,26"
+        ],
+        [
+          "Kota Jakarta Selatan",
+          "11,95"
+        ],
+        [
+          "Kota Jakarta Timur",
+          "11,99"
+        ],
+        [
+          "Kota Jakarta Pusat",
+          "11,61"
+        ],
+        [
+          "Kota Jakarta Barat",
+          "11,24"
+        ],
+        [
+          "Kota Jakarta Utara",
+          "10,85"
+        ],
+        [
+          "JAWA BARAT",
+          "8,87"
+        ],
+        [
+          "Bogor",
+          "8,39"
+        ],
+        [
+          "Sukabumi",
+          "7,34"
+        ],
+        [
+          "Cianjur",
+          "7,33"
+        ],
+        [
+          "Bandung",
+          "9,15"
+        ],
+        [
+          "Garut",
+          "7,85"
+        ],
+        [
+          "Tasikmalaya",
+          "7,97"
+        ],
+        [
+          "Ciamis",
+          "8,10"
+        ],
+        [
+          "Kuningan",
+          "7,90"
+        ],
+        [
+          "Cirebon",
+          "7,65"
+        ],
+        [
+          "Majalengka",
+          "7,53"
+        ],
+        [
+          "Sumedang",
+          "8,74"
+        ],
+        [
+          "Indramayu",
+          "6,95"
+        ],
+        [
+          "Subang",
+          "7,46"
+        ],
+        [
+          "Purwakarta",
+          "8,14"
+        ],
+        [
+          "Karawang",
+          "8,05"
+        ],
+        [
+          "Bekasi",
+          "9,76"
+        ],
+        [
+          "Bandung Barat",
+          "8,24"
+        ],
+        [
+          "Pangandaran",
+          "8,10"
+        ],
+        [
+          "Kota Bogor",
+          "10,71"
+        ],
+        [
+          "Kota Sukabumi",
+          "10,38"
+        ],
+        [
+          "Kota Bandung",
+          "11,07"
+        ],
+        [
+          "Kota Cirebon",
+          "10,53"
+        ],
+        [
+          "Kota Bekasi",
+          "11,79"
+        ],
+        [
+          "Kota Depok",
+          "11,59"
+        ],
+        [
+          "Kota Cimahi",
+          "11,52"
+        ],
+        [
+          "Kota Tasikmalaya",
+          "9,63"
+        ],
+        [
+          "Kota Banjar",
+          "8,83"
+        ],
+        [
+          "JAWA TENGAH",
+          "8,02"
+        ],
+        [
+          "Cilacap",
+          "7,40"
+        ],
+        [
+          "Banyumas",
+          "7,91"
+        ],
+        [
+          "Purbalingga",
+          "7,36"
+        ],
+        [
+          "Banjarnegara",
+          "6,87"
+        ],
+        [
+          "Kebumen",
+          "7,87"
+        ],
+        [
+          "Purworejo",
+          "8,65"
+        ],
+        [
+          "Wonosobo",
+          "6,90"
+        ],
+        [
+          "Magelang",
+          "7,83"
+        ],
+        [
+          "Boyolali",
+          "8,17"
+        ],
+        [
+          "Klaten",
+          "9,29"
+        ],
+        [
+          "Sukoharjo",
+          "10,01"
+        ],
+        [
+          "Wonogiri",
+          "7,68"
+        ],
+        [
+          "Karanganyar",
+          "9,26"
+        ],
+        [
+          "Sragen",
+          "7,88"
+        ],
+        [
+          "Grobogan",
+          "7,29"
+        ],
+        [
+          "Blora",
+          "7,26"
+        ],
+        [
+          "Rembang",
+          "7,73"
+        ],
+        [
+          "Pati",
+          "7,82"
+        ],
+        [
+          "Kudus",
+          "9,35"
+        ],
+        [
+          "Jepara",
+          "8,27"
+        ],
+        [
+          "Demak",
+          "8,28"
+        ],
+        [
+          "Semarang",
+          "8,16"
+        ],
+        [
+          "Temanggung",
+          "7,53"
+        ],
+        [
+          "Kendal",
+          "7,74"
+        ],
+        [
+          "Batang",
+          "7,08"
+        ],
+        [
+          "Pekalongan",
+          "7,48"
+        ],
+        [
+          "Pemalang",
+          "6,56"
+        ],
+        [
+          "Tegal",
+          "7,36"
+        ],
+        [
+          "Brebes",
+          "6,41"
+        ],
+        [
+          "Kota Magelang",
+          "11,43"
+        ],
+        [
+          "Kota Surakarta",
+          "11,25"
+        ],
+        [
+          "Kota Salatiga",
+          "11,48"
+        ],
+        [
+          "Kota Semarang",
+          "11,05"
+        ],
+        [
+          "Kota Pekalongan",
+          "9,34"
+        ],
+        [
+          "Kota Tegal",
+          "9,28"
+        ],
+        [
+          "D I YOGYAKARTA",
+          "9,92"
+        ],
+        [
+          "Kulon Progo",
+          "9,20"
+        ],
+        [
+          "Bantul",
+          "9,81"
+        ],
+        [
+          "Gunung Kidul",
+          "7,35"
+        ],
+        [
+          "Sleman",
+          "11,33"
+        ],
+        [
+          "Kota Yogyakarta",
+          "12,12"
+        ],
+        [
+          "JAWA TIMUR",
+          "8,28"
+        ],
+        [
+          "Pacitan",
+          "7,90"
+        ],
+        [
+          "Ponorogo",
+          "7,80"
+        ],
+        [
+          "Trenggalek",
+          "7,92"
+        ],
+        [
+          "Tulungagung",
+          "8,68"
+        ],
+        [
+          "Blitar",
+          "7,87"
+        ],
+        [
+          "Kediri",
+          "8,26"
+        ],
+        [
+          "Malang",
+          "7,80"
+        ],
+        [
+          "Lumajang",
+          "7,27"
+        ],
+        [
+          "Jember",
+          "6,54"
+        ],
+        [
+          "Banyuwangi",
+          "7,78"
+        ],
+        [
+          "Bondowoso",
+          "6,53"
+        ],
+        [
+          "Situbondo",
+          "6,93"
+        ],
+        [
+          "Probolinggo",
+          "6,31"
+        ],
+        [
+          "Pasuruan",
+          "7,46"
+        ],
+        [
+          "Sidoarjo",
+          "10,91"
+        ],
+        [
+          "Mojokerto",
+          "9,13"
+        ],
+        [
+          "Jombang",
+          "8,78"
+        ],
+        [
+          "Nganjuk",
+          "8,25"
+        ],
+        [
+          "Madiun",
+          "8,20"
+        ],
+        [
+          "Magetan",
+          "8,69"
+        ],
+        [
+          "Ngawi",
+          "7,84"
+        ],
+        [
+          "Bojonegoro",
+          "7,59"
+        ],
+        [
+          "Tuban",
+          "7,53"
+        ],
+        [
+          "Lamongan",
+          "8,48"
+        ],
+        [
+          "Gresik",
+          "10,03"
+        ],
+        [
+          "Bangkalan",
+          "6,01"
+        ],
+        [
+          "Sampang",
+          "5,08"
+        ],
+        [
+          "Pamekasan",
+          "7,17"
+        ],
+        [
+          "Sumenep",
+          "6,10"
+        ],
+        [
+          "Kota Kediri",
+          "10,92"
+        ],
+        [
+          "Kota Blitar",
+          "10,82"
+        ],
+        [
+          "Kota Malang",
+          "11,14"
+        ],
+        [
+          "Kota Probolinggo",
+          "9,72"
+        ],
+        [
+          "Kota Pasuruan",
+          "9,94"
+        ],
+        [
+          "Kota Mojokerto",
+          "11,38"
+        ],
+        [
+          "Kota Madiun",
+          "12,11"
+        ],
+        [
+          "Kota Surabaya",
+          "10,89"
+        ],
+        [
+          "Kota Batu",
+          "9,87"
+        ],
+        [
+          "BANTEN",
+          "9,23"
+        ],
+        [
+          "Pandeglang",
+          "7,16"
+        ],
+        [
+          "Lebak",
+          "6,61"
+        ],
+        [
+          "Tangerang",
+          "9,06"
+        ],
+        [
+          "Serang",
+          "7,88"
+        ],
+        [
+          "Kota Tangerang",
+          "11,14"
+        ],
+        [
+          "Kota Cilegon",
+          "10,39"
+        ],
+        [
+          "Kota Serang",
+          "8,93"
+        ],
+        [
+          "Kota Tangerang Selatan",
+          "11,86"
+        ],
+        [
+          "BALI",
+          "9,54"
+        ],
+        [
+          "Jembrana",
+          "8,70"
+        ],
+        [
+          "Tabanan",
+          "9,57"
+        ],
+        [
+          "Badung",
+          "11,14"
+        ],
+        [
+          "Gianyar",
+          "9,84"
+        ],
+        [
+          "Klungkung",
+          "8,74"
+        ],
+        [
+          "Bangli",
+          "7,58"
+        ],
+        [
+          "Karangasem",
+          "6,70"
+        ],
+        [
+          "Buleleng",
+          "7,69"
+        ],
+        [
+          "Kota Denpasar",
+          "11,53"
+        ],
+        [
+          "NUSA TENGGARA BARAT",
+          "7,87"
+        ],
+        [
+          "Lombok Barat",
+          "6,88"
+        ],
+        [
+          "Lombok Tengah",
+          "6,73"
+        ],
+        [
+          "Lombok Timur",
+          "7,36"
+        ],
+        [
+          "Sumbawa",
+          "8,59"
+        ],
+        [
+          "Dompu",
+          "9,04"
+        ],
+        [
+          "Bima",
+          "8,30"
+        ],
+        [
+          "Sumbawa Barat",
+          "8,99"
+        ],
+        [
+          "Lombok Utara",
+          "6,40"
+        ],
+        [
+          "Kota Mataram",
+          "9,58"
+        ],
+        [
+          "Kota Bima",
+          "10,96"
+        ],
+        [
+          "NUSA TENGGARA TIMUR",
+          "8,02"
+        ],
+        [
+          "Sumba Barat",
+          "7,17"
+        ],
+        [
+          "Sumba Timur",
+          "7,77"
+        ],
+        [
+          "Kupang",
+          "7,62"
+        ],
+        [
+          "Timor Tengah Selatan",
+          "7,21"
+        ],
+        [
+          "Timor Tengah Utara",
+          "8,17"
+        ],
+        [
+          "Belu",
+          "7,50"
+        ],
+        [
+          "Alor",
+          "8,61"
+        ],
+        [
+          "Lembata",
+          "8,27"
+        ],
+        [
+          "Flores Timur",
+          "8,06"
+        ],
+        [
+          "Sikka",
+          "6,99"
+        ],
+        [
+          "Ende",
+          "8,29"
+        ],
+        [
+          "Ngada",
+          "8,83"
+        ],
+        [
+          "Manggarai",
+          "7,91"
+        ],
+        [
+          "Rote Ndao",
+          "7,83"
+        ],
+        [
+          "Manggarai Barat",
+          "8,21"
+        ],
+        [
+          "Sumba Tengah",
+          "7,23"
+        ],
+        [
+          "Sumba Barat Daya",
+          "6,39"
+        ],
+        [
+          "Nagekeo",
+          "8,23"
+        ],
+        [
+          "Manggarai Timur",
+          "7,96"
+        ],
+        [
+          "Sabu Raijua",
+          "6,99"
+        ],
+        [
+          "Malaka",
+          "7,14"
+        ],
+        [
+          "Kota Kupang",
+          "11,64"
+        ],
+        [
+          "KALIMANTAN BARAT",
+          "7,78"
+        ],
+        [
+          "Sambas",
+          "6,76"
+        ],
+        [
+          "Bengkayang",
+          "7,41"
+        ],
+        [
+          "Landak",
+          "7,46"
+        ],
+        [
+          "Mempawah",
+          "7,21"
+        ],
+        [
+          "Sanggau",
+          "7,47"
+        ],
+        [
+          "Ketapang",
+          "7,68"
+        ],
+        [
+          "Sintang",
+          "7,65"
+        ],
+        [
+          "Kapuas Hulu",
+          "8,03"
+        ],
+        [
+          "Sekadau",
+          "7,23"
+        ],
+        [
+          "Melawi",
+          "7,66"
+        ],
+        [
+          "Kayong Utara",
+          "6,54"
+        ],
+        [
+          "Kubu Raya",
+          "7,05"
+        ],
+        [
+          "Kota Pontianak",
+          "10,47"
+        ],
+        [
+          "Kota Singkawang",
+          "8,22"
+        ],
+        [
+          "KALIMANTAN TENGAH",
+          "8,81"
+        ],
+        [
+          "Kotawaringin Barat",
+          "8,77"
+        ],
+        [
+          "Kotawaringin Timur",
+          "8,18"
+        ],
+        [
+          "Kapuas",
+          "7,93"
+        ],
+        [
+          "Barito Selatan",
+          "9,22"
+        ],
+        [
+          "Barito Utara",
+          "8,92"
+        ],
+        [
+          "Sukamara",
+          "8,18"
+        ],
+        [
+          "Lamandau",
+          "8,82"
+        ],
+        [
+          "Seruyan",
+          "8,01"
+        ],
+        [
+          "Katingan",
+          "8,95"
+        ],
+        [
+          "Pulang Pisau",
+          "8,42"
+        ],
+        [
+          "Gunung Mas",
+          "9,37"
+        ],
+        [
+          "Barito Timur",
+          "9,54"
+        ],
+        [
+          "Murung Raya",
+          "7,94"
+        ],
+        [
+          "Kota Palangka Raya",
+          "11,66"
+        ],
+        [
+          "KALIMANTAN SELATAN",
+          "8,62"
+        ],
+        [
+          "Tanah Laut",
+          "7,94"
+        ],
+        [
+          "Kotabaru",
+          "7,56"
+        ],
+        [
+          "Banjar",
+          "7,95"
+        ],
+        [
+          "Barito Kuala",
+          "7,92"
+        ],
+        [
+          "Tapin",
+          "8,15"
+        ],
+        [
+          "Hulu Sungai Selatan",
+          "8,09"
+        ],
+        [
+          "Hulu Sungai Tengah",
+          "8,35"
+        ],
+        [
+          "Hulu Sungai Utara",
+          "7,78"
+        ],
+        [
+          "Tabalong",
+          "9,15"
+        ],
+        [
+          "Tanah Bumbu",
+          "8,43"
+        ],
+        [
+          "Balangan",
+          "8,13"
+        ],
+        [
+          "Kota Banjarmasin",
+          "10,35"
+        ],
+        [
+          "Kota Banjar Baru",
+          "11,00"
+        ],
+        [
+          "KALIMANTAN TIMUR",
+          "10,02"
+        ],
+        [
+          "Paser",
+          "8,92"
+        ],
+        [
+          "Kutai Barat",
+          "8,89"
+        ],
+        [
+          "Kutai Kartanegara",
+          "9,27"
+        ],
+        [
+          "Kutai Timur",
+          "9,47"
+        ],
+        [
+          "Berau",
+          "9,57"
+        ],
+        [
+          "Penajam Paser Utara",
+          "8,57"
+        ],
+        [
+          "Mahakam Ulu",
+          "8,50"
+        ],
+        [
+          "Kota Balikpapan",
+          "10,99"
+        ],
+        [
+          "Kota Samarinda",
+          "10,95"
+        ],
+        [
+          "Kota Bontang",
+          "10,97"
+        ],
+        [
+          "KALIMANTAN UTARA",
+          "9,35"
+        ],
+        [
+          "Malinau",
+          "9,63"
+        ],
+        [
+          "Bulungan",
+          "9,23"
+        ],
+        [
+          "Tana Tidung",
+          "9,24"
+        ],
+        [
+          "Nunukan",
+          "8,39"
+        ],
+        [
+          "Kota Tarakan",
+          "10,37"
+        ],
+        [
+          "SULAWESI UTARA",
+          "9,84"
+        ],
+        [
+          "Bolaang Mongondow",
+          "8,38"
+        ],
+        [
+          "Minahasa",
+          "10,23"
+        ],
+        [
+          "Kepulauan Sangihe",
+          "8,65"
+        ],
+        [
+          "Kepulauan Talaud",
+          "9,96"
+        ],
+        [
+          "Minahasa Selatan",
+          "9,43"
+        ],
+        [
+          "Minahasa Utara",
+          "10,35"
+        ],
+        [
+          "Bolaang Mongondow Utara",
+          "8,61"
+        ],
+        [
+          "Siau Tagulandang Biaro",
+          "9,43"
+        ],
+        [
+          "Minahasa Tenggara",
+          "9,14"
+        ],
+        [
+          "Bolaang Mongondow Selatan",
+          "8,28"
+        ],
+        [
+          "Bolaang Mongondow Timur",
+          "8,29"
+        ],
+        [
+          "Kota Manado",
+          "11,46"
+        ],
+        [
+          "Kota Bitung",
+          "9,96"
+        ],
+        [
+          "Kota Tomohon",
+          "11,03"
+        ],
+        [
+          "Kota Kotamobagu",
+          "10,35"
+        ],
+        [
+          "SULAWESI TENGAH",
+          "9,04"
+        ],
+        [
+          "Banggai Kepulauan",
+          "8,70"
+        ],
+        [
+          "Banggai",
+          "8,81"
+        ],
+        [
+          "Morowali",
+          "9,38"
+        ],
+        [
+          "Poso",
+          "9,54"
+        ],
+        [
+          "Donggala",
+          "8,00"
+        ],
+        [
+          "Toli-Toli",
+          "8,91"
+        ],
+        [
+          "Buol",
+          "9,20"
+        ],
+        [
+          "Parigi Moutong",
+          "8,05"
+        ],
+        [
+          "Tojo Una-Una",
+          "8,56"
+        ],
+        [
+          "Sigi",
+          "9,04"
+        ],
+        [
+          "Banggai Laut",
+          "8,65"
+        ],
+        [
+          "Morowali Utara",
+          "9,13"
+        ],
+        [
+          "Kota Palu",
+          "11,75"
+        ],
+        [
+          "SULAWESI SELATAN",
+          "8,86"
+        ],
+        [
+          "Kepulauan Selayar",
+          "8,49"
+        ],
+        [
+          "Bulukumba",
+          "8,52"
+        ],
+        [
+          "Bantaeng",
+          "7,26"
+        ],
+        [
+          "Jeneponto",
+          "7,01"
+        ],
+        [
+          "Takalar",
+          "7,73"
+        ],
+        [
+          "Gowa",
+          "8,53"
+        ],
+        [
+          "Sinjai",
+          "7,82"
+        ],
+        [
+          "Maros",
+          "8,05"
+        ],
+        [
+          "Pangkajene dan Kepulauan",
+          "8,47"
+        ],
+        [
+          "Barru",
+          "8,80"
+        ],
+        [
+          "Bone",
+          "7,55"
+        ],
+        [
+          "Soppeng",
+          "8,45"
+        ],
+        [
+          "Wajo",
+          "7,46"
+        ],
+        [
+          "Sidenreng Rappang",
+          "8,21"
+        ],
+        [
+          "Pinrang",
+          "8,53"
+        ],
+        [
+          "Enrekang",
+          "9,11"
+        ],
+        [
+          "Luwu",
+          "8,81"
+        ],
+        [
+          "Tana Toraja",
+          "8,77"
+        ],
+        [
+          "Luwu Utara",
+          "8,37"
+        ],
+        [
+          "Luwu Timur",
+          "8,94"
+        ],
+        [
+          "Toraja Utara",
+          "8,54"
+        ],
+        [
+          "Kota Makasar",
+          "11,57"
+        ],
+        [
+          "Kota Parepare",
+          "10,88"
+        ],
+        [
+          "Kota Palopo",
+          "11,16"
+        ],
+        [
+          "SULAWESI TENGGARA",
+          "9,42"
+        ],
+        [
+          "Buton",
+          "8,63"
+        ],
+        [
+          "Muna",
+          "8,71"
+        ],
+        [
+          "Konawe",
+          "9,69"
+        ],
+        [
+          "Kolaka",
+          "9,38"
+        ],
+        [
+          "Konawe Selatan",
+          "8,76"
+        ],
+        [
+          "Bombana",
+          "8,10"
+        ],
+        [
+          "Wakatobi",
+          "8,53"
+        ],
+        [
+          "Kolaka Utara",
+          "8,82"
+        ],
+        [
+          "Buton Utara",
+          "9,24"
+        ],
+        [
+          "Konawe Utara",
+          "9,61"
+        ],
+        [
+          "Kolaka Timur",
+          "8,43"
+        ],
+        [
+          "Konawe Kepulauan",
+          "9,46"
+        ],
+        [
+          "Muna Barat",
+          "8,09"
+        ],
+        [
+          "Buton Tengah",
+          "7,35"
+        ],
+        [
+          "Buton Selatan",
+          "7,75"
+        ],
+        [
+          "Kota Kendari",
+          "12,55"
+        ],
+        [
+          "Kota Baubau",
+          "11,03"
+        ],
+        [
+          "GORONTALO",
+          "8,29"
+        ],
+        [
+          "Boalemo",
+          "7,31"
+        ],
+        [
+          "Gorontalo",
+          "7,95"
+        ],
+        [
+          "Pohuwato",
+          "7,78"
+        ],
+        [
+          "Bone Bolango",
+          "8,52"
+        ],
+        [
+          "Gorontalo Utara",
+          "7,40"
+        ],
+        [
+          "Kota Gorontalo",
+          "10,41"
+        ],
+        [
+          "SULAWESI BARAT",
+          "8,15"
+        ],
+        [
+          "Majene",
+          "9,46"
+        ],
+        [
+          "Polewali Mandar",
+          "7,72"
+        ],
+        [
+          "Mamasa",
+          "8,13"
+        ],
+        [
+          "Mamuju",
+          "8,35"
+        ],
+        [
+          "Mamuju Utara / Pasangkayu",
+          "8,13"
+        ],
+        [
+          "Mamuju Tengah",
+          "7,94"
+        ],
+        [
+          "MALUKU",
+          "10,26"
+        ],
+        [
+          "Maluku Tenggara Barat / Kepulauan Tanimbar",
+          "9,92"
+        ],
+        [
+          "Maluku Tenggara",
+          "9,84"
+        ],
+        [
+          "Maluku Tengah",
+          "9,79"
+        ],
+        [
+          "Buru",
+          "9,02"
+        ],
+        [
+          "Kepulauan Aru",
+          "9,21"
+        ],
+        [
+          "Seram Bagian Barat",
+          "9,59"
+        ],
+        [
+          "Seram Bagian Timur",
+          "9,00"
+        ],
+        [
+          "Maluku Barat Daya",
+          "9,13"
+        ],
+        [
+          "Buru Selatan",
+          "8,48"
+        ],
+        [
+          "Kota Ambon",
+          "12,24"
+        ],
+        [
+          "Kota Tual",
+          "10,67"
+        ],
+        [
+          "MALUKU UTARA",
+          "9,37"
+        ],
+        [
+          "Halmahera Barat",
+          "8,59"
+        ],
+        [
+          "Halmahera Tengah",
+          "9,20"
+        ],
+        [
+          "Kepulauan Sula",
+          "9,17"
+        ],
+        [
+          "Halmahera Selatan",
+          "8,42"
+        ],
+        [
+          "Halmahera Utara",
+          "8,67"
+        ],
+        [
+          "Halmahera Timur",
+          "8,88"
+        ],
+        [
+          "Pulau Morotai",
+          "7,73"
+        ],
+        [
+          "Pulau Taliabu",
+          "7,99"
+        ],
+        [
+          "Kota Ternate",
+          "12,08"
+        ],
+        [
+          "Kota Tidore Kepulauan",
+          "10,12"
+        ],
+        [
+          "PAPUA BARAT",
+          "7,86"
+        ],
+        [
+          "Fakfak",
+          "9,32"
+        ],
+        [
+          "Kaimana",
+          "8,97"
+        ],
+        [
+          "Teluk Wondama",
+          "7,38"
+        ],
+        [
+          "Teluk Bintuni",
+          "8,67"
+        ],
+        [
+          "Manokwari",
+          "8,67"
+        ],
+        [
+          "Sorong Selatan",
+          "-"
+        ],
+        [
+          "Sorong",
+          "-"
+        ],
+        [
+          "Raja Ampat",
+          "-"
+        ],
+        [
+          "Tambrauw",
+          "-"
+        ],
+        [
+          "Maybrat",
+          "-"
+        ],
+        [
+          "Manokwari Selatan",
+          "7,17"
+        ],
+        [
+          "Pegunungan Arfak",
+          "5,72"
+        ],
+        [
+          "Kota Sorong",
+          "-"
+        ],
+        [
+          "PAPUA BARAT DAYA",
+          "8,39"
+        ],
+        [
+          "Raja Ampat",
+          "8,40"
+        ],
+        [
+          "Sorong",
+          "8,74"
+        ],
+        [
+          "Sorong Selatan",
+          "7,76"
+        ],
+        [
+          "Maybrat",
+          "7,44"
+        ],
+        [
+          "Tambrauw",
+          "5,89"
+        ],
+        [
+          "Kota Sorong",
+          "11,57"
+        ],
+        [
+          "PAPUA",
+          "9,82"
+        ],
+        [
+          "Merauke",
+          "-"
+        ],
+        [
+          "Jayawijaya",
+          "-"
+        ],
+        [
+          "Jayapura",
+          "10,57"
+        ],
+        [
+          "Nabire",
+          "-"
+        ],
+        [
+          "Kepulauan Yapen",
+          "9,71"
+        ],
+        [
+          "Biak Numfor",
+          "10,55"
+        ],
+        [
+          "Paniai",
+          "-"
+        ],
+        [
+          "Puncak Jaya",
+          "-"
+        ],
+        [
+          "Mimika",
+          "-"
+        ],
+        [
+          "Boven Digoel",
+          "-"
+        ],
+        [
+          "Mappi",
+          "-"
+        ],
+        [
+          "Asmat",
+          "-"
+        ],
+        [
+          "Yahukimo",
+          "-"
+        ],
+        [
+          "Pegunungan Bintang",
+          "-"
+        ],
+        [
+          "Tolikara",
+          "-"
+        ],
+        [
+          "Sarmi",
+          "9,61"
+        ],
+        [
+          "Keerom",
+          "8,58"
+        ],
+        [
+          "Waropen",
+          "9,42"
+        ],
+        [
+          "Supiori",
+          "9,21"
+        ],
+        [
+          "Mamberamo Raya",
+          "6,49"
+        ],
+        [
+          "Nduga",
+          "-"
+        ],
+        [
+          "Lanny Jaya",
+          "-"
+        ],
+        [
+          "Mamberamo Tengah",
+          "-"
+        ],
+        [
+          "Yalimo",
+          "-"
+        ],
+        [
+          "Puncak",
+          "-"
+        ],
+        [
+          "Dogiyai",
+          "-"
+        ],
+        [
+          "Intan Jaya",
+          "-"
+        ],
+        [
+          "Deiyai",
+          "-"
+        ],
+        [
+          "Kota Jayapura",
+          "12,07"
+        ],
+        [
+          "PAPUA SELATAN",
+          "8,38"
+        ],
+        [
+          "Merauke",
+          "9,37"
+        ],
+        [
+          "Boven Digoel",
+          "9,42"
+        ],
+        [
+          "Mappi",
+          "7,16"
+        ],
+        [
+          "Asmat",
+          "5,82"
+        ],
+        [
+          "PAPUA TENGAH",
+          "6,12"
+        ],
+        [
+          "Mimika",
+          "10,72"
+        ],
+        [
+          "Dogiyai",
+          "4,98"
+        ],
+        [
+          "Deiyai",
+          "3,29"
+        ],
+        [
+          "Nabire",
+          "10,42"
+        ],
+        [
+          "Paniai",
+          "4,81"
+        ],
+        [
+          "Intan Jaya",
+          "3,28"
+        ],
+        [
+          "Puncak",
+          "2,39"
+        ],
+        [
+          "Puncak Jaya",
+          "4,42"
+        ],
+        [
+          "PAPUA PEGUNUNGAN",
+          "4,21"
+        ],
+        [
+          "Nduga",
+          "1,92"
+        ],
+        [
+          "Jayawijaya",
+          "5,99"
+        ],
+        [
+          "Lanny Jaya",
+          "3,83"
+        ],
+        [
+          "Tolikara",
+          "3,69"
+        ],
+        [
+          "Mamberamo Tengah",
+          "3,70"
+        ],
+        [
+          "Yalimo",
+          "3,55"
+        ],
+        [
+          "Yahukimo",
+          "4,35"
+        ],
+        [
+          "Pegunungan Bintang",
+          "3,51"
+        ],
+        [
+          "INDONESIA",
+          "8,85"
+        ]
+      ]
+    },
+    "2025": {
+      "headers": [
+        "Provinsi/Kabupaten/Kota/Indonesia",
+        "[Metode Baru] Rata-rata Lama Sekolah (Tahun)",
+        "2025"
+      ],
+      "rows": [
+        [
+          "ACEH",
+          "9,95"
+        ],
+        [
+          "Simeulue",
+          "10,09"
+        ],
+        [
+          "Aceh Singkil",
+          "9,05"
+        ],
+        [
+          "Aceh Selatan",
+          "9,25"
+        ],
+        [
+          "Aceh Tenggara",
+          "10,39"
+        ],
+        [
+          "Aceh Timur",
+          "8,80"
+        ],
+        [
+          "Aceh Tengah",
+          "10,35"
+        ],
+        [
+          "Aceh Barat",
+          "10,27"
+        ],
+        [
+          "Aceh Besar",
+          "10,69"
+        ],
+        [
+          "Pidie",
+          "9,37"
+        ],
+        [
+          "Bireuen",
+          "9,92"
+        ],
+        [
+          "Aceh Utara",
+          "9,38"
+        ],
+        [
+          "Aceh Barat Daya",
+          "9,11"
+        ],
+        [
+          "Gayo Lues",
+          "8,75"
+        ],
+        [
+          "Aceh Tamiang",
+          "9,42"
+        ],
+        [
+          "Nagan Raya",
+          "9,57"
+        ],
+        [
+          "Aceh Jaya",
+          "9,34"
+        ],
+        [
+          "Bener Meriah",
+          "10,41"
+        ],
+        [
+          "Pidie Jaya",
+          "9,80"
+        ],
+        [
+          "Kota Banda Aceh",
+          "13,37"
+        ],
+        [
+          "Kota Sabang",
+          "11,23"
+        ],
+        [
+          "Kota Langsa",
+          "11,60"
+        ],
+        [
+          "Kota Lhokseumawe",
+          "11,64"
+        ],
+        [
+          "Kota Subulussalam",
+          "8,75"
+        ],
+        [
+          "SUMATERA UTARA",
+          "10,08"
+        ],
+        [
+          "Nias",
+          "6,41"
+        ],
+        [
+          "Mandailing Natal",
+          "9,17"
+        ],
+        [
+          "Tapanuli Selatan",
+          "9,60"
+        ],
+        [
+          "Tapanuli Tengah",
+          "8,93"
+        ],
+        [
+          "Tapanuli Utara",
+          "10,50"
+        ],
+        [
+          "Toba Samosir / Toba",
+          "10,78"
+        ],
+        [
+          "Labuhan Batu",
+          "9,53"
+        ],
+        [
+          "Asahan",
+          "9,06"
+        ],
+        [
+          "Simalungun",
+          "9,74"
+        ],
+        [
+          "Dairi",
+          "10,09"
+        ],
+        [
+          "Karo",
+          "10,30"
+        ],
+        [
+          "Deli Serdang",
+          "10,50"
+        ],
+        [
+          "Langkat",
+          "8,95"
+        ],
+        [
+          "Nias Selatan",
+          "6,61"
+        ],
+        [
+          "Humbang Hasundutan",
+          "10,26"
+        ],
+        [
+          "Pakpak Bharat",
+          "9,94"
+        ],
+        [
+          "Samosir",
+          "9,81"
+        ],
+        [
+          "Serdang Bedagai",
+          "9,13"
+        ],
+        [
+          "Batu Bara",
+          "8,71"
+        ],
+        [
+          "Padang Lawas Utara",
+          "10,05"
+        ],
+        [
+          "Padang Lawas",
+          "9,64"
+        ],
+        [
+          "Labuhan Batu Selatan",
+          "9,29"
+        ],
+        [
+          "Labuhan Batu Utara",
+          "9,15"
+        ],
+        [
+          "Nias Utara",
+          "7,25"
+        ],
+        [
+          "Nias Barat",
+          "7,43"
+        ],
+        [
+          "Kota Sibolga",
+          "10,46"
+        ],
+        [
+          "Kota Tanjung Balai",
+          "9,90"
+        ],
+        [
+          "Kota Pematang Siantar",
+          "11,83"
+        ],
+        [
+          "Kota Tebing Tinggi",
+          "10,88"
+        ],
+        [
+          "Kota Medan",
+          "11,80"
+        ],
+        [
+          "Kota Binjai",
+          "11,21"
+        ],
+        [
+          "Kota Padangsidimpuan",
+          "11,22"
+        ],
+        [
+          "Kota Gunungsitoli",
+          "8,95"
+        ],
+        [
+          "SUMATERA BARAT",
+          "9,77"
+        ],
+        [
+          "Kepulauan Mentawai",
+          "8,21"
+        ],
+        [
+          "Pesisir Selatan",
+          "9,06"
+        ],
+        [
+          "Solok",
+          "8,25"
+        ],
+        [
+          "Sijunjung",
+          "8,66"
+        ],
+        [
+          "Tanah Datar",
+          "9,46"
+        ],
+        [
+          "Padang Pariaman",
+          "8,78"
+        ],
+        [
+          "Agam",
+          "9,57"
+        ],
+        [
+          "Lima Puluh Kota",
+          "8,49"
+        ],
+        [
+          "Pasaman",
+          "8,49"
+        ],
+        [
+          "Solok Selatan",
+          "9,20"
+        ],
+        [
+          "Dharmasraya",
+          "9,31"
+        ],
+        [
+          "Pasaman Barat",
+          "9,28"
+        ],
+        [
+          "Kota Padang",
+          "11,64"
+        ],
+        [
+          "Kota Solok",
+          "11,38"
+        ],
+        [
+          "Kota Sawah Lunto",
+          "10,54"
+        ],
+        [
+          "Kota Padang Panjang",
+          "12,01"
+        ],
+        [
+          "Kota Bukittinggi",
+          "11,66"
+        ],
+        [
+          "Kota Payakumbuh",
+          "11,08"
+        ],
+        [
+          "Kota Pariaman",
+          "11,32"
+        ],
+        [
+          "RIAU",
+          "9,55"
+        ],
+        [
+          "Kuantan Singingi",
+          "9,33"
+        ],
+        [
+          "Indragiri Hulu",
+          "8,62"
+        ],
+        [
+          "Indragiri Hilir",
+          "7,49"
+        ],
+        [
+          "Pelalawan",
+          "8,97"
+        ],
+        [
+          "Siak",
+          "9,93"
+        ],
+        [
+          "Kampar",
+          "9,78"
+        ],
+        [
+          "Rokan Hulu",
+          "9,11"
+        ],
+        [
+          "Bengkalis",
+          "9,93"
+        ],
+        [
+          "Rokan Hilir",
+          "8,55"
+        ],
+        [
+          "Kepulauan Meranti",
+          "8,13"
+        ],
+        [
+          "Kota Pekanbaru",
+          "12,08"
+        ],
+        [
+          "Kota Dumai",
+          "10,30"
+        ],
+        [
+          "JAMBI",
+          "8,95"
+        ],
+        [
+          "Kerinci",
+          "8,76"
+        ],
+        [
+          "Merangin",
+          "8,41"
+        ],
+        [
+          "Sarolangun",
+          "8,60"
+        ],
+        [
+          "Batang Hari",
+          "8,41"
+        ],
+        [
+          "Muaro Jambi",
+          "8,72"
+        ],
+        [
+          "Tanjung Jabung Timur",
+          "7,71"
+        ],
+        [
+          "Tanjung Jabung Barat",
+          "8,54"
+        ],
+        [
+          "Tebo",
+          "8,05"
+        ],
+        [
+          "Bungo",
+          "8,61"
+        ],
+        [
+          "Kota Jambi",
+          "11,59"
+        ],
+        [
+          "Kota Sungai Penuh",
+          "10,75"
+        ],
+        [
+          "SUMATERA SELATAN",
+          "8,91"
+        ],
+        [
+          "Ogan Komering Ulu",
+          "9,07"
+        ],
+        [
+          "Ogan Komering Ilir",
+          "7,49"
+        ],
+        [
+          "Muara Enim",
+          "8,45"
+        ],
+        [
+          "Lahat",
+          "9,03"
+        ],
+        [
+          "Musi Rawas",
+          "7,61"
+        ],
+        [
+          "Musi Banyuasin",
+          "8,29"
+        ],
+        [
+          "Banyu Asin",
+          "7,65"
+        ],
+        [
+          "Ogan Komering Ulu Selatan",
+          "8,48"
+        ],
+        [
+          "Ogan Komering Ulu Timur",
+          "8,13"
+        ],
+        [
+          "Ogan Ilir",
+          "8,16"
+        ],
+        [
+          "Empat Lawang",
+          "8,02"
+        ],
+        [
+          "Penukal Abab Lematang Ilir",
+          "7,42"
+        ],
+        [
+          "Musi Rawas Utara",
+          "7,80"
+        ],
+        [
+          "Kota Palembang",
+          "11,25"
+        ],
+        [
+          "Kota Prabumulih",
+          "10,37"
+        ],
+        [
+          "Kota Pagar Alam",
+          "9,78"
+        ],
+        [
+          "Kota Lubuklinggau",
+          "10,15"
+        ],
+        [
+          "BENGKULU",
+          "9,23"
+        ],
+        [
+          "Bengkulu Selatan",
+          "9,60"
+        ],
+        [
+          "Rejang Lebong",
+          "9,05"
+        ],
+        [
+          "Bengkulu Utara",
+          "8,35"
+        ],
+        [
+          "Kaur",
+          "8,71"
+        ],
+        [
+          "Seluma",
+          "8,34"
+        ],
+        [
+          "Mukomuko",
+          "8,65"
+        ],
+        [
+          "Lebong",
+          "8,48"
+        ],
+        [
+          "Kepahiang",
+          "8,61"
+        ],
+        [
+          "Bengkulu Tengah",
+          "7,94"
+        ],
+        [
+          "Kota Bengkulu",
+          "11,95"
+        ],
+        [
+          "LAMPUNG",
+          "8,61"
+        ],
+        [
+          "Lampung Barat",
+          "8,57"
+        ],
+        [
+          "Tanggamus",
+          "7,63"
+        ],
+        [
+          "Lampung Selatan",
+          "7,98"
+        ],
+        [
+          "Lampung Timur",
+          "8,46"
+        ],
+        [
+          "Lampung Tengah",
+          "8,17"
+        ],
+        [
+          "Lampung Utara",
+          "8,63"
+        ],
+        [
+          "Way Kanan",
+          "7,91"
+        ],
+        [
+          "Tulangbawang",
+          "7,90"
+        ],
+        [
+          "Pesawaran",
+          "8,01"
+        ],
+        [
+          "Pringsewu",
+          "8,72"
+        ],
+        [
+          "Mesuji",
+          "7,30"
+        ],
+        [
+          "Tulang Bawang Barat",
+          "7,81"
+        ],
+        [
+          "Pesisir Barat",
+          "8,76"
+        ],
+        [
+          "Kota Bandar Lampung",
+          "11,11"
+        ],
+        [
+          "Kota Metro",
+          "11,19"
+        ],
+        [
+          "KEP. BANGKA BELITUNG",
+          "8,65"
+        ],
+        [
+          "Bangka",
+          "8,77"
+        ],
+        [
+          "Belitung",
+          "9,11"
+        ],
+        [
+          "Bangka Barat",
+          "7,80"
+        ],
+        [
+          "Bangka Tengah",
+          "7,33"
+        ],
+        [
+          "Bangka Selatan",
+          "7,25"
+        ],
+        [
+          "Belitung Timur",
+          "9,03"
+        ],
+        [
+          "Kota Pangkal Pinang",
+          "10,90"
+        ],
+        [
+          "KEPULAUAN RIAU",
+          "10,72"
+        ],
+        [
+          "Karimun",
+          "9,06"
+        ],
+        [
+          "Bintan",
+          "9,45"
+        ],
+        [
+          "Natuna",
+          "9,25"
+        ],
+        [
+          "Lingga",
+          "7,87"
+        ],
+        [
+          "Kepulauan Anambas",
+          "7,79"
+        ],
+        [
+          "Kota Batam",
+          "11,34"
+        ],
+        [
+          "Kota Tanjung Pinang",
+          "10,80"
+        ],
+        [
+          "DKI JAKARTA",
+          "11,59"
+        ],
+        [
+          "Kep. Seribu",
+          "9,27"
+        ],
+        [
+          "Kota Jakarta Selatan",
+          "12,06"
+        ],
+        [
+          "Kota Jakarta Timur",
+          "12,01"
+        ],
+        [
+          "Kota Jakarta Pusat",
+          "11,62"
+        ],
+        [
+          "Kota Jakarta Barat",
+          "11,25"
+        ],
+        [
+          "Kota Jakarta Utara",
+          "11,08"
+        ],
+        [
+          "JAWA BARAT",
+          "9,14"
+        ],
+        [
+          "Bogor",
+          "8,72"
+        ],
+        [
+          "Sukabumi",
+          "7,63"
+        ],
+        [
+          "Cianjur",
+          "7,62"
+        ],
+        [
+          "Bandung",
+          "9,40"
+        ],
+        [
+          "Garut",
+          "7,86"
+        ],
+        [
+          "Tasikmalaya",
+          "7,98"
+        ],
+        [
+          "Ciamis",
+          "8,23"
+        ],
+        [
+          "Kuningan",
+          "7,91"
+        ],
+        [
+          "Cirebon",
+          "7,88"
+        ],
+        [
+          "Majalengka",
+          "7,81"
+        ],
+        [
+          "Sumedang",
+          "8,92"
+        ],
+        [
+          "Indramayu",
+          "7,06"
+        ],
+        [
+          "Subang",
+          "7,68"
+        ],
+        [
+          "Purwakarta",
+          "8,37"
+        ],
+        [
+          "Karawang",
+          "8,31"
+        ],
+        [
+          "Bekasi",
+          "10,07"
+        ],
+        [
+          "Bandung Barat",
+          "8,34"
+        ],
+        [
+          "Pangandaran",
+          "8,11"
+        ],
+        [
+          "Kota Bogor",
+          "10,72"
+        ],
+        [
+          "Kota Sukabumi",
+          "10,39"
+        ],
+        [
+          "Kota Bandung",
+          "11,41"
+        ],
+        [
+          "Kota Cirebon",
+          "10,54"
+        ],
+        [
+          "Kota Bekasi",
+          "12,11"
+        ],
+        [
+          "Kota Depok",
+          "11,83"
+        ],
+        [
+          "Kota Cimahi",
+          "11,53"
+        ],
+        [
+          "Kota Tasikmalaya",
+          "9,64"
+        ],
+        [
+          "Kota Banjar",
+          "8,84"
+        ],
+        [
+          "JAWA TENGAH",
+          "8,15"
+        ],
+        [
+          "Cilacap",
+          "7,65"
+        ],
+        [
+          "Banyumas",
+          "8,10"
+        ],
+        [
+          "Purbalingga",
+          "7,37"
+        ],
+        [
+          "Banjarnegara",
+          "7,10"
+        ],
+        [
+          "Kebumen",
+          "7,89"
+        ],
+        [
+          "Purworejo",
+          "8,74"
+        ],
+        [
+          "Wonosobo",
+          "6,91"
+        ],
+        [
+          "Magelang",
+          "8,04"
+        ],
+        [
+          "Boyolali",
+          "8,41"
+        ],
+        [
+          "Klaten",
+          "9,30"
+        ],
+        [
+          "Sukoharjo",
+          "10,02"
+        ],
+        [
+          "Wonogiri",
+          "7,85"
+        ],
+        [
+          "Karanganyar",
+          "9,27"
+        ],
+        [
+          "Sragen",
+          "7,89"
+        ],
+        [
+          "Grobogan",
+          "7,51"
+        ],
+        [
+          "Blora",
+          "7,45"
+        ],
+        [
+          "Rembang",
+          "7,89"
+        ],
+        [
+          "Pati",
+          "8,09"
+        ],
+        [
+          "Kudus",
+          "9,51"
+        ],
+        [
+          "Jepara",
+          "8,28"
+        ],
+        [
+          "Demak",
+          "8,29"
+        ],
+        [
+          "Semarang",
+          "8,17"
+        ],
+        [
+          "Temanggung",
+          "7,61"
+        ],
+        [
+          "Kendal",
+          "7,97"
+        ],
+        [
+          "Batang",
+          "7,35"
+        ],
+        [
+          "Pekalongan",
+          "7,50"
+        ],
+        [
+          "Pemalang",
+          "6,69"
+        ],
+        [
+          "Tegal",
+          "7,37"
+        ],
+        [
+          "Brebes",
+          "6,61"
+        ],
+        [
+          "Kota Magelang",
+          "11,44"
+        ],
+        [
+          "Kota Surakarta",
+          "11,26"
+        ],
+        [
+          "Kota Salatiga",
+          "11,49"
+        ],
+        [
+          "Kota Semarang",
+          "11,11"
+        ],
+        [
+          "Kota Pekalongan",
+          "9,35"
+        ],
+        [
+          "Kota Tegal",
+          "9,29"
+        ],
+        [
+          "D I YOGYAKARTA",
+          "10,20"
+        ],
+        [
+          "Kulon Progo",
+          "9,33"
+        ],
+        [
+          "Bantul",
+          "10,11"
+        ],
+        [
+          "Gunung Kidul",
+          "7,64"
+        ],
+        [
+          "Sleman",
+          "11,42"
+        ],
+        [
+          "Kota Yogyakarta",
+          "12,13"
+        ],
+        [
+          "JAWA TIMUR",
+          "8,39"
+        ],
+        [
+          "Pacitan",
+          "7,91"
+        ],
+        [
+          "Ponorogo",
+          "7,95"
+        ],
+        [
+          "Trenggalek",
+          "8,09"
+        ],
+        [
+          "Tulungagung",
+          "8,69"
+        ],
+        [
+          "Blitar",
+          "8,01"
+        ],
+        [
+          "Kediri",
+          "8,38"
+        ],
+        [
+          "Malang",
+          "7,98"
+        ],
+        [
+          "Lumajang",
+          "7,28"
+        ],
+        [
+          "Jember",
+          "6,64"
+        ],
+        [
+          "Banyuwangi",
+          "7,84"
+        ],
+        [
+          "Bondowoso",
+          "6,54"
+        ],
+        [
+          "Situbondo",
+          "7,03"
+        ],
+        [
+          "Probolinggo",
+          "6,43"
+        ],
+        [
+          "Pasuruan",
+          "7,47"
+        ],
+        [
+          "Sidoarjo",
+          "10,94"
+        ],
+        [
+          "Mojokerto",
+          "9,14"
+        ],
+        [
+          "Jombang",
+          "8,88"
+        ],
+        [
+          "Nganjuk",
+          "8,26"
+        ],
+        [
+          "Madiun",
+          "8,21"
+        ],
+        [
+          "Magetan",
+          "8,84"
+        ],
+        [
+          "Ngawi",
+          "7,88"
+        ],
+        [
+          "Bojonegoro",
+          "7,78"
+        ],
+        [
+          "Tuban",
+          "7,54"
+        ],
+        [
+          "Lamongan",
+          "8,73"
+        ],
+        [
+          "Gresik",
+          "10,13"
+        ],
+        [
+          "Bangkalan",
+          "6,15"
+        ],
+        [
+          "Sampang",
+          "5,19"
+        ],
+        [
+          "Pamekasan",
+          "7,29"
+        ],
+        [
+          "Sumenep",
+          "6,24"
+        ],
+        [
+          "Kota Kediri",
+          "11,09"
+        ],
+        [
+          "Kota Blitar",
+          "10,83"
+        ],
+        [
+          "Kota Malang",
+          "11,36"
+        ],
+        [
+          "Kota Probolinggo",
+          "9,73"
+        ],
+        [
+          "Kota Pasuruan",
+          "9,98"
+        ],
+        [
+          "Kota Mojokerto",
+          "11,44"
+        ],
+        [
+          "Kota Madiun",
+          "12,12"
+        ],
+        [
+          "Kota Surabaya",
+          "11,15"
+        ],
+        [
+          "Kota Batu",
+          "9,95"
+        ],
+        [
+          "BANTEN",
+          "9,56"
+        ],
+        [
+          "Pandeglang",
+          "7,50"
+        ],
+        [
+          "Lebak",
+          "6,78"
+        ],
+        [
+          "Tangerang",
+          "9,16"
+        ],
+        [
+          "Serang",
+          "8,03"
+        ],
+        [
+          "Kota Tangerang",
+          "11,46"
+        ],
+        [
+          "Kota Cilegon",
+          "10,40"
+        ],
+        [
+          "Kota Serang",
+          "8,94"
+        ],
+        [
+          "Kota Tangerang Selatan",
+          "12,10"
+        ],
+        [
+          "BALI",
+          "9,75"
+        ],
+        [
+          "Jembrana",
+          "8,71"
+        ],
+        [
+          "Tabanan",
+          "9,81"
+        ],
+        [
+          "Badung",
+          "11,26"
+        ],
+        [
+          "Gianyar",
+          "9,93"
+        ],
+        [
+          "Klungkung",
+          "8,75"
+        ],
+        [
+          "Bangli",
+          "7,80"
+        ],
+        [
+          "Karangasem",
+          "6,98"
+        ],
+        [
+          "Buleleng",
+          "7,94"
+        ],
+        [
+          "Kota Denpasar",
+          "11,64"
+        ],
+        [
+          "NUSA TENGGARA BARAT",
+          "8,21"
+        ],
+        [
+          "Lombok Barat",
+          "7,15"
+        ],
+        [
+          "Lombok Tengah",
+          "7,08"
+        ],
+        [
+          "Lombok Timur",
+          "7,71"
+        ],
+        [
+          "Sumbawa",
+          "8,88"
+        ],
+        [
+          "Dompu",
+          "9,38"
+        ],
+        [
+          "Bima",
+          "8,61"
+        ],
+        [
+          "Sumbawa Barat",
+          "9,35"
+        ],
+        [
+          "Lombok Utara",
+          "6,75"
+        ],
+        [
+          "Kota Mataram",
+          "9,89"
+        ],
+        [
+          "Kota Bima",
+          "10,97"
+        ],
+        [
+          "NUSA TENGGARA TIMUR",
+          "8,22"
+        ],
+        [
+          "Sumba Barat",
+          "7,39"
+        ],
+        [
+          "Sumba Timur",
+          "7,94"
+        ],
+        [
+          "Kupang",
+          "7,87"
+        ],
+        [
+          "Timor Tengah Selatan",
+          "7,43"
+        ],
+        [
+          "Timor Tengah Utara",
+          "8,36"
+        ],
+        [
+          "Belu",
+          "7,73"
+        ],
+        [
+          "Alor",
+          "8,72"
+        ],
+        [
+          "Lembata",
+          "8,49"
+        ],
+        [
+          "Flores Timur",
+          "8,19"
+        ],
+        [
+          "Sikka",
+          "7,20"
+        ],
+        [
+          "Ende",
+          "8,52"
+        ],
+        [
+          "Ngada",
+          "8,84"
+        ],
+        [
+          "Manggarai",
+          "8,17"
+        ],
+        [
+          "Rote Ndao",
+          "7,84"
+        ],
+        [
+          "Manggarai Barat",
+          "8,26"
+        ],
+        [
+          "Sumba Tengah",
+          "7,50"
+        ],
+        [
+          "Sumba Barat Daya",
+          "6,47"
+        ],
+        [
+          "Nagekeo",
+          "8,47"
+        ],
+        [
+          "Manggarai Timur",
+          "8,11"
+        ],
+        [
+          "Sabu Raijua",
+          "7,10"
+        ],
+        [
+          "Malaka",
+          "7,38"
+        ],
+        [
+          "Kota Kupang",
+          "11,66"
+        ],
+        [
+          "KALIMANTAN BARAT",
+          "8,07"
+        ],
+        [
+          "Sambas",
+          "7,00"
+        ],
+        [
+          "Bengkayang",
+          "7,62"
+        ],
+        [
+          "Landak",
+          "7,76"
+        ],
+        [
+          "Mempawah",
+          "7,40"
+        ],
+        [
+          "Sanggau",
+          "7,81"
+        ],
+        [
+          "Ketapang",
+          "7,99"
+        ],
+        [
+          "Sintang",
+          "7,86"
+        ],
+        [
+          "Kapuas Hulu",
+          "8,04"
+        ],
+        [
+          "Sekadau",
+          "7,53"
+        ],
+        [
+          "Melawi",
+          "8,05"
+        ],
+        [
+          "Kayong Utara",
+          "6,55"
+        ],
+        [
+          "Kubu Raya",
+          "7,35"
+        ],
+        [
+          "Kota Pontianak",
+          "10,48"
+        ],
+        [
+          "Kota Singkawang",
+          "8,58"
+        ],
+        [
+          "KALIMANTAN TENGAH",
+          "8,96"
+        ],
+        [
+          "Kotawaringin Barat",
+          "8,87"
+        ],
+        [
+          "Kotawaringin Timur",
+          "8,25"
+        ],
+        [
+          "Kapuas",
+          "8,04"
+        ],
+        [
+          "Barito Selatan",
+          "9,35"
+        ],
+        [
+          "Barito Utara",
+          "8,93"
+        ],
+        [
+          "Sukamara",
+          "8,23"
+        ],
+        [
+          "Lamandau",
+          "8,83"
+        ],
+        [
+          "Seruyan",
+          "8,08"
+        ],
+        [
+          "Katingan",
+          "8,96"
+        ],
+        [
+          "Pulang Pisau",
+          "8,47"
+        ],
+        [
+          "Gunung Mas",
+          "9,40"
+        ],
+        [
+          "Barito Timur",
+          "9,71"
+        ],
+        [
+          "Murung Raya",
+          "8,12"
+        ],
+        [
+          "Kota Palangka Raya",
+          "11,69"
+        ],
+        [
+          "KALIMANTAN SELATAN",
+          "8,81"
+        ],
+        [
+          "Tanah Laut",
+          "8,09"
+        ],
+        [
+          "Kotabaru",
+          "7,71"
+        ],
+        [
+          "Banjar",
+          "8,15"
+        ],
+        [
+          "Barito Kuala",
+          "7,99"
+        ],
+        [
+          "Tapin",
+          "8,38"
+        ],
+        [
+          "Hulu Sungai Selatan",
+          "8,18"
+        ],
+        [
+          "Hulu Sungai Tengah",
+          "8,45"
+        ],
+        [
+          "Hulu Sungai Utara",
+          "8,00"
+        ],
+        [
+          "Tabalong",
+          "9,37"
+        ],
+        [
+          "Tanah Bumbu",
+          "8,44"
+        ],
+        [
+          "Balangan",
+          "8,34"
+        ],
+        [
+          "Kota Banjarmasin",
+          "10,36"
+        ],
+        [
+          "Kota Banjar Baru",
+          "11,07"
+        ],
+        [
+          "KALIMANTAN TIMUR",
+          "10,10"
+        ],
+        [
+          "Paser",
+          "9,04"
+        ],
+        [
+          "Kutai Barat",
+          "9,01"
+        ],
+        [
+          "Kutai Kartanegara",
+          "9,28"
+        ],
+        [
+          "Kutai Timur",
+          "9,48"
+        ],
+        [
+          "Berau",
+          "9,58"
+        ],
+        [
+          "Penajam Paser Utara",
+          "8,72"
+        ],
+        [
+          "Mahakam Ulu",
+          "8,71"
+        ],
+        [
+          "Kota Balikpapan",
+          "11,04"
+        ],
+        [
+          "Kota Samarinda",
+          "11,04"
+        ],
+        [
+          "Kota Bontang",
+          "11,03"
+        ],
+        [
+          "KALIMANTAN UTARA",
+          "9,44"
+        ],
+        [
+          "Malinau",
+          "9,64"
+        ],
+        [
+          "Bulungan",
+          "9,42"
+        ],
+        [
+          "Tana Tidung",
+          "9,41"
+        ],
+        [
+          "Nunukan",
+          "8,40"
+        ],
+        [
+          "Kota Tarakan",
+          "10,46"
+        ],
+        [
+          "SULAWESI UTARA",
+          "9,91"
+        ],
+        [
+          "Bolaang Mongondow",
+          "8,49"
+        ],
+        [
+          "Minahasa",
+          "10,25"
+        ],
+        [
+          "Kepulauan Sangihe",
+          "8,70"
+        ],
+        [
+          "Kepulauan Talaud",
+          "9,97"
+        ],
+        [
+          "Minahasa Selatan",
+          "9,53"
+        ],
+        [
+          "Minahasa Utara",
+          "10,36"
+        ],
+        [
+          "Bolaang Mongondow Utara",
+          "8,63"
+        ],
+        [
+          "Siau Tagulandang Biaro",
+          "9,51"
+        ],
+        [
+          "Minahasa Tenggara",
+          "9,16"
+        ],
+        [
+          "Bolaang Mongondow Selatan",
+          "8,38"
+        ],
+        [
+          "Bolaang Mongondow Timur",
+          "8,30"
+        ],
+        [
+          "Kota Manado",
+          "11,52"
+        ],
+        [
+          "Kota Bitung",
+          "10,05"
+        ],
+        [
+          "Kota Tomohon",
+          "11,04"
+        ],
+        [
+          "Kota Kotamobagu",
+          "10,36"
+        ],
+        [
+          "SULAWESI TENGAH",
+          "9,10"
+        ],
+        [
+          "Banggai Kepulauan",
+          "8,88"
+        ],
+        [
+          "Banggai",
+          "8,94"
+        ],
+        [
+          "Morowali",
+          "9,39"
+        ],
+        [
+          "Poso",
+          "9,84"
+        ],
+        [
+          "Donggala",
+          "8,01"
+        ],
+        [
+          "Toli-Toli",
+          "9,00"
+        ],
+        [
+          "Buol",
+          "9,21"
+        ],
+        [
+          "Parigi Moutong",
+          "8,07"
+        ],
+        [
+          "Tojo Una-Una",
+          "8,58"
+        ],
+        [
+          "Sigi",
+          "9,05"
+        ],
+        [
+          "Banggai Laut",
+          "8,66"
+        ],
+        [
+          "Morowali Utara",
+          "9,14"
+        ],
+        [
+          "Kota Palu",
+          "11,76"
+        ],
+        [
+          "SULAWESI SELATAN",
+          "9,00"
+        ],
+        [
+          "Kepulauan Selayar",
+          "8,64"
+        ],
+        [
+          "Bulukumba",
+          "8,66"
+        ],
+        [
+          "Bantaeng",
+          "7,43"
+        ],
+        [
+          "Jeneponto",
+          "7,02"
+        ],
+        [
+          "Takalar",
+          "7,84"
+        ],
+        [
+          "Gowa",
+          "8,54"
+        ],
+        [
+          "Sinjai",
+          "7,97"
+        ],
+        [
+          "Maros",
+          "8,20"
+        ],
+        [
+          "Pangkajene dan Kepulauan",
+          "8,48"
+        ],
+        [
+          "Barru",
+          "8,93"
+        ],
+        [
+          "Bone",
+          "7,70"
+        ],
+        [
+          "Soppeng",
+          "8,59"
+        ],
+        [
+          "Wajo",
+          "7,72"
+        ],
+        [
+          "Sidenreng Rappang",
+          "8,36"
+        ],
+        [
+          "Pinrang",
+          "8,54"
+        ],
+        [
+          "Enrekang",
+          "9,26"
+        ],
+        [
+          "Luwu",
+          "8,96"
+        ],
+        [
+          "Tana Toraja",
+          "8,92"
+        ],
+        [
+          "Luwu Utara",
+          "8,51"
+        ],
+        [
+          "Luwu Timur",
+          "9,04"
+        ],
+        [
+          "Toraja Utara",
+          "8,72"
+        ],
+        [
+          "Kota Makasar",
+          "11,59"
+        ],
+        [
+          "Kota Parepare",
+          "10,89"
+        ],
+        [
+          "Kota Palopo",
+          "11,17"
+        ],
+        [
+          "SULAWESI TENGGARA",
+          "9,56"
+        ],
+        [
+          "Buton",
+          "8,69"
+        ],
+        [
+          "Muna",
+          "8,86"
+        ],
+        [
+          "Konawe",
+          "9,80"
+        ],
+        [
+          "Kolaka",
+          "9,55"
+        ],
+        [
+          "Konawe Selatan",
+          "8,97"
+        ],
+        [
+          "Bombana",
+          "8,27"
+        ],
+        [
+          "Wakatobi",
+          "8,54"
+        ],
+        [
+          "Kolaka Utara",
+          "9,06"
+        ],
+        [
+          "Buton Utara",
+          "9,28"
+        ],
+        [
+          "Konawe Utara",
+          "9,79"
+        ],
+        [
+          "Kolaka Timur",
+          "8,65"
+        ],
+        [
+          "Konawe Kepulauan",
+          "9,61"
+        ],
+        [
+          "Muna Barat",
+          "8,31"
+        ],
+        [
+          "Buton Tengah",
+          "7,37"
+        ],
+        [
+          "Buton Selatan",
+          "7,80"
+        ],
+        [
+          "Kota Kendari",
+          "12,56"
+        ],
+        [
+          "Kota Baubau",
+          "11,11"
+        ],
+        [
+          "GORONTALO",
+          "8,38"
+        ],
+        [
+          "Boalemo",
+          "7,32"
+        ],
+        [
+          "Gorontalo",
+          "7,96"
+        ],
+        [
+          "Pohuwato",
+          "7,79"
+        ],
+        [
+          "Bone Bolango",
+          "8,62"
+        ],
+        [
+          "Gorontalo Utara",
+          "7,56"
+        ],
+        [
+          "Kota Gorontalo",
+          "10,59"
+        ],
+        [
+          "SULAWESI BARAT",
+          "8,31"
+        ],
+        [
+          "Majene",
+          "9,68"
+        ],
+        [
+          "Polewali Mandar",
+          "7,84"
+        ],
+        [
+          "Mamasa",
+          "8,41"
+        ],
+        [
+          "Mamuju",
+          "8,71"
+        ],
+        [
+          "Mamuju Utara / Pasangkayu",
+          "8,14"
+        ],
+        [
+          "Mamuju Tengah",
+          "8,10"
+        ],
+        [
+          "MALUKU",
+          "10,51"
+        ],
+        [
+          "Maluku Tenggara Barat / Kepulauan Tanimbar",
+          "9,93"
+        ],
+        [
+          "Maluku Tenggara",
+          "9,85"
+        ],
+        [
+          "Maluku Tengah",
+          "10,06"
+        ],
+        [
+          "Buru",
+          "9,28"
+        ],
+        [
+          "Kepulauan Aru",
+          "9,46"
+        ],
+        [
+          "Seram Bagian Barat",
+          "9,60"
+        ],
+        [
+          "Seram Bagian Timur",
+          "9,25"
+        ],
+        [
+          "Maluku Barat Daya",
+          "9,39"
+        ],
+        [
+          "Buru Selatan",
+          "8,74"
+        ],
+        [
+          "Kota Ambon",
+          "12,37"
+        ],
+        [
+          "Kota Tual",
+          "10,68"
+        ],
+        [
+          "MALUKU UTARA",
+          "9,50"
+        ],
+        [
+          "Halmahera Barat",
+          "8,60"
+        ],
+        [
+          "Halmahera Tengah",
+          "9,21"
+        ],
+        [
+          "Kepulauan Sula",
+          "9,20"
+        ],
+        [
+          "Halmahera Selatan",
+          "8,43"
+        ],
+        [
+          "Halmahera Utara",
+          "8,84"
+        ],
+        [
+          "Halmahera Timur",
+          "9,07"
+        ],
+        [
+          "Pulau Morotai",
+          "7,91"
+        ],
+        [
+          "Pulau Taliabu",
+          "8,15"
+        ],
+        [
+          "Kota Ternate",
+          "12,09"
+        ],
+        [
+          "Kota Tidore Kepulauan",
+          "10,18"
+        ],
+        [
+          "PAPUA BARAT",
+          "8,07"
+        ],
+        [
+          "Fakfak",
+          "9,35"
+        ],
+        [
+          "Kaimana",
+          "9,02"
+        ],
+        [
+          "Teluk Wondama",
+          "7,56"
+        ],
+        [
+          "Teluk Bintuni",
+          "8,77"
+        ],
+        [
+          "Manokwari",
+          "8,89"
+        ],
+        [
+          "Sorong Selatan",
+          "-"
+        ],
+        [
+          "Sorong",
+          "-"
+        ],
+        [
+          "Raja Ampat",
+          "-"
+        ],
+        [
+          "Tambrauw",
+          "-"
+        ],
+        [
+          "Maybrat",
+          "-"
+        ],
+        [
+          "Manokwari Selatan",
+          "7,33"
+        ],
+        [
+          "Pegunungan Arfak",
+          "5,84"
+        ],
+        [
+          "Kota Sorong",
+          "-"
+        ],
+        [
+          "PAPUA BARAT DAYA",
+          "8,69"
+        ],
+        [
+          "Raja Ampat",
+          "8,55"
+        ],
+        [
+          "Sorong",
+          "9,02"
+        ],
+        [
+          "Sorong Selatan",
+          "8,06"
+        ],
+        [
+          "Maybrat",
+          "7,66"
+        ],
+        [
+          "Tambrauw",
+          "6,01"
+        ],
+        [
+          "Kota Sorong",
+          "11,59"
+        ],
+        [
+          "PAPUA",
+          "10,01"
+        ],
+        [
+          "Merauke",
+          "-"
+        ],
+        [
+          "Jayawijaya",
+          "-"
+        ],
+        [
+          "Jayapura",
+          "10,77"
+        ],
+        [
+          "Nabire",
+          "-"
+        ],
+        [
+          "Kepulauan Yapen",
+          "9,80"
+        ],
+        [
+          "Biak Numfor",
+          "10,69"
+        ],
+        [
+          "Paniai",
+          "-"
+        ],
+        [
+          "Puncak Jaya",
+          "-"
+        ],
+        [
+          "Mimika",
+          "-"
+        ],
+        [
+          "Boven Digoel",
+          "-"
+        ],
+        [
+          "Mappi",
+          "-"
+        ],
+        [
+          "Asmat",
+          "-"
+        ],
+        [
+          "Yahukimo",
+          "-"
+        ],
+        [
+          "Pegunungan Bintang",
+          "-"
+        ],
+        [
+          "Tolikara",
+          "-"
+        ],
+        [
+          "Sarmi",
+          "9,79"
+        ],
+        [
+          "Keerom",
+          "8,78"
+        ],
+        [
+          "Waropen",
+          "9,43"
+        ],
+        [
+          "Supiori",
+          "9,39"
+        ],
+        [
+          "Mamberamo Raya",
+          "6,74"
+        ],
+        [
+          "Nduga",
+          "-"
+        ],
+        [
+          "Lanny Jaya",
+          "-"
+        ],
+        [
+          "Mamberamo Tengah",
+          "-"
+        ],
+        [
+          "Yalimo",
+          "-"
+        ],
+        [
+          "Puncak",
+          "-"
+        ],
+        [
+          "Dogiyai",
+          "-"
+        ],
+        [
+          "Intan Jaya",
+          "-"
+        ],
+        [
+          "Deiyai",
+          "-"
+        ],
+        [
+          "Kota Jayapura",
+          "12,08"
+        ],
+        [
+          "PAPUA SELATAN",
+          "8,64"
+        ],
+        [
+          "Merauke",
+          "9,61"
+        ],
+        [
+          "Boven Digoel",
+          "9,43"
+        ],
+        [
+          "Mappi",
+          "7,41"
+        ],
+        [
+          "Asmat",
+          "6,10"
+        ],
+        [
+          "PAPUA TENGAH",
+          "6,13"
+        ],
+        [
+          "Mimika",
+          "10,73"
+        ],
+        [
+          "Dogiyai",
+          "4,99"
+        ],
+        [
+          "Deiyai",
+          "3,30"
+        ],
+        [
+          "Nabire",
+          "10,43"
+        ],
+        [
+          "Paniai",
+          "4,82"
+        ],
+        [
+          "Intan Jaya",
+          "3,38"
+        ],
+        [
+          "Puncak",
+          "2,40"
+        ],
+        [
+          "Puncak Jaya",
+          "4,59"
+        ],
+        [
+          "PAPUA PEGUNUNGAN",
+          "4,30"
+        ],
+        [
+          "Nduga",
+          "2,19"
+        ],
+        [
+          "Jayawijaya",
+          "6,15"
+        ],
+        [
+          "Lanny Jaya",
+          "3,87"
+        ],
+        [
+          "Tolikara",
+          "3,70"
+        ],
+        [
+          "Mamberamo Tengah",
+          "3,99"
+        ],
+        [
+          "Yalimo",
+          "3,83"
+        ],
+        [
+          "Yahukimo",
+          "4,36"
+        ],
+        [
+          "Pegunungan Bintang",
+          "3,59"
+        ],
+        [
+          "INDONESIA",
+          "9,07"
+        ]
+      ]
+    }
+  }
+}

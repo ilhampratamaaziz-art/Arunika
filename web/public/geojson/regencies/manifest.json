@@ -1,0 +1,357 @@
+{
+  "manifest_id": "arunika-wilkerstat-2025-1-all-38-provinces",
+  "generated_at": "2026-12-27",
+  "geometry_source": "BPS Wilkerstat 2025 Periode 1 (sig.bps.go.id)",
+  "total_provinces": 38,
+  "provinces_complete": 38,
+  "total_features_matched": 514,
+  "total_expected": 514,
+  "total_missing": 0,
+  "total_invalid": 0,
+  "mismatch_count": 0,
+  "total_size_mb": 5.4,
+  "provinces": [
+    {
+      "province_bps_code": "11",
+      "province_name": "Aceh",
+      "feature_count": 23,
+      "expected_count": 23,
+      "matched": true,
+      "size_kb": 106.6,
+      "file": "/geojson/regencies/11.geojson"
+    },
+    {
+      "province_bps_code": "12",
+      "province_name": "Sumatera Utara",
+      "feature_count": 33,
+      "expected_count": 33,
+      "matched": true,
+      "size_kb": 153.2,
+      "file": "/geojson/regencies/12.geojson"
+    },
+    {
+      "province_bps_code": "13",
+      "province_name": "Sumatera Barat",
+      "feature_count": 19,
+      "expected_count": 19,
+      "matched": true,
+      "size_kb": 165.8,
+      "file": "/geojson/regencies/13.geojson"
+    },
+    {
+      "province_bps_code": "14",
+      "province_name": "Riau",
+      "feature_count": 12,
+      "expected_count": 12,
+      "matched": true,
+      "size_kb": 79.7,
+      "file": "/geojson/regencies/14.geojson"
+    },
+    {
+      "province_bps_code": "15",
+      "province_name": "Jambi",
+      "feature_count": 11,
+      "expected_count": 11,
+      "matched": true,
+      "size_kb": 64.7,
+      "file": "/geojson/regencies/15.geojson"
+    },
+    {
+      "province_bps_code": "16",
+      "province_name": "Sumatera Selatan",
+      "feature_count": 17,
+      "expected_count": 17,
+      "matched": true,
+      "size_kb": 83.1,
+      "file": "/geojson/regencies/16.geojson"
+    },
+    {
+      "province_bps_code": "17",
+      "province_name": "Bengkulu",
+      "feature_count": 10,
+      "expected_count": 10,
+      "matched": true,
+      "size_kb": 27.6,
+      "file": "/geojson/regencies/17.geojson"
+    },
+    {
+      "province_bps_code": "18",
+      "province_name": "Lampung",
+      "feature_count": 15,
+      "expected_count": 15,
+      "matched": true,
+      "size_kb": 97.7,
+      "file": "/geojson/regencies/18.geojson"
+    },
+    {
+      "province_bps_code": "19",
+      "province_name": "Kepulauan Bangka Belitung",
+      "feature_count": 7,
+      "expected_count": 7,
+      "matched": true,
+      "size_kb": 306.3,
+      "file": "/geojson/regencies/19.geojson"
+    },
+    {
+      "province_bps_code": "21",
+      "province_name": "Kepulauan Riau",
+      "feature_count": 7,
+      "expected_count": 7,
+      "matched": true,
+      "size_kb": 573.6,
+      "file": "/geojson/regencies/21.geojson"
+    },
+    {
+      "province_bps_code": "31",
+      "province_name": "DKI Jakarta",
+      "feature_count": 6,
+      "expected_count": 6,
+      "matched": true,
+      "size_kb": 51.4,
+      "file": "/geojson/regencies/31.geojson"
+    },
+    {
+      "province_bps_code": "32",
+      "province_name": "Jawa Barat",
+      "feature_count": 27,
+      "expected_count": 27,
+      "matched": true,
+      "size_kb": 110.2,
+      "file": "/geojson/regencies/32.geojson"
+    },
+    {
+      "province_bps_code": "33",
+      "province_name": "Jawa Tengah",
+      "feature_count": 35,
+      "expected_count": 35,
+      "matched": true,
+      "size_kb": 136.7,
+      "file": "/geojson/regencies/33.geojson"
+    },
+    {
+      "province_bps_code": "34",
+      "province_name": "DI Yogyakarta",
+      "feature_count": 5,
+      "expected_count": 5,
+      "matched": true,
+      "size_kb": 14,
+      "file": "/geojson/regencies/34.geojson"
+    },
+    {
+      "province_bps_code": "35",
+      "province_name": "Jawa Timur",
+      "feature_count": 38,
+      "expected_count": 38,
+      "matched": true,
+      "size_kb": 226.6,
+      "file": "/geojson/regencies/35.geojson"
+    },
+    {
+      "province_bps_code": "36",
+      "province_name": "Banten",
+      "feature_count": 8,
+      "expected_count": 8,
+      "matched": true,
+      "size_kb": 53.9,
+      "file": "/geojson/regencies/36.geojson"
+    },
+    {
+      "province_bps_code": "51",
+      "province_name": "Bali",
+      "feature_count": 9,
+      "expected_count": 9,
+      "matched": true,
+      "size_kb": 51.3,
+      "file": "/geojson/regencies/51.geojson"
+    },
+    {
+      "province_bps_code": "52",
+      "province_name": "Nusa Tenggara Barat",
+      "feature_count": 10,
+      "expected_count": 10,
+      "matched": true,
+      "size_kb": 188.7,
+      "file": "/geojson/regencies/52.geojson"
+    },
+    {
+      "province_bps_code": "53",
+      "province_name": "Nusa Tenggara Timur",
+      "feature_count": 22,
+      "expected_count": 22,
+      "matched": true,
+      "size_kb": 216.4,
+      "file": "/geojson/regencies/53.geojson"
+    },
+    {
+      "province_bps_code": "61",
+      "province_name": "Kalimantan Barat",
+      "feature_count": 14,
+      "expected_count": 14,
+      "matched": true,
+      "size_kb": 174.2,
+      "file": "/geojson/regencies/61.geojson"
+    },
+    {
+      "province_bps_code": "62",
+      "province_name": "Kalimantan Tengah",
+      "feature_count": 14,
+      "expected_count": 14,
+      "matched": true,
+      "size_kb": 69.2,
+      "file": "/geojson/regencies/62.geojson"
+    },
+    {
+      "province_bps_code": "63",
+      "province_name": "Kalimantan Selatan",
+      "feature_count": 13,
+      "expected_count": 13,
+      "matched": true,
+      "size_kb": 66,
+      "file": "/geojson/regencies/63.geojson"
+    },
+    {
+      "province_bps_code": "64",
+      "province_name": "Kalimantan Timur",
+      "feature_count": 10,
+      "expected_count": 10,
+      "matched": true,
+      "size_kb": 167.5,
+      "file": "/geojson/regencies/64.geojson"
+    },
+    {
+      "province_bps_code": "65",
+      "province_name": "Kalimantan Utara",
+      "feature_count": 5,
+      "expected_count": 5,
+      "matched": true,
+      "size_kb": 77,
+      "file": "/geojson/regencies/65.geojson"
+    },
+    {
+      "province_bps_code": "71",
+      "province_name": "Sulawesi Utara",
+      "feature_count": 15,
+      "expected_count": 15,
+      "matched": true,
+      "size_kb": 171.4,
+      "file": "/geojson/regencies/71.geojson"
+    },
+    {
+      "province_bps_code": "72",
+      "province_name": "Sulawesi Tengah",
+      "feature_count": 13,
+      "expected_count": 13,
+      "matched": true,
+      "size_kb": 269.9,
+      "file": "/geojson/regencies/72.geojson"
+    },
+    {
+      "province_bps_code": "73",
+      "province_name": "Sulawesi Selatan",
+      "feature_count": 24,
+      "expected_count": 24,
+      "matched": true,
+      "size_kb": 203.1,
+      "file": "/geojson/regencies/73.geojson"
+    },
+    {
+      "province_bps_code": "74",
+      "province_name": "Sulawesi Tenggara",
+      "feature_count": 17,
+      "expected_count": 17,
+      "matched": true,
+      "size_kb": 156.5,
+      "file": "/geojson/regencies/74.geojson"
+    },
+    {
+      "province_bps_code": "75",
+      "province_name": "Gorontalo",
+      "feature_count": 6,
+      "expected_count": 6,
+      "matched": true,
+      "size_kb": 72,
+      "file": "/geojson/regencies/75.geojson"
+    },
+    {
+      "province_bps_code": "76",
+      "province_name": "Sulawesi Barat",
+      "feature_count": 6,
+      "expected_count": 6,
+      "matched": true,
+      "size_kb": 46.3,
+      "file": "/geojson/regencies/76.geojson"
+    },
+    {
+      "province_bps_code": "81",
+      "province_name": "Maluku",
+      "feature_count": 11,
+      "expected_count": 11,
+      "matched": true,
+      "size_kb": 309.3,
+      "file": "/geojson/regencies/81.geojson"
+    },
+    {
+      "province_bps_code": "82",
+      "province_name": "Maluku Utara",
+      "feature_count": 10,
+      "expected_count": 10,
+      "matched": true,
+      "size_kb": 319.1,
+      "file": "/geojson/regencies/82.geojson"
+    },
+    {
+      "province_bps_code": "91",
+      "province_name": "Papua Barat",
+      "feature_count": 7,
+      "expected_count": 7,
+      "matched": true,
+      "size_kb": 136.3,
+      "file": "/geojson/regencies/91.geojson"
+    },
+    {
+      "province_bps_code": "92",
+      "province_name": "Papua Barat Daya",
+      "feature_count": 6,
+      "expected_count": 6,
+      "matched": true,
+      "size_kb": 353.9,
+      "file": "/geojson/regencies/92.geojson"
+    },
+    {
+      "province_bps_code": "94",
+      "province_name": "Papua",
+      "feature_count": 9,
+      "expected_count": 9,
+      "matched": true,
+      "size_kb": 105.8,
+      "file": "/geojson/regencies/94.geojson"
+    },
+    {
+      "province_bps_code": "95",
+      "province_name": "Papua Selatan",
+      "feature_count": 4,
+      "expected_count": 4,
+      "matched": true,
+      "size_kb": 45,
+      "file": "/geojson/regencies/95.geojson"
+    },
+    {
+      "province_bps_code": "96",
+      "province_name": "Papua Tengah",
+      "feature_count": 8,
+      "expected_count": 8,
+      "matched": true,
+      "size_kb": 44.2,
+      "file": "/geojson/regencies/96.geojson"
+    },
+    {
+      "province_bps_code": "97",
+      "province_name": "Papua Pegunungan",
+      "feature_count": 8,
+      "expected_count": 8,
+      "matched": true,
+      "size_kb": 32.7,
+      "file": "/geojson/regencies/97.geojson"
+    }
+  ]
+}
