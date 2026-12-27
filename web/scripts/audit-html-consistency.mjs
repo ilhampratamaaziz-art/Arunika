@@ -433,7 +433,7 @@ export function runHtmlConsistencyAudit({ quiet = false } = {}) {
     ["RLS terendah (Papua Pegunungan)", "4,30"],
     ["UHH tertinggi (DKI Jakarta)", "76,27"],
     ["UHH terendah (Papua Pegunungan)", "67,55"],
-    ["Section studi regional Lampung", "Studi Regional: Provinsi Lampung"],
+    ["Section eksplorasi pembangunan nasional", "Eksplorasi Pembangunan Nasional"],
   ];
   for (const [label, token] of nationalHomeChecks) {
     assertCheck("/", label, token, homeVis.includes(token) ? "cocok" : "hilang", homeVis.includes(token));

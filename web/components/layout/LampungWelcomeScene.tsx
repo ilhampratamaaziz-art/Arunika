@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { getImageProps } from "next/image";
+import Image from "next/image";
 
 /**
  * Layered Cinematic Geographic Intelligence welcome scene for ARUNIKA.
@@ -66,26 +66,21 @@ function TopographicCornerArcs({ corner }: { readonly corner: "tl" | "br" }) {
 }
 
 export function LampungWelcomeScene() {
-  const {
-    props: { alt: _omitAlt, ...desktopBgImgProps },
-  } = getImageProps({
-    src: "/images/arunika-hero-indonesia.webp",
-    alt: "",
-    width: 1376,
-    height: 768,
-    sizes: "100vw",
-    priority: true,
-    decoding: "async",
-    className: "li-welcome-bg-img h-full w-full object-cover object-center",
-  });
-
-  void _omitAlt;
-
   return (
     <div aria-hidden="true" className="li-welcome-scene">
       {/* Layer 1: Indonesian Archipelago Golden-Blue Hour Photography */}
       <div className="li-welcome-bg-stage">
-        <img {...desktopBgImgProps} alt="" fetchPriority="high" />
+        <Image
+          src="/images/arunika-hero-indonesia.webp"
+          alt=""
+          width={1376}
+          height={768}
+          sizes="100vw"
+          priority
+          fetchPriority="high"
+          decoding="async"
+          className="li-welcome-bg-img h-full w-full object-cover object-center"
+        />
       </div>
 
       {/* Layer 2: Subtle Controlled Eastern Horizon Glow */}

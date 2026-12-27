@@ -6,8 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LampungWelcomeScene } from "@/components/layout/LampungWelcomeScene";
 import { SITE_IDENTITY } from "@/config/site.config";
 
-const WELCOME_EXIT_MS = 460;
-const WELCOME_AUTO_ADVANCE_MS = 4000;
+const WELCOME_EXIT_MS = 400;
+const WELCOME_AUTO_ADVANCE_MS = 3600;
 
 export const WELCOME_EXIT_EVENT = "li:welcome-exit";
 export const WELCOME_COMPLETE_EVENT = "li:welcome-complete";
@@ -75,7 +75,7 @@ export function OpeningWelcomeOverlay({
   regionCount = 38,
   indicatorCount = 3,
   observationCount = 114,
-  periodLabel = "2025",
+  periodLabel = "2021–2025",
 }: OpeningWelcomeOverlayProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -387,6 +387,7 @@ export function OpeningWelcomeOverlay({
           dismissOverlay({ goHome: false });
         }}
         disabled={isExiting}
+        aria-label="Lewati pembuka ARUNIKA"
         className="li-welcome-cta-secondary li-welcome-cta-skip"
       >
         Lewati
@@ -458,13 +459,13 @@ export function OpeningWelcomeOverlay({
               </div>
               <div className="li-welcome-stat-item li-welcome-stat-divider">
                 <span className="li-welcome-stat-val">{observationCount}</span>
-                <span className="li-welcome-stat-label">Observasi</span>
+                <span className="li-welcome-stat-label">Observasi 2025</span>
               </div>
             </div>
             <p className="li-welcome-stats-meta">
               <span>Kemiskinan · Pendidikan · Kesehatan</span>
               <span aria-hidden="true" className="mx-1.5 text-[#F8C846]/70">·</span>
-              <span className="font-semibold text-[#F8C846]">Referensi {periodLabel}</span>
+              <span className="font-semibold text-[#F8C846]">Data Historis {periodLabel}</span>
             </p>
           </section>
 

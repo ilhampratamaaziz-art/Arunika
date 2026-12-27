@@ -111,7 +111,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           regionCount={nationalPayload.summary.province_count}
           indicatorCount={nationalPayload.summary.indicator_count}
           observationCount={nationalPayload.summary.verified_observations}
-          periodLabel={String(nationalPayload.reference_year)}
+          periodLabel="2021–2025"
         />
         <SkipLink />
         <SiteHeader />

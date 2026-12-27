@@ -19,14 +19,14 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "ARUNIKA — Understanding Indonesia Through Data",
   description:
-    "Jelajahi, bandingkan, dan pahami kondisi pembangunan 38 provinsi Indonesia melalui data resmi Badan Pusat Statistik yang terstruktur, transparan, dan dapat ditelusuri.",
+    "Jelajahi, bandingkan, dan pahami perkembangan pembangunan 38 provinsi Indonesia (2021–2025) melalui data resmi Badan Pusat Statistik yang terstruktur, transparan, dan dapat ditelusuri.",
   pathname: "/",
   keywords: [
     "ARUNIKA",
     "Understanding Indonesia Through Data",
     "National Development Intelligence Platform",
     "38 provinsi Indonesia",
-    "data pembangunan BPS 2025",
+    "data pembangunan BPS 2021–2025",
   ],
 });
 
@@ -135,8 +135,8 @@ export default function HomePage() {
   const kpiItems = [
     { value: String(payload.summary.province_count), label: "Provinsi", note: "Kode BPS terverifikasi" },
     { value: String(payload.summary.indicator_count), label: "Indikator", note: "Kemiskinan · RLS · UHH" },
-    { value: String(payload.summary.verified_observations), label: "Observasi Terverifikasi", note: "0 nilai hilang · tanpa interpolasi" },
-    { value: String(payload.reference_year), label: "Tahun Referensi", note: "Snapshot nasional 38 provinsi" },
+    { value: String(payload.summary.verified_observations), label: "Observasi 2025", note: "Snapshot nasional 2025 (38 × 3)" },
+    { value: "2021–2025", label: "Rentang Historis", note: "Cakupan berbeda per tahun (34/38 prov.)" },
   ] as const;
 
   return (
@@ -173,7 +173,7 @@ export default function HomePage() {
         <Container className="relative z-10 flex flex-1 items-center py-10 sm:py-14 lg:py-16">
           <div className="max-w-2xl">
             <p className="li-hero-eyebrow font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F2C14E] sm:text-xs">
-              NATIONAL DEVELOPMENT INTELLIGENCE · INDONESIA 2025
+              NATIONAL DEVELOPMENT INTELLIGENCE · DATA 2021–2025
             </p>
 
             <h1
@@ -188,7 +188,7 @@ export default function HomePage() {
             </h1>
 
             <p className="li-hero-desc mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-[#E2EDF8] sm:text-[1.0625rem]">
-              Jelajahi, bandingkan, dan pahami kondisi pembangunan{" "}
+              Jelajahi, bandingkan, dan pahami perkembangan pembangunan{" "}
               <strong className="font-semibold text-white">38 provinsi Indonesia</strong>{" "}
               melalui data resmi Badan Pusat Statistik yang terstruktur,
               transparan, dan dapat ditelusuri.
@@ -503,7 +503,7 @@ export default function HomePage() {
       </Section>
 
       {/* ================================================================
-          8. STUDI REGIONAL: PROVINSI LAMPUNG (Secondary Light Editorial Band)
+          8. EKSPLORASI PEMBANGUNAN NASIONAL (38 Provinces · 2021–2025)
          ================================================================ */}
       <Section spacing="md" className="border-t border-li-divider bg-li-soft-blue/70">
         <Container>
@@ -511,61 +511,55 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-2xl border border-li-info-border bg-white shadow-li-1">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="p-6 sm:p-8 lg:col-span-7">
-                  <Badge variant="primary">Studi Regional · Data Historis 2021–2025</Badge>
+                  <Badge variant="primary">NATIONAL DATA EXPLORATION</Badge>
                   <h2 className="mt-3 font-heading text-2xl font-extrabold text-li-navy sm:text-[1.75rem]">
-                    Studi Regional: Provinsi Lampung
+                    Eksplorasi Pembangunan Nasional
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-li-secondary">
-                    Selain snapshot nasional 38 provinsi tahun 2025, ARUNIKA menyimpan
-                    studi regional mendalam dengan rentang historis lebih panjang:{" "}
+                    Telusuri perkembangan pembangunan Indonesia melalui data kemiskinan,
+                    pendidikan, dan kesehatan. Bandingkan kondisi antarprovinsi, pahami
+                    perbedaan wilayah, dan temukan insight berdasarkan data resmi BPS.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-li-navy">
+                    <span className="rounded-lg border border-li-border bg-li-canvas px-3 py-1.5">
+                      Kemiskinan
+                    </span>
+                    <span className="rounded-lg border border-li-border bg-li-canvas px-3 py-1.5">
+                      Rata-rata Lama Sekolah
+                    </span>
+                    <span className="rounded-lg border border-li-border bg-li-canvas px-3 py-1.5">
+                      Umur Harapan Hidup
+                    </span>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-li-secondary">
                     <strong className="font-semibold text-li-navy">
-                      15 kabupaten/kota Provinsi Lampung × 5 tahun (2021–2025) = 225 observasi BPS
-                    </strong>
-                    , dilengkapi peta choropleth Wilkerstat 2025, uji sensitivitas IQR,
-                    dan asisten tanya-jawab ARUNIKA AI.
+                      38 provinsi · Data historis 2021–2025 · Snapshot nasional 2025: 114 observasi.
+                    </strong>{" "}
+                    Cakupan dan ketersediaan data berbeda menurut tahun; pemekaran wilayah
+                    administratif Papua memengaruhi keterbandingan seri 2021–2023 (34 provinsi)
+                    dengan 2024–2025 (38 provinsi).
                   </p>
                   <div className="mt-6 flex flex-wrap gap-2.5">
                     <Link
-                      href="/peta-interaktif/"
+                      href="/eksplorasi-nasional/"
                       prefetch={false}
-                      className="li-pressable inline-flex min-h-11 items-center rounded-xl bg-li-navy px-4 text-xs font-semibold text-white hover:bg-li-navy-hover"
+                      className="li-pressable inline-flex min-h-11 items-center rounded-xl bg-li-navy px-5 text-xs font-semibold text-white hover:bg-li-navy-hover"
                     >
-                      Buka Peta Studi Regional →
+                      Jelajahi Data Nasional →
                     </Link>
                     <Link
-                      href="/analisis-data/"
+                      href="/perbandingan-wilayah/"
                       prefetch={false}
-                      className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border-strong bg-white px-4 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
+                      className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border-strong bg-white px-5 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
                     >
-                      Analisis 2021–2025
-                    </Link>
-                    <Link
-                      href="/kemiskinan/"
-                      prefetch={false}
-                      className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border bg-li-canvas px-3.5 text-xs font-medium text-li-secondary hover:border-li-border-strong hover:text-li-navy"
-                    >
-                      Kemiskinan
-                    </Link>
-                    <Link
-                      href="/pendidikan/"
-                      prefetch={false}
-                      className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border bg-li-canvas px-3.5 text-xs font-medium text-li-secondary hover:border-li-border-strong hover:text-li-navy"
-                    >
-                      Pendidikan
-                    </Link>
-                    <Link
-                      href="/kesehatan/"
-                      prefetch={false}
-                      className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border bg-li-canvas px-3.5 text-xs font-medium text-li-secondary hover:border-li-border-strong hover:text-li-navy"
-                    >
-                      Kesehatan
+                      Bandingkan Provinsi
                     </Link>
                   </div>
                 </div>
                 <div className="relative min-h-[220px] bg-li-surface-muted lg:col-span-5">
                   <Image
                     src="/images/arunika-bright-archipelago.webp"
-                    alt="Pratinjau peta choropleth studi regional 15 kabupaten/kota Provinsi Lampung"
+                    alt="Ilustrasi kepulauan Indonesia untuk eksplorasi pembangunan nasional 38 provinsi"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
@@ -586,7 +580,7 @@ export default function HomePage() {
           <ScrollReveal variant="fade" className="flex flex-col gap-3 text-xs leading-relaxed text-li-secondary sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-3xl">
               <strong className="font-semibold text-li-navy">Transparansi Data:</strong>{" "}
-              ARUNIKA merupakan platform literasi informasi publik independen (bukan situs resmi BPS atau pemerintah). Seluruh data nasional bersumber langsung dari tabel resmi Badan Pusat Statistik (BPS) RI tahun 2025 tanpa interpolasi maupun pengisian angka nol.
+              ARUNIKA merupakan platform literasi informasi publik independen (bukan situs resmi BPS atau pemerintah). Data nasional bersumber langsung dari tabel resmi Badan Pusat Statistik (BPS) RI periode 2021–2025 (34 provinsi pada 2021–2023 dan 38 provinsi pada 2024–2025; snapshot 2025 berisi 114 observasi) tanpa interpolasi maupun pengisian angka nol.
             </p>
             <Link
               href="/metodologi-nasional/"

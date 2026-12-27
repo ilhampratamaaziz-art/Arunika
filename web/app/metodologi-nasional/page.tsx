@@ -109,7 +109,7 @@ export default function MetodologiNasionalPage() {
               </h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <table className="w-full min-w-170 border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-li-divider text-xs font-semibold uppercase tracking-wide text-li-secondary">
                     <th scope="col" className="px-5 py-3">Indikator</th>
@@ -214,7 +214,7 @@ export default function MetodologiNasionalPage() {
               </p>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+              <table className="w-full min-w-120 border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-li-divider text-xs font-semibold uppercase tracking-wide text-li-secondary">
                     <th scope="col" className="px-5 py-3">Provinsi</th>
