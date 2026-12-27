@@ -401,5 +401,67 @@ describe("ARUNIKA AI — National Historical Intelligence (2021–2025)", () => 
       expect(b3?.status).toBe("ok");
       expect(b3?.summary).toContain("Papua Pegunungan");
     });
+
+    it("resolves all 6 critical routing cases accurately (Lampung prov, JKT, education increase, Top 5, <5%, halo)", () => {
+      // 1. Provinsi Lampung vs regency
+      const lampungProv = tryHandleNationalQuery("Berapa kemiskinan Lampung 2025?");
+      expect(lampungProv?.status).toBe("ok");
+      expect(lampungProv?.summary).toContain("Lampung");
+      expect(lampungProv?.summary).toContain("10,00%");
+      expect(lampungProv?.summary).not.toContain("15 kabupaten/kota");
+      expect(tryHandleNationalQuery("Berapa kemiskinan Pesawaran 2025?")).toBeNull();
+      expect(tryHandleNationalQuery("Berapa kemiskinan Metro 2025?")).toBeNull();
+
+      // 2. JKT / DKI / Jakarta aliases
+      for (const q of ["brp kemiskinan jkt", "berapa kemiskinan dki", "kemiskinan jakarta 2025"]) {
+        const res = tryHandleNationalQuery(q);
+        expect(res?.status).toBe("ok");
+        expect(res?.summary).toContain("DKI Jakarta");
+        expect(res?.summary).toContain("4,28%");
+        expect(res?.summary).not.toContain("Lampung");
+      }
+
+      // 3. Province with largest education (RLS) increase since 2021
+      const edu = tryHandleNationalQuery("provinsi mana yang pendidikannya paling meningkat sejak 2021?");
+      expect(edu?.status).toBe("ok");
+      expect(edu?.summary).toContain("RLS");
+      expect(edu?.comparisonTable?.rows).toHaveLength(5);
+
+      // 4. 5 provinsi termiskin (strictly highest 5 poverty)
+      const top5 = tryHandleNationalQuery("5 provinsi termiskin");
+      expect(top5?.status).toBe("ok");
+      expect(top5?.comparisonTable?.rows).toHaveLength(5);
+      expect(top5?.summary).toContain("Papua Pegunungan");
+      expect(top5?.summary).toContain("30,03%");
+
+      // 5. Numeric threshold filter (< 5% strictly excludes 5,00% Babel)
+      const lt5 = tryHandleNationalQuery("provinsi dengan kemiskinan di bawah 5 persen");
+      expect(lt5?.status).toBe("ok");
+      expect(lt5?.comparisonTable?.rows).toHaveLength(4);
+      expect(lt5?.summary).toContain("Bali");
+      expect(lt5?.summary).toContain("Kalimantan Selatan");
+      expect(lt5?.summary).toContain("DKI Jakarta");
+      expect(lt5?.summary).toContain("Kepulauan Riau");
+      expect(lt5?.summary).not.toContain("Bangka Belitung");
+
+      // 6. Greeting introduces national platform
+      const halo = tryHandleNationalQuery("halo");
+      expect(halo?.status).toBe("ok");
+      expect(halo?.summary).toContain("38 provinsi");
+      expect(halo?.summary).toContain("514 kabupaten/kota");
+      expect(halo?.summary).not.toMatch(/khusus.*Lampung/i);
+    });
+
+    it("switches context cleanly from Lampung to Jakarta and back", () => {
+      const t1 = tryHandleNationalQuery("Berapa kemiskinan Lampung 2025?");
+      expect(t1?.summary).toContain("10,00%");
+      const h1 = [
+        { role: "user" as const, content: "Berapa kemiskinan Lampung 2025?" },
+        { role: "assistant" as const, content: t1?.summary ?? "" },
+      ];
+      const t2 = tryHandleNationalQuery("brp kemiskinan jkt", h1);
+      expect(t2?.summary).toContain("DKI Jakarta");
+      expect(t2?.summary).toContain("4,28%");
+    });
   });
 });
