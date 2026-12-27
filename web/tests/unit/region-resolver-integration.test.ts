@@ -58,9 +58,10 @@ describe("Tahap 1.1 — Cross-Path Resolver Integration Regression", () => {
       }
     });
 
-    it("rejects unknown region Kota Atlantis without Lampung fallback", () => {
+    it("asks clarification for unknown region Kota Atlantis without Lampung fallback", () => {
       const res = tryHandleNationalQuery("kemiskinan Kota Atlantis 2025");
-      expect(res?.status).toBe("out_of_scope");
+      expect(res?.status).toBe("clarification_required");
+      expect(res?.mode).toBe("clarification");
       expect(res?.summary.toLowerCase()).not.toContain("lampung");
     });
 
@@ -102,13 +103,14 @@ describe("Tahap 1.1 — Cross-Path Resolver Integration Regression", () => {
       expect(json.summary.toLowerCase()).not.toContain("lampung");
     });
 
-    it("rejects unknown region Kota Atlantis on /api/ai", async () => {
+    it("asks clarification for unknown region Kota Atlantis on /api/ai", async () => {
       const resp = await handleAiRequest(
         makeRequest("kemiskinan Kota Atlantis 2025"),
         TEST_ENV
       );
-      const json = (await resp.json()) as { status: string; summary: string };
-      expect(json.status).toBe("out_of_scope");
+      const json = (await resp.json()) as { status: string; mode: string; summary: string };
+      expect(json.status).toBe("clarification_required");
+      expect(json.mode).toBe("clarification");
       expect(json.summary.toLowerCase()).not.toContain("lampung");
     });
 
@@ -149,7 +151,7 @@ describe("Tahap 1.1 — Cross-Path Resolver Integration Regression", () => {
         { q: "Bagaimana kondisi Kabupaten Bogor?", expectStatus: "out_of_scope" },
         { q: "Kondisi wilayah Bandung?", expectStatus: "clarification_required" },
         { q: "Pengangguran Kota Surabaya 2025?", expectStatus: "out_of_scope" },
-        { q: "Kemiskinan Kota Atlantis 2025?", expectStatus: "out_of_scope" },
+        { q: "Kemiskinan Kota Atlantis 2025?", expectStatus: "clarification_required" },
       ] as const;
 
       for (const c of cases) {

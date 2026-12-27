@@ -417,8 +417,8 @@ function extractYearFromText(text: string): number | null {
 
 function extractIndicatorFromText(text: string): IndicatorId | null {
   if (/\b(rls(?:nya)?|rata-rata lama sekolah|lama sekolah|pendidikan(?:nya)?|sekolah(?:nya)?)\b/i.test(text)) return "rls";
-  if (/\b(uhh(?:nya)?|umur harapan hidup|harapan hidup|kesehatan(?:nya)?)\b/i.test(text)) return "uhh";
-  if (/\b(kemiskinan(?:nya)?|miskin)\b/i.test(text)) return "kemiskinan";
+  if (/\b(uhh(?:nya)?|umur harapan hidup(?:nya)?|harapan hidup(?:nya)?|kesehatan(?:nya)?)\b/i.test(text)) return "uhh";
+  if (/\b(kemiskinan(?:nya)?|miskin(?:nya)?)\b/i.test(text)) return "kemiskinan";
   return null;
 }
 
@@ -830,6 +830,19 @@ export async function tryAnswerNationalRegencyQueryAsync(
   if (!provCode) return null;
 
   if (resolved.status === "missing_year") {
+    // Default year rule for individual kabupaten/kota: use 2025 explicitly (or follow-up prior year)
+    const defaultYr =
+      ctx.lastYear && (resolved.availableYears as readonly number[]).includes(ctx.lastYear)
+        ? ctx.lastYear
+        : (resolved.availableYears as readonly number[]).includes(2025)
+          ? 2025
+          : null;
+    if (defaultYr !== null) {
+      const data = await loader(provCode);
+      if (data && data.years.includes(defaultYr)) {
+        return buildValueResponse(region, resolved.indicator, defaultYr, data);
+      }
+    }
     return buildMissingYearClarification(
       region,
       resolved.indicator,

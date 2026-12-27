@@ -481,6 +481,13 @@ const NON_PLACE_WORDS = new Set<string>([
   "termiskin",
   "terbaik",
   "terburuk",
+  "tertingginya",
+  "terendahnya",
+  "termiskinnya",
+  "terbaiknya",
+  "terburuknya",
+  "terbesarnya",
+  "terkecilnya",
   "termaju",
   "maju",
   "terkaya",
@@ -563,6 +570,7 @@ function extractBareUnknownAfterIndicator(q: string): string | null {
     "sama", "beda", "berbeda", "naik", "turun", "meningkat", "menurun", "peningkatan",
     "penurunan", "kenaikan", "perubahan", "berubah", "tren", "rata", "median", "nilai",
     "angka", "data", "ranking", "peringkat", "daftar", "banding", "bandingkan",
+    "prediksi", "proyeksi", "estimasi",
     "perbandingan", "saya", "kami", "kita", "anda", "tidak", "bukan", "belum", "sudah",
     "akan", "adalah", "yaitu", "memiliki", "punya", "mencapai", "sebesar", "sekitar",
     "seluruh", "semua", "masing", "setiap", "korelasi", "hubungan", "pengaruh",
@@ -600,12 +608,20 @@ function extractBareUnknownAfterIndicator(q: string): string | null {
   const c2 = isValidUnknown(p2?.[1]);
   if (c2) return c2;
 
-  // Pattern 3: leading "<place> <indicator-nya>" (e.g. "Wakanda kemiskinannya berapa?")
+  // Pattern 3: leading "<place> <indicator-nya>" (e.g. "Foo kemiskinannya berapa?")
   const p3 = q.match(
     /^\s*([a-z]{4,})\s+(?:kemiskinan(?:nya)?|pendidikan(?:nya)?|kesehatan(?:nya)?|rls(?:nya)?|uhh(?:nya)?)\b/i
   );
   const c3 = isValidUnknown(p3?.[1]);
   if (c3) return c3;
+
+  // Pattern 4: general grammatical "di <place>" combined with a statistical indicator word
+  // (catches natural-language phrasings like "di <place> orang miskinnya banyak gak?" with zero blocklists)
+  if (/\b(?:kemiskinan(?:nya)?|miskin(?:nya)?|rls(?:nya)?|uhh(?:nya)?|pendidikan(?:nya)?|harapan\s+hidup(?:nya)?|kesehatan(?:nya)?)\b/i.test(q)) {
+    const p4 = q.match(/\bdi\s+([a-z]{4,})\b/i);
+    const c4 = isValidUnknown(p4?.[1]);
+    if (c4) return c4;
+  }
 
   return null;
 }
@@ -665,21 +681,131 @@ function resolveByPrefixKind(
   return null;
 }
 
+function extractUnknownRegionInCompoundQuery(q: string): string | null {
+  const compoundNonPlace = new Set([
+    "tahun", "persen", "berapa", "mana", "yang", "dan", "atau", "dengan", "tanpa",
+    "dari", "untuk", "pada", "dalam", "sejak", "hingga", "sampai", "antara",
+    "indonesia", "nasional", "provinsi", "kabupaten", "kab", "kota", "daerah", "wilayah",
+    "pulau", "sumatera", "jawa", "bali", "kalimantan", "sulawesi", "maluku", "papua",
+    "tertinggi", "terendah", "terbesar", "terkecil", "termiskin", "terbaik", "terburuk",
+    "rendah", "tinggi", "baik", "buruk", "besar", "kecil", "menurut", "antarwilayah",
+    "antarprovinsi", "antardaerah", "lintas", "paling", "lebih", "kurang", "bawah", "atas",
+    "sama", "beda", "berbeda", "naik", "turun", "meningkat", "menurun", "peningkatan",
+    "penurunan", "kenaikan", "perubahan", "berubah", "tren", "rata", "median", "nilai",
+    "angka", "data", "ranking", "peringkat", "daftar", "banding", "bandingkan",
+    "prediksi", "proyeksi", "estimasi", "perbandingan", "selisih", "gap",
+    "saya", "kami", "kita", "anda", "tidak", "bukan", "belum", "sudah",
+    "akan", "adalah", "yaitu", "memiliki", "punya", "mencapai", "sebesar", "sekitar",
+    "seluruh", "semua", "masing", "setiap", "korelasi", "hubungan", "pengaruh",
+    "sebaran", "distribusi", "statistik", "indikator", "metode", "sumber", "dong",
+    "maret", "september", "januari", "desember", "periode", "seri", "historis",
+    "bagaimana", "apakah", "mengapa", "kenapa", "siapa", "kapan", "dimana",
+    "tolong", "coba", "mohon", "kalau", "jika", "bila", "saat", "ketika",
+    "kemiskinan", "miskin", "rls", "uhh", "pendidikan", "kesehatan", "sekolah", "hidup",
+    "umur", "harapan", "lama", "penduduk", "masyarakat", "warga", "perkotaan", "perdesaan",
+    "sebab", "akibat", "faktor", "alasan", "dampak", "cara", "solusi", "kebijakan",
+    "fokus", "detail", "lengkap", "rinci", "ringkasan", "grafik", "peta", "tabel",
+    "tingkat", "status", "kondisi", "posisi", "perkembangan", "pertumbuhan",
+    "sekarang", "terbaru", "awal", "akhir", "sebelumnya", "terakhir", "lain", "lainnya",
+    "sebelum", "sesudah", "setelah", "pemekaran", "ekspansi", "lalu", "berikut",
+    "termiskinnya", "tertingginya", "terendahnya", "terbesarnya", "terkecilnya",
+    "kesalahan", "outlier", "pencilan", "iqr", "valid", "invalid", "bps", "salah", "benar", "anomali", "error",
+    "versus", "serta", "maupun", "seperti", "misalnya", "dibanding", "dibandingkan",
+  ]);
+
+  const isKnownPlacePhrase = (phrase: string): boolean => {
+    const clean = phrase.trim().toLowerCase();
+    if (!clean) return false;
+    if (BARE_REGENCY_INDEX.has(clean)) return true;
+    if (SORTED_PROVINCE_NAMES.some((p) => p.name === clean)) return true;
+    if (SORTED_ALIASES.some((a) => a.alias === clean)) return true;
+    // Allow trailing non-place word trimmed (e.g. "surabaya tahun" -> "surabaya")
+    const parts = clean.split(/\s+/);
+    if (parts.length > 1) {
+      const first = parts[0]!;
+      if (BARE_REGENCY_INDEX.has(first)) return true;
+      if (SORTED_PROVINCE_NAMES.some((p) => p.name === first)) return true;
+      if (SORTED_ALIASES.some((a) => a.alias === first)) return true;
+      const firstTwo = parts.slice(0, 2).join(" ");
+      if (BARE_REGENCY_INDEX.has(firstTwo)) return true;
+      if (SORTED_PROVINCE_NAMES.some((p) => p.name === firstTwo)) return true;
+      if (SORTED_ALIASES.some((a) => a.alias === firstTwo)) return true;
+    }
+    return false;
+  };
+
+  // 1. Scan ALL explicit prefixed region cues ("kota X", "kabupaten X", "kab X", "provinsi X")
+  // Stop before delimiters or another region prefix so "Kota Metro dibandingkan Kabupaten Fiktif"
+  // produces two separate matches instead of swallowing the second cue into match 1.
+  const explicitCueRe =
+    /\b(kota|kabupaten|kab|provinsi)\s+([a-z]+(?:\s+(?!(?:kota|kabupaten|kab|provinsi|dan|dengan|vs|versus|dibanding|dibandingkan|serta|maupun)\b)[a-z]+){0,2})\b/gi;
+  for (const m of q.matchAll(explicitCueRe)) {
+    const prefix = m[1]?.toLowerCase() ?? "";
+    const rawWords = (m[2] ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    const placeWords: string[] = [];
+    for (const w of rawWords) {
+      if (NON_PLACE_WORDS.has(w) || compoundNonPlace.has(w) || /^(19|20)\d{2}$/.test(w)) {
+        break;
+      }
+      placeWords.push(w);
+    }
+    if (placeWords.length === 0) continue;
+    const candidate = placeWords.join(" ");
+    if (!isKnownPlacePhrase(candidate)) {
+      return `${prefix} ${candidate}`;
+    }
+  }
+
+  // 2. Scan comparison/conjunction targets ("bandingkan A dengan B", "A vs B", "A dan B")
+  const hasComparisonCue =
+    /\b(banding|bandingkan|perbandingan|dibanding|dibandingkan|vs\.?|versus|selisih)\b/i.test(q);
+  if (hasComparisonCue) {
+    const conjRe = /\b(?:dengan|dan|vs\.?|versus|serta|maupun)\s+(?:(?:kota|kabupaten|kab|provinsi)\s+)?([a-z]{4,}(?:\s+[a-z]{4,})?)\b/gi;
+    for (const m of q.matchAll(conjRe)) {
+      const rawWords = (m[1] ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+      const placeWords: string[] = [];
+      for (const w of rawWords) {
+        if (NON_PLACE_WORDS.has(w) || compoundNonPlace.has(w) || /^(19|20)\d{2}$/.test(w)) {
+          break;
+        }
+        placeWords.push(w);
+      }
+      if (placeWords.length === 0) continue;
+      const candidate = placeWords.join(" ");
+      if (!isKnownPlacePhrase(candidate)) {
+        return candidate;
+      }
+    }
+  }
+
+  return null;
+}
+
 function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDetection {
+  const finalizeResolved = (det: RegionDetection): RegionDetection => {
+    if (det.kind === "resolved") {
+      const mixedUnknown = extractUnknownRegionInCompoundQuery(rawNormalized);
+      if (mixedUnknown) {
+        return { kind: "not_found", unmatchedTerm: mixedUnknown };
+      }
+    }
+    return det;
+  };
+
   // 1. Explicit "kota X" / "kabupaten X" / "kab X"
   const prefixed = resolveByPrefixKind(rawNormalized, options.scopedProvinceBpsCode);
-  if (prefixed) return prefixed;
+  if (prefixed) return finalizeResolved(prefixed);
 
   // 2. Verified aliases (longest-first so "kota jogja" beats "jogja", "papua pegunungan" beats "papua")
   for (const { alias, bpsCode } of SORTED_ALIASES) {
     if (!containsWholePhrase(rawNormalized, alias)) continue;
     const prov = PROVINCE_BY_CODE.get(bpsCode);
     if (prov) {
-      return { kind: "resolved", region: toProvinceEntity(prov, alias) };
+      return finalizeResolved({ kind: "resolved", region: toProvinceEntity(prov, alias) });
     }
     const reg = REGENCY_BY_CODE.get(bpsCode);
     if (reg) {
-      return { kind: "resolved", region: toRegencyEntity(reg, alias) };
+      return finalizeResolved({ kind: "resolved", region: toRegencyEntity(reg, alias) });
     }
   }
 
@@ -692,7 +818,7 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
     if (containsWholePhrase(rawNormalized, `provinsi ${bare}`)) {
       const provMatch = CATALOG.provinces.find((p) => p.name.toLowerCase() === bare);
       if (provMatch) {
-        return { kind: "resolved", region: toProvinceEntity(provMatch, `provinsi ${bare}`) };
+        return finalizeResolved({ kind: "resolved", region: toProvinceEntity(provMatch, `provinsi ${bare}`) });
       }
     }
 
@@ -703,7 +829,7 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
     const pool = scoped.length > 0 ? scoped : matches;
 
     if (pool.length === 1) {
-      return { kind: "resolved", region: toRegencyEntity(pool[0]!, bare) };
+      return finalizeResolved({ kind: "resolved", region: toRegencyEntity(pool[0]!, bare) });
     }
     if (pool.length > 1) {
       return {
@@ -717,12 +843,15 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
   // 4. Official province names (longest-first)
   for (const { name, prov } of SORTED_PROVINCE_NAMES) {
     if (containsWholePhrase(rawNormalized, name)) {
-      return { kind: "resolved", region: toProvinceEntity(prov, name) };
+      return finalizeResolved({ kind: "resolved", region: toProvinceEntity(prov, name) });
     }
   }
 
-  // 5. Explicit unknown place cue (e.g., "Kota Atlantis", "Kabupaten Fiktif")
-  const unknownCue = extractExplicitUnknownCue(rawNormalized) ?? extractBareUnknownAfterIndicator(rawNormalized);
+  // 5. Explicit unknown place cue (e.g., "Kota Atlantis", "Kabupaten Fiktif") or comparison unknown
+  const unknownCue =
+    extractExplicitUnknownCue(rawNormalized) ??
+    extractUnknownRegionInCompoundQuery(rawNormalized) ??
+    extractBareUnknownAfterIndicator(rawNormalized);
   if (unknownCue) {
     return { kind: "not_found", unmatchedTerm: unknownCue };
   }
@@ -870,7 +999,7 @@ export function buildResolverClarificationMessage(result: ResolverResult): strin
       return `Nama "${result.matchedTerm}" bersifat ambigu karena merujuk ke lebih dari satu wilayah: ${options}. Mohon sebutkan jenis wilayah secara spesifik (misalnya Kabupaten atau Kota).`;
     }
     case "not_found":
-      return `Wilayah "${result.unmatchedTerm ?? result.rawQuery}" tidak ditemukan dalam basis data resmi ARUNIKA (38 provinsi dan 514 kabupaten/kota). Mohon periksa kembali ejaan nama wilayah.`;
+      return `Wilayah "${result.unmatchedTerm ?? result.rawQuery}" tidak ditemukan dalam basis data resmi ARUNIKA (38 provinsi dan 514 kabupaten/kota). Mohon sebutkan nama provinsi atau kabupaten/kota yang dimaksud dengan ejaan yang benar.`;
     case "unsupported_indicator":
       return `Dataset ARUNIKA belum menyediakan indikator "${result.unsupportedTerm}". Indikator yang tersedia saat ini hanya Kemiskinan, Rata-rata Lama Sekolah (RLS), dan Umur Harapan Hidup (UHH).`;
     case "unknown_indicator":

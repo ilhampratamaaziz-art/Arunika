@@ -66,13 +66,15 @@ describe("Critical AI Bug Fix — Section H (15 Required Regression Cases)", () 
     expect(res?.summary).not.toContain("1,67 pp");
   });
 
-  it("3 & 4. Unknown places Atlantis & Wakanda -> not_found (out_of_scope, never Lampung)", () => {
+  it("3 & 4. Unknown places Atlantis & Wakanda -> not_found (clarification_required, never Lampung)", () => {
     const atl = tryHandleNationalQuery("kemiskinan Atlantis 2025");
-    expect(atl?.status).toBe("out_of_scope");
+    expect(atl?.status).toBe("clarification_required");
+    expect(atl?.mode).toBe("clarification");
     expect(atl?.summary).not.toContain("10,00%");
 
     const wak = tryHandleNationalQuery("kemiskinan Wakanda");
-    expect(wak?.status).toBe("out_of_scope");
+    expect(wak?.status).toBe("clarification_required");
+    expect(wak?.mode).toBe("clarification");
     expect(wak?.summary).not.toContain("10,00%");
   });
 
@@ -92,12 +94,14 @@ describe("Critical AI Bug Fix — Section H (15 Required Regression Cases)", () 
     expect(resep?.summary).not.toContain("10,00%");
   });
 
-  it("8. 'brp kemiskinan sby' -> '2025' resolves to Kota Surabaya 2025 (3,56%)", async () => {
+  it("8. 'brp kemiskinan sby' -> defaults to 2025, follow-up '2025' still resolves to Kota Surabaya 2025 (3,56%)", async () => {
     const step1 = await tryAnswerNationalRegencyQueryAsync("brp kemiskinan sby", [], {
       loader: diskLoader,
     });
-    expect(step1?.status).toBe("clarification_required");
+    expect(step1?.status).toBe("ok");
     expect(step1?.summary).toContain("KOTA SURABAYA");
+    expect(step1?.summary).toContain("2025");
+    expect(step1?.summary).toContain("3,56%");
 
     const step2 = await tryAnswerNationalRegencyQueryAsync(
       "2025",

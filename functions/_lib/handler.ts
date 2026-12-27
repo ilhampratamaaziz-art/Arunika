@@ -206,17 +206,53 @@ export async function handleAiRequest(
 
     // 4b. Shared Tahap 1 resolver guard (prevents Lampung fallback for non-Lampung, ambiguous, unknown, unsupported, or unavailable requests)
     const sharedResolved = resolveRegionAndIndicator(message);
-    const isNonLampungResolved =
+    const isLampungResolved =
       (sharedResolved.status === "resolved" ||
         sharedResolved.status === "unknown_indicator" ||
         sharedResolved.status === "missing_year") &&
       (sharedResolved.region.kind === "province"
-        ? sharedResolved.region.bpsCode !== "18"
-        : sharedResolved.region.parentProvinceBpsCode !== "18");
+        ? sharedResolved.region.bpsCode === "18"
+        : sharedResolved.region.parentProvinceBpsCode === "18");
+    const isNonLampungResolved =
+      (sharedResolved.status === "resolved" ||
+        sharedResolved.status === "unknown_indicator" ||
+        sharedResolved.status === "missing_year") &&
+      !isLampungResolved;
+
+    const isLampungDedicatedPage = Boolean(
+      pageContext?.pathname &&
+        /^\/(kemiskinan|pendidikan|kesehatan|analisis-data|metodologi)\/?$/i.test(
+          pageContext.pathname
+        )
+    );
+    const hasExplicitLampungMention = /\blampung\b/i.test(message);
+
+    // Fail-closed regional scope provenance: Lampung is ONLY allowed when the user
+    // explicitly mentions Lampung, the resolver matches Provinsi Lampung (18) or one
+    // of its 15 kabupaten/kota, or pageContext.pathname explicitly identifies a
+    // dedicated Lampung page. Missing pathname is NEVER treated as a Lampung page.
+    const hasLampungScope =
+      hasExplicitLampungMention || isLampungResolved || isLampungDedicatedPage;
 
     const isNationalAggregate =
       sharedResolved.status === "needs_clarification" &&
       isNationalAggregateIntent(message, pageContext?.pathname);
+
+    const isUnscopedMissingRegion =
+      sharedResolved.status === "needs_clarification" &&
+      !hasLampungScope &&
+      !isNationalAggregate;
+
+    if (isUnscopedMissingRegion) {
+      const preRoute = routeUserQuery(message, pageContext);
+      if (preRoute.status === "greeting" || preRoute.status === "out_of_scope") {
+        const boundaryResponse = narrateRouteBoundary(preRoute);
+        return jsonResponse(boundaryResponse, 200, env, {
+          "X-Lampung-AI-Mode": boundaryResponse.mode,
+          "X-Lampung-AI-Provider": "deterministic",
+        });
+      }
+    }
 
     if (
       sharedResolved.status === "ambiguous" ||
@@ -224,18 +260,24 @@ export async function handleAiRequest(
       sharedResolved.status === "unsupported_indicator" ||
       sharedResolved.status === "unavailable_data" ||
       isNonLampungResolved ||
-      isNationalAggregate
+      isNationalAggregate ||
+      isUnscopedMissingRegion
     ) {
       const isAmbiguous = sharedResolved.status === "ambiguous";
+      const isNotFound = sharedResolved.status === "not_found";
+      const needsClarification =
+        isAmbiguous || isNotFound || isUnscopedMissingRegion;
       const summaryText = isNationalAggregate
         ? "Pertanyaan ini merupakan analisis atau peringkat tingkat nasional/lintas wilayah. Endpoint /api/ai hanya melayani data regional Provinsi Lampung (15 kabupaten/kota). Silakan gunakan asisten utama ARUNIKA untuk pertanyaan nasional (38 provinsi dan 514 kabupaten/kota)."
         : isNonLampungResolved
           ? `Wilayah ${sharedResolved.region.officialName} (BPS ${sharedResolved.region.bpsCode}${sharedResolved.region.parentProvinceName ? `, ${sharedResolved.region.parentProvinceName}` : ""}) berada di luar cakupan endpoint regional Lampung (/api/ai). Gunakan halaman Peta & Data Kabupaten/Kota untuk melihat data provinsi tersebut.`
-          : buildResolverClarificationMessage(sharedResolved);
+          : isUnscopedMissingRegion
+            ? "Nama wilayah belum disebutkan. Silakan sebutkan kabupaten/kota atau provinsi yang dimaksud (beserta indikator Kemiskinan, RLS, atau UHH) agar ARUNIKA tidak menggunakan wilayah default."
+            : buildResolverClarificationMessage(sharedResolved);
       const responseBody = {
-        status: isAmbiguous ? "clarification_required" : "out_of_scope",
+        status: needsClarification ? "clarification_required" : "out_of_scope",
         capability: null,
-        mode: isAmbiguous ? "clarification" : "scope_refusal",
+        mode: needsClarification ? "clarification" : "scope_refusal",
         summary: summaryText,
         keyFindings: [],
         evidence: [],

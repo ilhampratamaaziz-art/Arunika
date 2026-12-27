@@ -104,7 +104,8 @@ describe("Final Context & Unknown-Region Verification", () => {
       expect(resolved.status, `Expected not_found for "${q}"`).toBe("not_found");
 
       const nat = tryHandleNationalQuery(q);
-      expect(nat?.status, `Expected out_of_scope for "${q}"`).toBe("out_of_scope");
+      expect(nat?.status, `Expected clarification_required for "${q}"`).toBe("clarification_required");
+      expect(nat?.mode, `Expected clarification mode for "${q}"`).toBe("clarification");
       expect(nat?.summary).not.toContain("10,00%");
       expect(nat?.summary).not.toContain("10,93%");
     }
