@@ -214,9 +214,28 @@ export async function handleAiRequest(
         ? sharedResolved.region.bpsCode !== "18"
         : sharedResolved.region.parentProvinceBpsCode !== "18");
 
+    const isLampungDedicatedPage = Boolean(
+      pageContext?.pathname &&
+        /^\/(kemiskinan|pendidikan|kesehatan|analisis-data|metodologi)\/?$/i.test(
+          pageContext.pathname
+        )
+    );
+    const hasExplicitLampungMention = /\blampung\b/i.test(message);
+
     const isNationalAggregate =
       sharedResolved.status === "needs_clarification" &&
       isNationalAggregateIntent(message, pageContext?.pathname);
+
+    // Explicit regional scope rule: on non-Lampung pages (when pathname is explicitly known
+    // and not a Lampung-dedicated page), never default to Lampung when no region was identified.
+    const isExplicitNonLampungPage = Boolean(
+      pageContext?.pathname && !isLampungDedicatedPage
+    );
+    const isUnscopedMissingRegion =
+      sharedResolved.status === "needs_clarification" &&
+      isExplicitNonLampungPage &&
+      !hasExplicitLampungMention &&
+      !isNationalAggregate;
 
     if (
       sharedResolved.status === "ambiguous" ||
@@ -224,18 +243,21 @@ export async function handleAiRequest(
       sharedResolved.status === "unsupported_indicator" ||
       sharedResolved.status === "unavailable_data" ||
       isNonLampungResolved ||
-      isNationalAggregate
+      isNationalAggregate ||
+      isUnscopedMissingRegion
     ) {
       const isAmbiguous = sharedResolved.status === "ambiguous";
       const summaryText = isNationalAggregate
         ? "Pertanyaan ini merupakan analisis atau peringkat tingkat nasional/lintas wilayah. Endpoint /api/ai hanya melayani data regional Provinsi Lampung (15 kabupaten/kota). Silakan gunakan asisten utama ARUNIKA untuk pertanyaan nasional (38 provinsi dan 514 kabupaten/kota)."
         : isNonLampungResolved
           ? `Wilayah ${sharedResolved.region.officialName} (BPS ${sharedResolved.region.bpsCode}${sharedResolved.region.parentProvinceName ? `, ${sharedResolved.region.parentProvinceName}` : ""}) berada di luar cakupan endpoint regional Lampung (/api/ai). Gunakan halaman Peta & Data Kabupaten/Kota untuk melihat data provinsi tersebut.`
-          : buildResolverClarificationMessage(sharedResolved);
+          : isUnscopedMissingRegion
+            ? "Nama wilayah belum disebutkan. Silakan sebutkan kabupaten/kota atau provinsi yang dimaksud (beserta indikator Kemiskinan, RLS, atau UHH) agar ARUNIKA tidak menggunakan wilayah default."
+            : buildResolverClarificationMessage(sharedResolved);
       const responseBody = {
-        status: isAmbiguous ? "clarification_required" : "out_of_scope",
+        status: isAmbiguous || isUnscopedMissingRegion ? "clarification_required" : "out_of_scope",
         capability: null,
-        mode: isAmbiguous ? "clarification" : "scope_refusal",
+        mode: isAmbiguous || isUnscopedMissingRegion ? "clarification" : "scope_refusal",
         summary: summaryText,
         keyFindings: [],
         evidence: [],

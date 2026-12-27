@@ -600,12 +600,20 @@ function extractBareUnknownAfterIndicator(q: string): string | null {
   const c2 = isValidUnknown(p2?.[1]);
   if (c2) return c2;
 
-  // Pattern 3: leading "<place> <indicator-nya>" (e.g. "Wakanda kemiskinannya berapa?")
+  // Pattern 3: leading "<place> <indicator-nya>" (e.g. "Foo kemiskinannya berapa?")
   const p3 = q.match(
     /^\s*([a-z]{4,})\s+(?:kemiskinan(?:nya)?|pendidikan(?:nya)?|kesehatan(?:nya)?|rls(?:nya)?|uhh(?:nya)?)\b/i
   );
   const c3 = isValidUnknown(p3?.[1]);
   if (c3) return c3;
+
+  // Pattern 4: general grammatical "di <place>" combined with a statistical indicator word
+  // (catches natural-language phrasings like "di <place> orang miskinnya banyak gak?" with zero blocklists)
+  if (/\b(?:kemiskinan(?:nya)?|miskin(?:nya)?|rls(?:nya)?|uhh(?:nya)?|pendidikan(?:nya)?|harapan\s+hidup(?:nya)?|kesehatan(?:nya)?)\b/i.test(q)) {
+    const p4 = q.match(/\bdi\s+([a-z]{4,})\b/i);
+    const c4 = isValidUnknown(p4?.[1]);
+    if (c4) return c4;
+  }
 
   return null;
 }

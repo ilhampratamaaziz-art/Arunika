@@ -87,17 +87,17 @@ describe("National regency data retrieval (source-backed 38 provinces)", () => {
     expect(kem?.summary.toLowerCase()).toMatch(/tidak setara|bukan pengukuran langsung/);
   });
 
-  it("asks for year clarification on 'brp kemiskinan sby' when no year context exists", async () => {
+  it("defaults 'brp kemiskinan sby' to 2025 explicitly when no year is mentioned", async () => {
     const res = await tryAnswerNationalRegencyQueryAsync(
       "brp kemiskinan sby",
       [],
       { loader: diskLoader }
     );
     expect(res).not.toBeNull();
-    expect(res?.status).toBe("clarification_required");
+    expect(res?.status).toBe("ok");
     expect(res?.summary).toContain("KOTA SURABAYA");
-    expect(res?.summary).toContain("tahun");
-    expect(res?.summary).toContain("2021–2025");
+    expect(res?.summary).toContain("2025");
+    expect(res?.summary).toContain("3,56%");
   });
 
   it("keeps 'kemiskinan Bandung' ambiguous and leaves Lampung queries to Lampung engine", () => {

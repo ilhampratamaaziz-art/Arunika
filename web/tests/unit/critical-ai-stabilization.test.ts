@@ -92,12 +92,14 @@ describe("Critical AI Bug Fix — Section H (15 Required Regression Cases)", () 
     expect(resep?.summary).not.toContain("10,00%");
   });
 
-  it("8. 'brp kemiskinan sby' -> '2025' resolves to Kota Surabaya 2025 (3,56%)", async () => {
+  it("8. 'brp kemiskinan sby' -> defaults to 2025, follow-up '2025' still resolves to Kota Surabaya 2025 (3,56%)", async () => {
     const step1 = await tryAnswerNationalRegencyQueryAsync("brp kemiskinan sby", [], {
       loader: diskLoader,
     });
-    expect(step1?.status).toBe("clarification_required");
+    expect(step1?.status).toBe("ok");
     expect(step1?.summary).toContain("KOTA SURABAYA");
+    expect(step1?.summary).toContain("2025");
+    expect(step1?.summary).toContain("3,56%");
 
     const step2 = await tryAnswerNationalRegencyQueryAsync(
       "2025",
