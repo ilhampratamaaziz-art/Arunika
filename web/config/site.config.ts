@@ -43,8 +43,8 @@ export const WILKERSTAT_DISCLAIMER =
   "Geometri peta kabupaten/kota (38 provinsi, 514 wilayah) menggunakan batas pemetaan statistik BPS Wilkerstat 2025 Periode 1 dan bukan penetapan batas wilayah administratif hukum definitif." as const;
 
 /**
- * Phase 5.1 ARUNIKA primary navigation architecture (6 clean sections):
- * Beranda · Eksplorasi Nasional · Perbandingan · Insight · Metodologi · Studi Regional
+ * ARUNIKA primary navigation architecture (6 clean sections):
+ * Beranda · Eksplorasi Nasional · Kabupaten/Kota · Perbandingan · Insight · Metodologi
  */
 export const SITE_NAVIGATION: readonly NavItem[] = [
   { id: "beranda", label: "Beranda", href: "/", status: "ready" },
@@ -52,6 +52,12 @@ export const SITE_NAVIGATION: readonly NavItem[] = [
     id: "eksplorasi-nasional",
     label: "Eksplorasi Nasional",
     href: "/eksplorasi-nasional/",
+    status: "ready",
+  },
+  {
+    id: "studi-regional",
+    label: "Kabupaten/Kota",
+    href: "/peta-interaktif/",
     status: "ready",
   },
   {
@@ -70,12 +76,6 @@ export const SITE_NAVIGATION: readonly NavItem[] = [
     id: "metodologi-nasional",
     label: "Metodologi",
     href: "/metodologi-nasional/",
-    status: "ready",
-  },
-  {
-    id: "studi-regional",
-    label: "Studi Regional",
-    href: "/peta-interaktif/",
     status: "ready",
   },
 ] as const;

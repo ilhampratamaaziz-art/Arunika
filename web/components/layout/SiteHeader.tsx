@@ -542,7 +542,7 @@ export function SiteHeader({
 
             <div className="border-t border-li-divider bg-li-canvas px-5 py-3.5 text-xs text-li-secondary">
               <p className="font-semibold text-li-navy">
-                Data BPS RI · 38 Provinsi (2025)
+                Data BPS RI · 38 Provinsi &amp; 514 Kab/Kota
               </p>
               <p className="mt-0.5">
                 {SITE_IDENTITY.category} · {SITE_IDENTITY.tagline}

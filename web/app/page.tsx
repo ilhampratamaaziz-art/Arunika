@@ -70,19 +70,19 @@ const ANALYTICAL_QUESTIONS = [
   },
   {
     step: "02",
+    question: "Bagaimana kondisi di tingkat kabupaten dan kota?",
+    answer:
+      "Telusuri peta interaktif Wilkerstat 2025 dan tren historis 2021–2025 untuk seluruh 514 kabupaten/kota di 38 provinsi Indonesia.",
+    href: "/peta-interaktif/",
+    cta: "Jelajahi 514 Kab/Kota",
+  },
+  {
+    step: "03",
     question: "Bagaimana posisi satu provinsi dibandingkan provinsi lain?",
     answer:
       "Bandingkan hingga tiga provinsi sekaligus berdampingan dengan selisih angka, peringkat nasional, dan tautan perbandingan yang dapat dibagikan.",
     href: "/perbandingan-wilayah/",
     cta: "Bandingkan Provinsi",
-  },
-  {
-    step: "03",
-    question: "Seberapa besar kesenjangan pendidikan dan kesehatan antarwilayah?",
-    answer:
-      "Tinjau ekstrem tertinggi–terendah, rata-rata sederhana 7 kelompok pulau, dan asosiasi deskriptif non-kausal antarindikator pada snapshot 2025.",
-    href: "/insight-pembangunan/",
-    cta: "Lihat Insight Nasional",
   },
   {
     step: "04",
@@ -134,9 +134,9 @@ export default function HomePage() {
 
   const kpiItems = [
     { value: String(payload.summary.province_count), label: "Provinsi", note: "Kode BPS terverifikasi" },
+    { value: "514", label: "Kab/Kota", note: "Peta Wilkerstat 2025" },
     { value: String(payload.summary.indicator_count), label: "Indikator", note: "Kemiskinan · RLS · UHH" },
-    { value: String(payload.summary.verified_observations), label: "Observasi 2025", note: "Snapshot nasional 2025 (38 × 3)" },
-    { value: "2021–2025", label: "Rentang Historis", note: "Cakupan berbeda per tahun (34/38 prov.)" },
+    { value: "2021–2025", label: "Rentang Data", note: `Snapshot 2025: ${payload.summary.verified_observations} observasi` },
   ] as const;
 
   return (
@@ -173,7 +173,7 @@ export default function HomePage() {
         <Container className="relative z-10 flex flex-1 items-center py-10 sm:py-14 lg:py-16">
           <div className="max-w-2xl">
             <p className="li-hero-eyebrow font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F2C14E] sm:text-xs">
-              NATIONAL DEVELOPMENT INTELLIGENCE · DATA 2021–2025
+              INTELIJEN PEMBANGUNAN NASIONAL · DATA 2021–2025
             </p>
 
             <h1
@@ -188,10 +188,10 @@ export default function HomePage() {
             </h1>
 
             <p className="li-hero-desc mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-[#E2EDF8] sm:text-[1.0625rem]">
-              Jelajahi, bandingkan, dan pahami perkembangan pembangunan{" "}
-              <strong className="font-semibold text-white">38 provinsi Indonesia</strong>{" "}
-              melalui data resmi Badan Pusat Statistik yang terstruktur,
-              transparan, dan dapat ditelusuri.
+              ARUNIKA membantu masyarakat memahami kondisi pembangunan daerah melalui{" "}
+              <strong className="font-semibold text-white">data resmi BPS</strong>{" "}
+              ({payload.summary.province_count} provinsi dan 514 kabupaten/kota),
+              perbandingan antarwilayah, dan penjelasan yang mudah dipahami.
             </p>
 
             <div className="li-hero-actions mt-7 flex flex-wrap items-center gap-3">
@@ -204,11 +204,18 @@ export default function HomePage() {
                 <span aria-hidden="true">→</span>
               </Link>
               <Link
+                href="/peta-interaktif/"
+                prefetch={false}
+                className="li-pressable inline-flex min-h-12 items-center rounded-xl border border-white/40 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20"
+              >
+                Peta 514 Kab/Kota
+              </Link>
+              <Link
                 href="/perbandingan-wilayah/"
                 prefetch={false}
-                className="li-pressable inline-flex min-h-12 items-center rounded-xl border border-white/40 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20"
+                className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[#E2EDF8] underline-offset-4 hover:text-[#F2C14E] hover:underline"
               >
-                Bandingkan Provinsi
+                Bandingkan Provinsi →
               </Link>
             </div>
           </div>
@@ -511,14 +518,15 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-2xl border border-li-info-border bg-white shadow-li-1">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="p-6 sm:p-8 lg:col-span-7">
-                  <Badge variant="primary">NATIONAL DATA EXPLORATION</Badge>
+                  <Badge variant="primary">EKSPLORASI DATA NASIONAL</Badge>
                   <h2 className="mt-3 font-heading text-2xl font-extrabold text-li-navy sm:text-[1.75rem]">
                     Eksplorasi Pembangunan Nasional
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-li-secondary">
-                    Telusuri perkembangan pembangunan Indonesia melalui data kemiskinan,
-                    pendidikan, dan kesehatan. Bandingkan kondisi antarprovinsi, pahami
-                    perbedaan wilayah, dan temukan insight berdasarkan data resmi BPS.
+                    Telusuri perkembangan pembangunan Indonesia hingga tingkat kabupaten/kota
+                    melalui data kemiskinan, pendidikan, dan kesehatan. Bandingkan kondisi
+                    antarprovinsi, pahami perbedaan wilayah, dan temukan insight berdasarkan
+                    data resmi BPS.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-li-navy">
                     <span className="rounded-lg border border-li-border bg-li-canvas px-3 py-1.5">
@@ -533,7 +541,7 @@ export default function HomePage() {
                   </div>
                   <p className="mt-3 text-xs leading-relaxed text-li-secondary">
                     <strong className="font-semibold text-li-navy">
-                      38 provinsi · Data historis 2021–2025 · Snapshot nasional 2025: 114 observasi.
+                      38 provinsi · 514 kabupaten/kota · Data historis 2021–2025 · Snapshot nasional 2025: 114 observasi.
                     </strong>{" "}
                     Cakupan dan ketersediaan data berbeda menurut tahun; pemekaran wilayah
                     administratif Papua memengaruhi keterbandingan seri 2021–2023 (34 provinsi)
@@ -548,13 +556,30 @@ export default function HomePage() {
                       Jelajahi Data Nasional →
                     </Link>
                     <Link
-                      href="/perbandingan-wilayah/"
+                      href="/peta-interaktif/"
                       prefetch={false}
                       className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border-strong bg-white px-5 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
+                    >
+                      Peta 514 Kab/Kota
+                    </Link>
+                    <Link
+                      href="/perbandingan-wilayah/"
+                      prefetch={false}
+                      className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border bg-li-canvas px-4 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
                     >
                       Bandingkan Provinsi
                     </Link>
                   </div>
+                  <p className="mt-4 text-xs text-li-secondary">
+                    Studi kasus regional mendalam:{" "}
+                    <Link
+                      href="/analisis-data/"
+                      prefetch={false}
+                      className="font-semibold text-li-blue-text underline underline-offset-2 hover:text-li-navy"
+                    >
+                      Analisis Provinsi Lampung (15 Kab/Kota, 2021–2025) →
+                    </Link>
+                  </p>
                 </div>
                 <div className="relative min-h-[220px] bg-li-surface-muted lg:col-span-5">
                   <Image

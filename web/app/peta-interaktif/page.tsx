@@ -12,14 +12,14 @@ import { getGeographic2025Summary, getGeographicProvenance } from "@/lib/data";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Studi Regional Nasional — 38 Provinsi & 514 Kab/Kota (2021–2025)",
+  title: "Peta & Data Kabupaten/Kota — 38 Provinsi & 514 Wilayah (2021–2025)",
   description:
-    "Eksplorasi regional terpadu ARUNIKA untuk 38 provinsi dan 514 kabupaten/kota Indonesia (2021–2025) bersumber dari BPS RI, lengkap dengan peta interaktif Lampung (Wilkerstat 2025) dan mode tabel terverifikasi.",
+    "Eksplorasi peta choropleth interaktif Wilkerstat 2025 dan tabel peringkat kabupaten/kota ARUNIKA untuk seluruh 38 provinsi dan 514 kabupaten/kota Indonesia (2021–2025) bersumber dari BPS RI.",
   pathname: "/peta-interaktif/",
   keywords: [
     "studi regional Indonesia",
     "data kabupaten kota BPS 2021–2025",
-    "peta interaktif Lampung",
+    "peta interaktif 38 provinsi",
     "Wilkerstat 2025",
     "ARUNIKA regional explorer",
   ],
@@ -38,8 +38,8 @@ export default function PetaInteraktifPage() {
   return (
     <>
       <PageIntro
-        title="Studi Regional: 38 Provinsi (514 Kab/Kota)"
-        description="Eksplorasi tingkat kabupaten/kota terpadu periode 2021–2025 berbasis data resmi BPS RI untuk Kemiskinan, Pendidikan (RLS), dan Kesehatan (UHH LF SP2020). Peta interaktif aktif untuk Lampung (Wilkerstat 2025); provinsi lain disajikan dalam tabel peringkat terverifikasi."
+        title="Peta & Data Kabupaten/Kota (38 Provinsi · 514 Wilayah)"
+        description="Eksplorasi tingkat kabupaten/kota terpadu periode 2021–2025 berbasis data resmi BPS RI untuk Kemiskinan, Pendidikan (RLS), dan Kesehatan (UHH LF SP2020). Peta choropleth interaktif Wilkerstat 2025 dan tabel peringkat terverifikasi tersedia untuk seluruh 38 provinsi dan 514 kabupaten/kota."
         accent="navy"
         showYearBadge={false}
         heroArtwork={{
@@ -52,7 +52,7 @@ export default function PetaInteraktifPage() {
         }}
         breadcrumb={[
           { label: "Beranda", href: "/" },
-          { label: "Studi Regional (38 Provinsi)" },
+          { label: "Kabupaten/Kota (38 Provinsi)" },
         ]}
       />
 

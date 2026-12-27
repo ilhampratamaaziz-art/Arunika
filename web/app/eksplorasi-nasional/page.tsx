@@ -80,14 +80,23 @@ export default function EksplorasiNasionalPage() {
           </ScrollReveal>
 
           <ScrollReveal variant="fade">
-            <div className="rounded-xl border border-li-border bg-white p-5 text-xs leading-relaxed text-li-secondary shadow-li-0">
-              Ingin menelaah data historis tingkat kabupaten/kota? Buka{" "}
+            <div className="flex flex-col gap-2 rounded-xl border border-li-border bg-white p-5 text-xs leading-relaxed text-li-secondary shadow-li-0 sm:flex-row sm:items-center sm:justify-between">
+              <p>
+                Ingin menelaah data historis tingkat kabupaten/kota? Buka{" "}
+                <Link
+                  href="/peta-interaktif/"
+                  prefetch={false}
+                  className="font-semibold text-li-blue-text underline underline-offset-2 hover:text-li-navy"
+                >
+                  Peta &amp; Data Kabupaten/Kota: 38 Provinsi &amp; 514 Wilayah (2021–2025) →
+                </Link>
+              </p>
               <Link
-                href="/peta-interaktif/"
+                href="/analisis-data/"
                 prefetch={false}
-                className="font-semibold text-li-blue-text underline underline-offset-2 hover:text-li-navy"
+                className="shrink-0 font-semibold text-li-secondary underline underline-offset-2 hover:text-li-navy"
               >
-                Studi Regional: Provinsi Lampung (15 Kab/Kota, 2021–2025) →
+                Studi kasus regional Lampung →
               </Link>
             </div>
           </ScrollReveal>
