@@ -270,7 +270,7 @@ export function NationalInsightEngineView({
       {/* Compact Statistical Summary Strip */}
       <Card className="overflow-hidden">
         <div className="border-b border-li-divider bg-li-surface-muted/80 px-5 py-3 text-xs font-semibold text-li-navy">
-          Ringkasan Statistik Deskriptif ({bundle.stats.validCount}/38 provinsi · Pembagi SD/Varians: populasi N = 38 · Kuartil: R-7)
+          Ringkasan Sebaran 38 Provinsi ({bundle.stats.validCount}/38 terukur · simpangan baku populasi N = 38 · metode kuartil R-7)
         </div>
         <div className="grid grid-cols-2 divide-x divide-y divide-li-border-soft sm:grid-cols-3 lg:grid-cols-5">
           {[
@@ -315,7 +315,7 @@ export function NationalInsightEngineView({
 
         <Card className="p-5 lg:col-span-5">
           <h3 className="font-heading text-base font-bold text-li-navy">
-            Box Plot Kuartil &amp; Pencilan Tukey (1,5×IQR)
+            Rentang Sebaran &amp; Wilayah Ekstrem (Metode Tukey 1,5×IQR)
           </h3>
           <p className="mt-0.5 text-xs text-li-secondary">
             Titik emas menandai nilai statistik ekstrem yang tetap merupakan data resmi BPS yang valid.

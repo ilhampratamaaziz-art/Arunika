@@ -549,7 +549,7 @@ export function DevelopmentPrioritySimulator({
         </summary>
         <div className="mt-3 grid grid-cols-1 gap-4 text-xs leading-relaxed text-li-secondary md:grid-cols-2">
           <div>
-            <p className="font-semibold text-li-navy">1. Normalisasi Min-Max</p>
+            <p className="font-semibold text-li-navy">1. Penyetaraan Skala 0–1 (Normalisasi Min-Max)</p>
             <p className="mt-1">
               Kemiskinan (lebih tinggi = prioritas relatif lebih tinggi):{" "}
               <code className="rounded bg-[#F2F6FA] px-1.5 py-0.5 font-mono text-[11px] text-[#12345A]">

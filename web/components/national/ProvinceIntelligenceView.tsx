@@ -26,17 +26,95 @@ const INDICATOR_COLOR: Readonly<Record<IndicatorId, string>> = {
   uhh: "#D9A82E",
 };
 
+const INDICATOR_PLAIN_EXPLANATION: Readonly<Record<IndicatorId, string>> = {
+  kemiskinan:
+    "Persentase penduduk dengan pengeluaran per kapita di bawah Garis Kemiskinan BPS. Angka lebih rendah berarti proporsi penduduk miskin lebih kecil.",
+  rls:
+    "Rata-rata jumlah tahun pendidikan yang diselesaikan penduduk usia 25 tahun ke atas. RLS bukan persentase penduduk yang lulus sekolah.",
+  uhh:
+    "Perkiraan rata-rata lama hidup seseorang sejak lahir pada kondisi tingkat kematian tahun berjalan. Angka lebih tinggi berarti rata-rata usia hidup lebih panjang.",
+};
+
 function fmtSigned(val: number | null, indId: IndicatorId): string {
   if (val === null) return "N/A";
-  const unitShort = indId === "kemiskinan" ? "pp" : "Tahun";
+  const unitShort = indId === "kemiskinan" ? "poin persentase (pp)" : "Tahun";
   const sign = val > 0 ? "+" : val < 0 ? "\u2212" : "";
   return `${sign}${formatIndicatorNumeric(Math.abs(val), indId)} ${unitShort}`;
+}
+
+function buildPublicSummaryText(profile: ProvinceIntelligenceProfile): string {
+  const p = profile.province;
+  const lines: string[] = [
+    `RINGKASAN KONDISI PEMBANGUNAN — PROVINSI ${p.name.toUpperCase()} (2025)`,
+    `Kode BPS: ${p.bpsCode} | Kode Kemendagri (PUM): ${p.kemendagriCode} | Kelompok Pulau: ${p.islandGroup}`,
+    "",
+    "TIGA INDIKATOR UTAMA (DATA RESMI BPS RI):",
+  ];
+
+  for (const ind of profile.indicators) {
+    const rankStr = ind.rank !== null ? `Peringkat #${ind.rank}/${ind.totalRanked} nasional` : "Belum diperingkat";
+    lines.push(
+      `- ${ind.shortLabel} (${ind.referencePeriod}): ${ind.formattedValue} | ${rankStr}`,
+      `  Dibandingkan angka resmi Indonesia (${ind.officialIndonesiaFormatted}): ${fmtSigned(ind.deltaFromOfficial, ind.indicatorId)}`,
+      `  Sumber: ${ind.sourceTableName} (${ind.sourceUrl})`
+    );
+  }
+
+  lines.push(
+    "",
+    "CATATAN PEMAHAMAN & KETERBATASAN:",
+    "- Data bersifat deskriptif pada tahun referensi 2025 (kemiskinan mengacu pada Maret 2025).",
+    "- Rata-rata Lama Sekolah (RLS) mengukur rata-rata durasi sekolah penduduk usia 25+, bukan persentase kelulusan.",
+    "- Perbandingan antarwilayah tidak membuktikan hubungan sebab-akibat maupun kinerja kebijakan.",
+  );
+
+  if (p.isPapuaExpansion) {
+    lines.push(
+      `- Wilayah pemekaran Papua: kode BPS (${p.bpsCode}) berbeda dengan Kemendagri (${p.kemendagriCode}). Data 2025 tidak dapat digabung otomatis dengan seri 34 provinsi sebelum pemekaran 2022.`
+    );
+  }
+
+  lines.push(
+    "",
+    "PENYANGKALAN:",
+    "Ringkasan informasi ini disusun oleh ARUNIKA dari data resmi BPS RI untuk literasi dan diskusi publik (termasuk bahan awal Musrenbang). Dokumen ini bukan dokumen resmi pemerintah dan bukan rekomendasi kebijakan."
+  );
+
+  return lines.join("\n");
 }
 
 export function ProvinceIntelligenceView({ profile }: ProvinceIntelligenceViewProps) {
   const router = useRouter();
   const [indicatorId, setIndicatorId] = useState<IndicatorId>("kemiskinan");
   const [query, setQuery] = useState("");
+  const [copyStatus, setCopyStatus] = useState<string | null>(null);
+
+  const publicSummaryText = useMemo(() => buildPublicSummaryText(profile), [profile]);
+
+  const handleCopyText = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyStatus(label);
+      window.setTimeout(() => setCopyStatus(null), 2600);
+    } catch {
+      setCopyStatus("Gagal menyalin otomatis. Silakan salin teks dari kotak ringkasan.");
+    }
+  };
+
+  const handleDownloadSummary = () => {
+    const slug = profile.province.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const blob = new Blob([publicSummaryText + "\n"], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `arunika_ringkasan_${profile.province.bpsCode}_${slug}_2025.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setCopyStatus("Ringkasan (.txt) berhasil diunduh.");
+    window.setTimeout(() => setCopyStatus(null), 2600);
+  };
 
   const active =
     profile.indicators.find((i) => i.indicatorId === indicatorId) ??
@@ -215,6 +293,10 @@ export function ProvinceIntelligenceView({ profile }: ProvinceIntelligenceViewPr
                 {ind.formattedValue}
               </p>
 
+              <p className="mt-2.5 text-xs leading-relaxed text-li-secondary">
+                {INDICATOR_PLAIN_EXPLANATION[ind.indicatorId]}
+              </p>
+
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <Badge variant="primary">
                   {ind.rank !== null
@@ -269,8 +351,67 @@ export function ProvinceIntelligenceView({ profile }: ProvinceIntelligenceViewPr
         })}
       </div>
 
+      {/* B2. Public Discussion Summary (shareable / downloadable plain text, zero PDF bloat) */}
+      <Card className="border-li-info-border bg-white p-5 sm:p-6" data-testid="public-summary-card">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <Badge variant="primary">Bahan Diskusi Publik</Badge>
+            <h2 className="mt-2 font-heading text-lg font-bold text-li-navy">
+              Ringkasan Wilayah Provinsi {profile.province.name} (2025)
+            </h2>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-li-secondary">
+              Format ringkas siap dibagikan untuk literasi warga atau bahan awal diskusi publik (termasuk Musrenbang). Ringkasan ini berbasis data resmi BPS RI, <strong>bukan dokumen resmi pemerintah</strong> maupun rekomendasi kebijakan.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-testid="copy-public-summary"
+              onClick={() => handleCopyText(publicSummaryText, "Ringkasan wilayah berhasil disalin.")}
+              className="li-pressable inline-flex min-h-10 cursor-pointer items-center rounded-xl bg-li-navy px-4 text-xs font-semibold text-white hover:bg-li-navy-hover"
+            >
+              Salin Ringkasan
+            </button>
+            <button
+              type="button"
+              data-testid="download-public-summary"
+              onClick={handleDownloadSummary}
+              className="li-pressable inline-flex min-h-10 cursor-pointer items-center rounded-xl border border-li-border-strong bg-white px-4 text-xs font-semibold text-li-navy hover:bg-li-soft-blue"
+            >
+              Unduh (.txt)
+            </button>
+            <button
+              type="button"
+              data-testid="copy-profile-url"
+              onClick={() =>
+                handleCopyText(
+                  typeof window !== "undefined" ? window.location.href : "",
+                  "Tautan profil wilayah berhasil disalin."
+                )
+              }
+              className="li-pressable inline-flex min-h-10 cursor-pointer items-center rounded-xl border border-li-border bg-li-canvas px-4 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
+            >
+              Salin Tautan
+            </button>
+          </div>
+        </div>
+        {copyStatus && (
+          <p role="status" className="mt-3 text-xs font-semibold text-[#0F766E]">
+            {copyStatus}
+          </p>
+        )}
+        <details className="mt-4 rounded-xl border border-li-border bg-li-canvas p-3.5">
+          <summary className="cursor-pointer text-xs font-semibold text-li-navy">
+            Lihat teks lengkap ringkasan ({profile.province.name})
+          </summary>
+          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-li-text">
+            {publicSummaryText}
+          </pre>
+        </details>
+      </Card>
+
       {/* Indicator Selector for Distribution, Same-Island & Descriptive Intelligence */}
-      <div className="flex flex-col gap-3 border-t border-li-divider pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-col gap-3 border-t border-li-divider pt-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="li-kicker">Analisis Posisi Relatif · 2025</p>
           <h2 className="li-h2 mt-1">
@@ -278,6 +419,7 @@ export function ProvinceIntelligenceView({ profile }: ProvinceIntelligenceViewPr
           </h2>
         </div>
         <Tabs
+          className="min-w-0 max-w-full lg:w-auto lg:shrink-0"
           items={INDICATOR_TABS.map((t) => ({ id: t.id, label: t.label }))}
           activeTabId={indicatorId}
           onTabChange={(id) => setIndicatorId(id as IndicatorId)}
