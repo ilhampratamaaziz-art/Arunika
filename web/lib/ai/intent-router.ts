@@ -177,7 +177,7 @@ const METHODOLOGY_TOPIC_PATTERN =
   /\b(?:fisher[\s-]*jenks|jenks|metodologi|metode\s+(?:pengolahan|pengukuran|penghitungan|perhitungan|baru)|penghitungan|perhitungan|pengukuran|cara\s+(?:menghitung|mengukur|pengukuran|hitung|ukur)|diukur|dihitung|menghitung|mengukur|definisi|wilkerstat|geojson|gvf|sumber\s+data|validasi\s+data|pembobotan|arti\s+tipologi)\b/i;
 
 const SCOPE_BOUNDARY_REFUSAL_MESSAGE =
-  "Maaf, saya dirancang khusus untuk membantu analisis data pembangunan Provinsi Lampung. Saya belum dapat menjawab pertanyaan di luar cakupan ARUNIKA. Kamu bisa bertanya tentang kemiskinan, pendidikan, kesehatan, atau perbandingan kondisi kabupaten/kota di Lampung.";
+  "Maaf, pertanyaan tersebut berada di luar cakupan analisis ARUNIKA. ARUNIKA berfokus pada data pembangunan Indonesia, termasuk kemiskinan, pendidikan, kesehatan, serta perbandingan antarprovinsi dan kabupaten/kota berdasarkan dataset yang tersedia.";
 
 function matchPureGreeting(normalized: string): GreetingRouteResult | null {
   const cleaned = normalized.replace(/[!?.,]+$/g, "").trim();
@@ -699,7 +699,7 @@ export function routeUserQuery(
       "empty_query",
       null,
       emptyEntities,
-      "Pertanyaan belum diisi. Silakan ajukan pertanyaan tentang Kemiskinan, Rata-rata Lama Sekolah (RLS), atau Umur Harapan Hidup (UHH) di 15 kabupaten/kota Provinsi Lampung periode 2021–2025.",
+      "Pertanyaan belum diisi. Silakan ajukan pertanyaan tentang Kemiskinan, Rata-rata Lama Sekolah (RLS), atau Umur Harapan Hidup (UHH) untuk 38 provinsi dan 514 kabupaten/kota Indonesia, termasuk data historis Provinsi Lampung periode 2021–2025.",
       [
         "Berapa persentase kemiskinan Lampung Utara pada tahun 2025?",
         "Bandingkan kemiskinan dan RLS antara Metro dan Lampung Utara tahun 2025.",
@@ -799,7 +799,7 @@ export function routeUserQuery(
       "unsupported_variable",
       unsupportedVariables,
       entities,
-      `Variabel yang ditanyakan (${unsupportedVariables.join(", ")}) tidak tersedia dalam dataset ARUNIKA. Dataset tervalidasi hanya mencakup 3 indikator resmi BPS Provinsi Lampung: Persentase Penduduk Miskin (%), Rata-rata Lama Sekolah / RLS (Tahun), dan Umur Harapan Hidup / UHH (Tahun) periode 2021–2025.`,
+      `Variabel yang ditanyakan (${unsupportedVariables.join(", ")}) tidak tersedia dalam dataset ARUNIKA. Dataset tervalidasi mencakup 3 indikator resmi BPS: Persentase Penduduk Miskin (%), Rata-rata Lama Sekolah / RLS (Tahun), dan Umur Harapan Hidup / UHH (Tahun) untuk 38 provinsi dan 514 kabupaten/kota Indonesia, termasuk seri historis Lampung periode 2021–2025.`,
       [
         "Tampilkan peringkat Kemiskinan 15 kabupaten/kota Lampung tahun 2025.",
         "Analisis hubungan antara Kemiskinan dan UHH periode 2021–2025.",
@@ -813,7 +813,7 @@ export function routeUserQuery(
       "unsupported_granularity",
       unsupportedGranularity,
       entities,
-      `Cakupan geografis yang diminta (${unsupportedGranularity.join(", ")}) berada di luar cakupan dataset. ARUNIKA hanya menyediakan data tingkat kabupaten/kota untuk 15 kabupaten/kota di Provinsi Lampung.`,
+      `Cakupan geografis yang diminta (${unsupportedGranularity.join(", ")}) berada di luar cakupan dataset. ARUNIKA menyediakan data tingkat provinsi (38 provinsi) dan kabupaten/kota (514 kabupaten/kota Indonesia, termasuk seri historis Lampung 2021–2025).`,
       [
         "Berapa tingkat kemiskinan Kota Bandar Lampung pada 2025?",
         "Bandingkan Mesuji dan Lampung Utara pada ketiga indikator tahun 2025.",

@@ -221,7 +221,7 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
         expect(resp.status).toBe("ok");
         expect(resp.mode).toBe("deterministic_primary");
         expect(resp.summary).toBe(
-          "Halo! Ada yang ingin kamu ketahui tentang data dan kondisi pembangunan Provinsi Lampung?"
+          "Halo! Ada yang ingin kamu ketahui tentang data dan kondisi pembangunan Indonesia di ARUNIKA?"
         );
       }
 
@@ -230,7 +230,7 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
       if (kasusB.status === "greeting") {
         const resp = narrateRouteBoundary(kasusB);
         expect(resp.summary).toBe(
-          "Hai! Saya siap membantu kamu mengeksplorasi data Lampung. Ada yang ingin dibahas?"
+          "Hai! Saya siap membantu kamu mengeksplorasi data pembangunan Indonesia di ARUNIKA. Ada yang ingin dibahas?"
         );
       }
 
@@ -239,7 +239,7 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
       if (kasusC.status === "greeting") {
         const resp = narrateRouteBoundary(kasusC);
         expect(resp.summary).toBe(
-          "Selamat malam! Silakan tanyakan apa pun seputar data ARUNIKA."
+          "Selamat malam! Silakan tanyakan apa pun seputar data pembangunan Indonesia di ARUNIKA."
         );
       }
 

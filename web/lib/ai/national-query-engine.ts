@@ -2968,7 +2968,7 @@ export function tryHandleNationalQuery(
       capability: null,
       mode: "scope_refusal",
       summary:
-        "Pertanyaan ini berada di luar cakupan statistik pembangunan ARUNIKA. ARUNIKA hanya melayani data resmi BPS tentang Kemiskinan, Rata-rata Lama Sekolah (RLS), dan Umur Harapan Hidup (UHH) untuk 38 provinsi dan 514 kabupaten/kota (2021–2025).",
+        "Maaf, pertanyaan tersebut berada di luar cakupan analisis ARUNIKA. ARUNIKA berfokus pada data pembangunan Indonesia, termasuk kemiskinan, pendidikan, kesehatan, serta perbandingan antarprovinsi dan kabupaten/kota berdasarkan dataset yang tersedia.",
       keyFindings: [],
       evidence: [],
       provenance: buildNationalProvenance([
