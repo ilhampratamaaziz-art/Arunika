@@ -66,13 +66,15 @@ describe("Critical AI Bug Fix — Section H (15 Required Regression Cases)", () 
     expect(res?.summary).not.toContain("1,67 pp");
   });
 
-  it("3 & 4. Unknown places Atlantis & Wakanda -> not_found (out_of_scope, never Lampung)", () => {
+  it("3 & 4. Unknown places Atlantis & Wakanda -> not_found (clarification_required, never Lampung)", () => {
     const atl = tryHandleNationalQuery("kemiskinan Atlantis 2025");
-    expect(atl?.status).toBe("out_of_scope");
+    expect(atl?.status).toBe("clarification_required");
+    expect(atl?.mode).toBe("clarification");
     expect(atl?.summary).not.toContain("10,00%");
 
     const wak = tryHandleNationalQuery("kemiskinan Wakanda");
-    expect(wak?.status).toBe("out_of_scope");
+    expect(wak?.status).toBe("clarification_required");
+    expect(wak?.mode).toBe("clarification");
     expect(wak?.summary).not.toContain("10,00%");
   });
 

@@ -563,6 +563,7 @@ function extractBareUnknownAfterIndicator(q: string): string | null {
     "sama", "beda", "berbeda", "naik", "turun", "meningkat", "menurun", "peningkatan",
     "penurunan", "kenaikan", "perubahan", "berubah", "tren", "rata", "median", "nilai",
     "angka", "data", "ranking", "peringkat", "daftar", "banding", "bandingkan",
+    "prediksi", "proyeksi", "estimasi",
     "perbandingan", "saya", "kami", "kita", "anda", "tidak", "bukan", "belum", "sudah",
     "akan", "adalah", "yaitu", "memiliki", "punya", "mencapai", "sebesar", "sekitar",
     "seluruh", "semua", "masing", "setiap", "korelasi", "hubungan", "pengaruh",
@@ -878,7 +879,7 @@ export function buildResolverClarificationMessage(result: ResolverResult): strin
       return `Nama "${result.matchedTerm}" bersifat ambigu karena merujuk ke lebih dari satu wilayah: ${options}. Mohon sebutkan jenis wilayah secara spesifik (misalnya Kabupaten atau Kota).`;
     }
     case "not_found":
-      return `Wilayah "${result.unmatchedTerm ?? result.rawQuery}" tidak ditemukan dalam basis data resmi ARUNIKA (38 provinsi dan 514 kabupaten/kota). Mohon periksa kembali ejaan nama wilayah.`;
+      return `Wilayah "${result.unmatchedTerm ?? result.rawQuery}" tidak ditemukan dalam basis data resmi ARUNIKA (38 provinsi dan 514 kabupaten/kota). Mohon sebutkan nama provinsi atau kabupaten/kota yang dimaksud dengan ejaan yang benar.`;
     case "unsupported_indicator":
       return `Dataset ARUNIKA belum menyediakan indikator "${result.unsupportedTerm}". Indikator yang tersedia saat ini hanya Kemiskinan, Rata-rata Lama Sekolah (RLS), dan Umur Harapan Hidup (UHH).`;
     case "unknown_indicator":

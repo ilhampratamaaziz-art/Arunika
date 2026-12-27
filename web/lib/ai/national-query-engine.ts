@@ -3043,14 +3043,14 @@ export function tryHandleNationalQuery(
   }
   if (sharedResolved.status === "not_found" && !isLampungRegencyQuery(q)) {
     return {
-      status: "out_of_scope",
+      status: "clarification_required",
       capability: null,
-      mode: "scope_refusal",
+      mode: "clarification",
       summary: buildResolverClarificationMessage(sharedResolved),
       keyFindings: [],
       evidence: [],
       provenance: buildNationalProvenance([
-        "Resolver wilayah bersama menolak nama wilayah tidak dikenal tanpa fallback ke Lampung.",
+        "Resolver wilayah bersama tidak menemukan wilayah yang diminta dan meminta klarifikasi tanpa fallback ke Lampung.",
       ]),
       followUpSuggestions: [
         "Berapa kemiskinan Kota Surabaya tahun 2025?",

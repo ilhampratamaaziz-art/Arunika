@@ -264,6 +264,9 @@ export async function handleAiRequest(
       isUnscopedMissingRegion
     ) {
       const isAmbiguous = sharedResolved.status === "ambiguous";
+      const isNotFound = sharedResolved.status === "not_found";
+      const needsClarification =
+        isAmbiguous || isNotFound || isUnscopedMissingRegion;
       const summaryText = isNationalAggregate
         ? "Pertanyaan ini merupakan analisis atau peringkat tingkat nasional/lintas wilayah. Endpoint /api/ai hanya melayani data regional Provinsi Lampung (15 kabupaten/kota). Silakan gunakan asisten utama ARUNIKA untuk pertanyaan nasional (38 provinsi dan 514 kabupaten/kota)."
         : isNonLampungResolved
@@ -272,9 +275,9 @@ export async function handleAiRequest(
             ? "Nama wilayah belum disebutkan. Silakan sebutkan kabupaten/kota atau provinsi yang dimaksud (beserta indikator Kemiskinan, RLS, atau UHH) agar ARUNIKA tidak menggunakan wilayah default."
             : buildResolverClarificationMessage(sharedResolved);
       const responseBody = {
-        status: isAmbiguous || isUnscopedMissingRegion ? "clarification_required" : "out_of_scope",
+        status: needsClarification ? "clarification_required" : "out_of_scope",
         capability: null,
-        mode: isAmbiguous || isUnscopedMissingRegion ? "clarification" : "scope_refusal",
+        mode: needsClarification ? "clarification" : "scope_refusal",
         summary: summaryText,
         keyFindings: [],
         evidence: [],

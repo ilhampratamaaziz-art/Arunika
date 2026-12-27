@@ -37,21 +37,41 @@ function makeApiRequest(message: string, pathname?: string) {
 
 describe("Regional Context Resolution & Follow-up Fix", () => {
   describe("A. Unknown regions & anti-Lampung fallback (client + /api/ai)", () => {
-    it("refuses 'kemiskinan Hogwarts' and 'di Narnia orang miskinnya banyak gak?' without Lampung data", async () => {
+    it("asks for clarification for 'kemiskinan Hogwarts' and 'di Narnia orang miskinnya banyak gak?' without Lampung data or LLM calls", async () => {
+      const fetchSpy = () => {
+        throw new Error("LLM provider MUST NOT be called for unknown region clarification");
+      };
       for (const q of ["kemiskinan Hogwarts", "di Narnia orang miskinnya banyak gak?"]) {
         const res = resolveRegionAndIndicator(q);
         expect(res.status, `resolver for "${q}"`).toBe("not_found");
 
         const nat = tryHandleNationalQuery(q);
-        expect(nat?.status, `national engine for "${q}"`).toBe("out_of_scope");
+        expect(nat?.status, `national engine status for "${q}"`).toBe("clarification_required");
+        expect(nat?.mode, `national engine mode for "${q}"`).toBe("clarification");
+        expect(nat?.summary.toLowerCase()).toMatch(/provinsi|kabupaten\/kota/);
         expect(nat?.summary).not.toContain("10,00%");
         expect(nat?.summary).not.toContain("Lampung");
+        expect(nat?.evidence).toEqual([]);
 
-        const apiRes = await handleAiRequest(makeApiRequest(q, "/"), TEST_ENV);
-        const body = (await apiRes.json()) as { status: string; summary: string };
-        expect(body.status).toBe("out_of_scope");
-        expect(body.summary).not.toContain("10,00%");
-        expect(body.summary).not.toContain("10,93%");
+        const apiResWithCtx = await handleAiRequest(
+          makeApiRequest(q, "/"),
+          { ...TEST_ENV, GEMINI_API_KEY: "unused-key", GROQ_API_KEY: "unused-key" },
+          { fetchImpl: fetchSpy }
+        );
+        const bodyWithCtx = (await apiResWithCtx.json()) as {
+          status: string;
+          mode: string;
+          summary: string;
+          evidence: unknown[];
+        };
+        expect(bodyWithCtx.status).toBe("clarification_required");
+        expect(bodyWithCtx.mode).toBe("clarification");
+        expect(bodyWithCtx.summary.toLowerCase()).toMatch(/provinsi|kabupaten\/kota/);
+        expect(bodyWithCtx.summary).not.toContain("10,00%");
+        expect(bodyWithCtx.summary).not.toContain("10,93%");
+        expect(bodyWithCtx.evidence).toEqual([]);
+        expect(apiResWithCtx.headers.get("X-Lampung-AI-Provider")).toBe("deterministic");
+        expect(apiResWithCtx.headers.get("X-Lampung-AI-Mode")).toBe("clarification");
       }
     });
 
@@ -77,14 +97,31 @@ describe("Regional Context Resolution & Follow-up Fix", () => {
       expect(unscopedBody.summary.toLowerCase()).toContain("wilayah");
       expect(unscopedBody.summary).not.toContain("10,00%");
 
-      // Unknown regions (Hogwarts, Narnia) without pageContext -> no Lampung data
+      // Unknown regions (Hogwarts, Narnia) without pageContext -> clarification_required, 0 LLM, no Lampung data
+      const fetchSpy = () => {
+        throw new Error("LLM provider MUST NOT be called for unknown region clarification");
+      };
       for (const q of ["kemiskinan Hogwarts", "di Narnia orang miskinnya banyak gak?"]) {
-        const res = await handleAiRequest(makeApiRequest(q), TEST_ENV);
-        const body = (await res.json()) as { status: string; summary: string };
-        expect(body.status).toBe("out_of_scope");
+        const res = await handleAiRequest(
+          makeApiRequest(q),
+          { ...TEST_ENV, GEMINI_API_KEY: "unused-key", GROQ_API_KEY: "unused-key" },
+          { fetchImpl: fetchSpy }
+        );
+        const body = (await res.json()) as {
+          status: string;
+          mode: string;
+          summary: string;
+          evidence: unknown[];
+        };
+        expect(body.status).toBe("clarification_required");
+        expect(body.mode).toBe("clarification");
+        expect(body.summary.toLowerCase()).toMatch(/provinsi|kabupaten\/kota/);
         expect(body.summary).not.toContain("10,00%");
         expect(body.summary).not.toContain("10,93%");
         expect(body.summary.toLowerCase()).not.toContain("lampung");
+        expect(body.evidence).toEqual([]);
+        expect(res.headers.get("X-Lampung-AI-Provider")).toBe("deterministic");
+        expect(res.headers.get("X-Lampung-AI-Mode")).toBe("clarification");
       }
 
       // Explicit Lampung regency (Pesawaran) without pageContext -> still works
