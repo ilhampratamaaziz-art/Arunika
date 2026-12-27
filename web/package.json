@@ -2,7 +2,7 @@
   "name": "arunika-web",
   "version": "0.1.0",
   "private": true,
-  "description": "ARUNIKA — National Development Intelligence Platform (migration foundation; current dataset remains Lampung-only)",
+  "description": "ARUNIKA — National Development Intelligence Platform (38 provinces & 514 regencies/cities, BPS 2021–2025)",
   "engines": {
     "node": ">=20.9.0"
   },

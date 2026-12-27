@@ -169,7 +169,7 @@ const INDICATOR_TABS = [
 ] as const;
 const SERIES_COLORS = ["#1976D2", "#0F766E", "#D97706", "#7C3AED"] as const;
 
-function answerScopedRegionalAi(
+export function answerScopedRegionalAi(
   question: string,
   chunk: ProvinceChunkPayload,
   indicatorId: IndicatorId,
@@ -177,23 +177,6 @@ function answerScopedRegionalAi(
   selectedCodes: readonly string[]
 ): string {
   const q = question.trim().toLowerCase();
-  const def = INDICATOR_DEFINITIONS[indicatorId];
-  const yrKey = String(year);
-  const bench = chunk.benchmarks[indicatorId]?.[yrKey];
-  const benchText =
-    bench?.value !== null && bench?.value !== undefined
-      ? formatIndicatorValue(bench.value, indicatorId, bench.raw)
-      : "null (belum tersedia / pra-pemekaran DOB)";
-
-  const rows = chunk.regencies.map((r) => {
-    const val = chunk.values[r.bpsCode]?.[indicatorId]?.[yrKey] ?? null;
-    const lin = chunk.lineage[r.bpsCode]?.[indicatorId]?.[yrKey] ?? "u";
-    return { ...r, val, lin };
-  });
-  const valid = rows.filter((r): r is typeof r & { val: number } => r.val !== null && Number.isFinite(r.val));
-  const sortedAsc = [...valid].sort((a, b) => a.val - b.val);
-  const direction = def.preferredDirection;
-  const ranked = direction === "lower" ? sortedAsc : [...sortedAsc].reverse();
 
   // Shared Tahap 1 resolver guard: fail closed on unsupported indicators, ambiguous names, or unknown places
   const sharedResolved = resolveRegionAndIndicator(question, {
@@ -207,6 +190,47 @@ function answerScopedRegionalAi(
   ) {
     return buildResolverClarificationMessage(sharedResolved);
   }
+
+  // Priority order: explicit parameter in user question > UI filter > default
+  const explicitYearMatch = question.match(/\b(20[12]\d|19\d{2})\b/);
+  const effectiveYearNum = explicitYearMatch ? Number(explicitYearMatch[1]) : year;
+  if (!chunk.years.includes(effectiveYearNum as ApprovedYear)) {
+    return `Data tahun ${effectiveYearNum} tidak tersedia untuk Provinsi ${chunk.provinceName}. Rentang tahun resmi BPS yang tersedia adalah ${chunk.years[0]}–${chunk.years[chunk.years.length - 1]}.`;
+  }
+  const effectiveYear = effectiveYearNum as ApprovedYear;
+  const yrKey = String(effectiveYear);
+
+  const explicitIndicator: IndicatorId | null =
+    (sharedResolved.status === "resolved" ||
+      sharedResolved.status === "missing_year" ||
+      sharedResolved.status === "needs_clarification") &&
+    sharedResolved.indicator !== null
+      ? sharedResolved.indicator.id
+      : /\b(rls|rata-rata lama sekolah|lama sekolah|pendidikan|sekolah)\b/i.test(q)
+        ? "rls"
+        : /\b(uhh|umur harapan hidup|harapan hidup|kesehatan)\b/i.test(q)
+          ? "uhh"
+          : /\b(kemiskinan|miskin)\b/i.test(q)
+            ? "kemiskinan"
+            : null;
+  const effectiveIndicatorId: IndicatorId = explicitIndicator ?? indicatorId;
+  const def = INDICATOR_DEFINITIONS[effectiveIndicatorId];
+  const bench = chunk.benchmarks[effectiveIndicatorId]?.[yrKey];
+  const benchText =
+    bench?.value !== null && bench?.value !== undefined
+      ? formatIndicatorValue(bench.value, effectiveIndicatorId, bench.raw)
+      : "null (belum tersedia / pra-pemekaran DOB)";
+
+  const rows = chunk.regencies.map((r) => {
+    const val = chunk.values[r.bpsCode]?.[effectiveIndicatorId]?.[yrKey] ?? null;
+    const lin = chunk.lineage[r.bpsCode]?.[effectiveIndicatorId]?.[yrKey] ?? "u";
+    return { ...r, val, lin };
+  });
+  const valid = rows.filter((r): r is typeof r & { val: number } => r.val !== null && Number.isFinite(r.val));
+  const sortedAsc = [...valid].sort((a, b) => a.val - b.val);
+  const direction = def.preferredDirection;
+  const ranked = direction === "lower" ? sortedAsc : [...sortedAsc].reverse();
+
   // Never answer with active province's summary when user explicitly asked about another province/regency
   if (
     sharedResolved.status === "resolved" ||
@@ -234,7 +258,28 @@ function answerScopedRegionalAi(
       q
     );
   if (sharedResolved.status === "needs_clarification" && !isProvinceScopedIntent) {
-    return `Pertanyaan belum dipahami untuk konteks Provinsi ${chunk.provinceName}. Contoh yang dapat ditanyakan: ringkasan ${def.shortLabel} ${year}, wilayah tertinggi/terendah, atau sebutkan nama kabupaten/kota di ${chunk.provinceName}.`;
+    return `Pertanyaan belum dipahami untuk konteks Provinsi ${chunk.provinceName}. Contoh yang dapat ditanyakan: ringkasan ${def.shortLabel} ${effectiveYear}, wilayah tertinggi/terendah, atau sebutkan nama kabupaten/kota di ${chunk.provinceName}.`;
+  }
+
+  // Strict Top-N ranking filtered by administrative level (kabupaten vs kota)
+  const levelRankMatch = q.match(
+    /(?:top\s*)?(\d+)?\s*(kabupaten|kota)\b.*?(tertinggi|terendah|termiskin|terbaik|terburuk)/i
+  );
+  if (levelRankMatch) {
+    const requestedN = levelRankMatch[1] ? Number(levelRankMatch[1]) : 3;
+    const requestedLevel = levelRankMatch[2]!.toLowerCase() as "kabupaten" | "kota";
+    const levelPool = valid.filter((r) => r.type === requestedLevel);
+    const sortDesc =
+      /\b(tertinggi|termiskin)\b/i.test(q) ||
+      (/\bterbaik\b/i.test(q) && effectiveIndicatorId !== "kemiskinan") ||
+      (/\bterburuk\b/i.test(q) && effectiveIndicatorId === "kemiskinan");
+    levelPool.sort((a, b) => (sortDesc ? b.val - a.val : a.val - b.val));
+    const top = levelPool.slice(0, Math.max(1, requestedN));
+    if (top.length === 0) {
+      return `Tidak ada data ${requestedLevel} valid untuk ${def.shortLabel} di Provinsi ${chunk.provinceName} tahun ${effectiveYear}.`;
+    }
+    const orderLabel = sortDesc ? "tertinggi/terberat" : "terendah";
+    return `Berikut tepat ${top.length} ${requestedLevel} dengan ${def.shortLabel} ${orderLabel} di Provinsi ${chunk.provinceName} tahun ${effectiveYear}: ${top.map((r, i) => `${i + 1}. ${r.name} (${formatIndicatorValue(r.val, effectiveIndicatorId)})`).join(", ")}.`;
   }
 
   // Check if user asks about a specific regency in THIS province
@@ -244,48 +289,48 @@ function answerScopedRegionalAi(
   });
 
   if (mentionedReg) {
-    const val = chunk.values[mentionedReg.bpsCode]?.[indicatorId]?.[yrKey] ?? null;
-    const lin = chunk.lineage[mentionedReg.bpsCode]?.[indicatorId]?.[yrKey] ?? "u";
-    const v21 = chunk.values[mentionedReg.bpsCode]?.[indicatorId]?.["2021"] ?? null;
-    const v25 = chunk.values[mentionedReg.bpsCode]?.[indicatorId]?.["2025"] ?? null;
+    const val = chunk.values[mentionedReg.bpsCode]?.[effectiveIndicatorId]?.[yrKey] ?? null;
+    const lin = chunk.lineage[mentionedReg.bpsCode]?.[effectiveIndicatorId]?.[yrKey] ?? "u";
+    const v21 = chunk.values[mentionedReg.bpsCode]?.[effectiveIndicatorId]?.["2021"] ?? null;
+    const v25 = chunk.values[mentionedReg.bpsCode]?.[effectiveIndicatorId]?.["2025"] ?? null;
     const lineageNote =
       lin === "p"
-        ? ` Nilai ${year} diterbitkan BPS pada wilayah induk (kode BPS ${mentionedReg.historicalParentBpsCode} / ${mentionedReg.historicalRegencyBpsCode}).`
+        ? ` Nilai ${effectiveYear} diterbitkan BPS pada wilayah induk (kode BPS ${mentionedReg.historicalParentBpsCode} / ${mentionedReg.historicalRegencyBpsCode}).`
         : lin === "g"
-          ? ` Nilai ${year} dikelompokkan ulang BPS dari era pra-pemekaran (${mentionedReg.historicalParentBpsCode}).`
+          ? ` Nilai ${effectiveYear} dikelompokkan ulang BPS dari era pra-pemekaran (${mentionedReg.historicalParentBpsCode}).`
           : "";
     const trendNote =
       v21 !== null && v25 !== null
-        ? ` Tren 2021→2025: ${formatIndicatorValue(v21, indicatorId)} menjadi ${formatIndicatorValue(v25, indicatorId)}.`
+        ? ` Tren 2021→2025: ${formatIndicatorValue(v21, effectiveIndicatorId)} menjadi ${formatIndicatorValue(v25, effectiveIndicatorId)}.`
         : "";
-    return `Di Provinsi ${chunk.provinceName} (BPS ${chunk.provinceBpsCode}), ${mentionedReg.name} (BPS ${mentionedReg.bpsCode}) pada ${year} mencatat ${def.shortLabel} sebesar ${formatIndicatorValue(val, indicatorId)}. Benchmark resmi BPS ${chunk.provinceName} (${year}): ${benchText}.${trendNote}${lineageNote}`;
+    return `Di Provinsi ${chunk.provinceName} (BPS ${chunk.provinceBpsCode}), ${mentionedReg.name} (BPS ${mentionedReg.bpsCode}) pada ${effectiveYear} mencatat ${def.shortLabel} sebesar ${formatIndicatorValue(val, effectiveIndicatorId)}. Benchmark resmi BPS ${chunk.provinceName} (${effectiveYear}): ${benchText}.${trendNote}${lineageNote}`;
   }
 
   // If asking to compare selected regencies
   if (/(banding|perbanding|selisih)/i.test(q) && selectedCodes.length >= 2) {
     const parts = selectedCodes.map((c) => {
       const r = rows.find((x) => x.bpsCode === c);
-      return r ? `${r.name}: ${formatIndicatorValue(r.val, indicatorId)}` : "";
+      return r ? `${r.name}: ${formatIndicatorValue(r.val, effectiveIndicatorId)}` : "";
     }).filter(Boolean);
-    return `Perbandingan ${def.shortLabel} tahun ${year} di Provinsi ${chunk.provinceName}: ${parts.join(" · ")}. Benchmark resmi BPS provinsi: ${benchText}.`;
+    return `Perbandingan ${def.shortLabel} tahun ${effectiveYear} di Provinsi ${chunk.provinceName}: ${parts.join(" · ")}. Benchmark resmi BPS provinsi: ${benchText}.`;
   }
 
   // Papua lineage explanation
-  if (chunk.isPapuaDob && year <= 2023 && /(papua|pemekaran|dob|null|kosong|hilang|kenapa|mengapa)/i.test(q)) {
-    return `Pada ${year}, Provinsi ${chunk.provinceName} (BPS ${chunk.provinceBpsCode}) belum memiliki angka benchmark provinsi resmi BPS (bernilai null karena era 34 provinsi pra-pemekaran). Sebanyak ${valid.length} unit kab/kota yang ditampilkan berasal dari seri historis/dikelompokkan ulang provinsi induk dan tidak boleh disamakan dengan angka provinsi induk.`;
+  if (chunk.isPapuaDob && effectiveYear <= 2023 && /(papua|pemekaran|dob|null|kosong|hilang|kenapa|mengapa)/i.test(q)) {
+    return `Pada ${effectiveYear}, Provinsi ${chunk.provinceName} (BPS ${chunk.provinceBpsCode}) belum memiliki angka benchmark provinsi resmi BPS (bernilai null karena era 34 provinsi pra-pemekaran). Sebanyak ${valid.length} unit kab/kota yang ditampilkan berasal dari seri historis/dikelompokkan ulang provinsi induk dan tidak boleh disamakan dengan angka provinsi induk.`;
   }
 
   // Default: top 3, bottom 3, official benchmark vs unweighted mean
-  const top3 = ranked.slice(0, 3).map((r, i) => `#${i + 1} ${r.name} (${formatIndicatorValue(r.val, indicatorId)})`).join(", ");
-  const bot3 = [...ranked].slice(-3).reverse().map((r) => `${r.name} (${formatIndicatorValue(r.val, indicatorId)})`).join(", ");
+  const top3 = ranked.slice(0, 3).map((r, i) => `#${i + 1} ${r.name} (${formatIndicatorValue(r.val, effectiveIndicatorId)})`).join(", ");
+  const bot3 = [...ranked].slice(-3).reverse().map((r) => `${r.name} (${formatIndicatorValue(r.val, effectiveIndicatorId)})`).join(", ");
   const dist = computeIndicatorDistributionStats(valid.map((v) => v.val));
-  const meanText = dist.mean !== null ? formatIndicatorValue(dist.mean, indicatorId) : "—";
+  const meanText = dist.mean !== null ? formatIndicatorValue(dist.mean, effectiveIndicatorId) : "—";
   const caveat =
-    chunk.isPapuaRegion && year <= 2023
-      ? ` Catatan: pada ${year}, wilayah Papua masih berada pada batas pra-pemekaran (34 provinsi).`
+    chunk.isPapuaRegion && effectiveYear <= 2023
+      ? ` Catatan: pada ${effectiveYear}, wilayah Papua masih berada pada batas pra-pemekaran (34 provinsi).`
       : "";
 
-  return `Ringkasan ${def.shortLabel} Provinsi ${chunk.provinceName} (${year}, ${valid.length}/${chunk.regencies.length} kab/kota valid): 3 capaian terbaik adalah ${top3}; 3 terberat/terendah adalah ${bot3}. Benchmark resmi BPS provinsi: ${benchText} (berbeda dari rata-rata aritmetika sederhana kab/kota: ${meanText}).${caveat}`;
+  return `Ringkasan ${def.shortLabel} Provinsi ${chunk.provinceName} (${effectiveYear}, ${valid.length}/${chunk.regencies.length} kab/kota valid): 3 capaian terbaik adalah ${top3}; 3 terberat/terendah adalah ${bot3}. Benchmark resmi BPS provinsi: ${benchText} (berbeda dari rata-rata aritmetika sederhana kab/kota: ${meanText}).${caveat}`;
 }
 
 export function NationalRegionalExplorer({

@@ -551,6 +551,65 @@ function extractExplicitUnknownCue(q: string): string | null {
   return `${match[1]} ${validPlaceWords.join(" ")}`.trim();
 }
 
+function extractBareUnknownAfterIndicator(q: string): string | null {
+  const extraNonPlace = new Set([
+    "tahun", "persen", "berapa", "mana", "yang", "dan", "atau", "dengan", "tanpa",
+    "dari", "untuk", "pada", "dalam", "sejak", "hingga", "sampai", "antara",
+    "indonesia", "nasional", "provinsi", "kabupaten", "kota", "daerah", "wilayah",
+    "pulau", "sumatera", "jawa", "bali", "kalimantan", "sulawesi", "maluku", "papua",
+    "tertinggi", "terendah", "terbesar", "terkecil", "termiskin", "terbaik", "terburuk",
+    "rendah", "tinggi", "baik", "buruk", "besar", "kecil", "menurut", "antarwilayah",
+    "antarprovinsi", "antardaerah", "lintas", "paling", "lebih", "kurang", "bawah", "atas",
+    "sama", "beda", "berbeda", "naik", "turun", "meningkat", "menurun", "peningkatan",
+    "penurunan", "kenaikan", "perubahan", "berubah", "tren", "rata", "median", "nilai",
+    "angka", "data", "ranking", "peringkat", "daftar", "banding", "bandingkan",
+    "perbandingan", "saya", "kami", "kita", "anda", "tidak", "bukan", "belum", "sudah",
+    "akan", "adalah", "yaitu", "memiliki", "punya", "mencapai", "sebesar", "sekitar",
+    "seluruh", "semua", "masing", "setiap", "korelasi", "hubungan", "pengaruh",
+    "sebaran", "distribusi", "statistik", "indikator", "metode", "sumber", "dong",
+    "maret", "september", "januari", "desember", "periode", "seri", "historis",
+    "bagaimana", "apakah", "mengapa", "kenapa", "siapa", "kapan", "dimana",
+    "tolong", "coba", "mohon", "kalau", "jika", "bila", "saat", "ketika",
+    "perkotaan", "perdesaan", "masyarakat", "penduduk", "rumah", "tangga", "warga",
+  ]);
+  const isValidUnknown = (w: string | undefined): string | null => {
+    if (!w) return null;
+    const candidate = w.toLowerCase();
+    if (
+      candidate.length < 4 ||
+      NON_PLACE_WORDS.has(candidate) ||
+      extraNonPlace.has(candidate) ||
+      /^(19|20)\d{2}$/.test(candidate)
+    ) {
+      return null;
+    }
+    return candidate;
+  };
+
+  // Pattern 1: standalone "<opt-wh> <indicator> [di] <place> [tahun <yr>]"
+  const p1 = q.match(
+    /^\s*(?:(?:berapa|bagaimana|apa|cek|tampilkan|lihat)\s+)?(?:kemiskinan|rls|uhh)\s+(?:di\s+)?([a-z]{4,})(?:\s+(?:tahun\s+)?(?:19|20)\d{2})?[?.!\s]*$/i
+  );
+  const c1 = isValidUnknown(p1?.[1]);
+  if (c1) return c1;
+
+  // Pattern 2: "<indicator/pendidikan/kesehatan> (di|untuk) <place>" (e.g. "kemiskinan untuk Atlantis dong", "cek pendidikan di Gotham")
+  const p2 = q.match(
+    /\b(?:kemiskinan|miskin|rls|rata-rata\s+lama\s+sekolah|pendidikan|uhh|umur\s+harapan\s+hidup|kesehatan)\s+(?:di|untuk)\s+([a-z]{4,})\b/i
+  );
+  const c2 = isValidUnknown(p2?.[1]);
+  if (c2) return c2;
+
+  // Pattern 3: leading "<place> <indicator-nya>" (e.g. "Wakanda kemiskinannya berapa?")
+  const p3 = q.match(
+    /^\s*([a-z]{4,})\s+(?:kemiskinan(?:nya)?|pendidikan(?:nya)?|kesehatan(?:nya)?|rls(?:nya)?|uhh(?:nya)?)\b/i
+  );
+  const c3 = isValidUnknown(p3?.[1]);
+  if (c3) return c3;
+
+  return null;
+}
+
 type RegionDetection =
   | { readonly kind: "resolved"; readonly region: ResolvedRegion }
   | { readonly kind: "ambiguous"; readonly matchedTerm: string; readonly candidates: readonly ResolvedRegion[] }
@@ -663,7 +722,7 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
   }
 
   // 5. Explicit unknown place cue (e.g., "Kota Atlantis", "Kabupaten Fiktif")
-  const unknownCue = extractExplicitUnknownCue(rawNormalized);
+  const unknownCue = extractExplicitUnknownCue(rawNormalized) ?? extractBareUnknownAfterIndicator(rawNormalized);
   if (unknownCue) {
     return { kind: "not_found", unmatchedTerm: unknownCue };
   }
