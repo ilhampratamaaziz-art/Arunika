@@ -14,6 +14,10 @@
  */
 
 import { routeUserQuery } from "../../web/lib/ai/intent-router";
+import {
+  buildResolverClarificationMessage,
+  resolveRegionAndIndicator,
+} from "../../web/lib/ai/region-indicator-resolver";
 import { executeRoutedAnalysis } from "../../web/lib/ai/statistical-engine";
 import {
   narrateAnalysisBundle,
@@ -84,6 +88,73 @@ function logProviderDiagnostic(entry: {
   console.warn(JSON.stringify(payload));
 }
 
+/**
+ * Detects national or cross-region aggregate intents when the shared resolver
+ * did not identify an explicit Lampung province/regency/city.
+ * Prevents `/api/ai` (Lampung regional endpoint) from answering national
+ * rankings, filters, or bare cross-region queries using Lampung data.
+ */
+function isNationalAggregateIntent(
+  message: string,
+  pagePathname?: string
+): boolean {
+  const q = message.toLowerCase();
+  // Explicit Lampung mention keeps the query eligible for the Lampung engine
+  if (/\blampung\b/i.test(q)) {
+    return false;
+  }
+
+  // 1. Explicit national / multi-province scope
+  if (
+    /\b(indonesia|nasional|se-indonesia|seluruh\s+provinsi|38\s+provinsi|34\s+provinsi|514\s+kab(?:upaten)?|antar\s*provinsi|antarprovinsi)\b/i.test(
+      q
+    )
+  ) {
+    return true;
+  }
+
+  // 2. Province-level query (any ranking, filter, or comparison without naming Lampung)
+  if (/\bprovinsi\b/i.test(q)) {
+    return true;
+  }
+
+  // 3. Explicit count + kabupaten/kota/daerah ranking or aggregate threshold
+  const isLampungDedicatedPage = Boolean(
+    pagePathname &&
+      /^\/(kemiskinan|pendidikan|kesehatan|analisis-data|metodologi)\/?$/i.test(
+        pagePathname
+      )
+  );
+  if (isLampungDedicatedPage) {
+    return false;
+  }
+
+  const hasCountOrRanking =
+    /\b(?:top\s*\d+|\d+\s+(?:kabupaten\/kota|kab\/kota|kabupaten|kota|daerah|wilayah))\b/i.test(
+      q
+    ) || /\b(ranking|peringkat|urutan|daftar)\b/i.test(q);
+  const hasRegionLevelWord =
+    /\b(kabupaten\/kota|kab\/kota|kabupaten|kota)\b/i.test(q);
+  const hasExtremeOrThreshold =
+    /\b(termiskin|tertinggi|terendah|terbaik|terburuk|paling\s+(?:miskin|tinggi|rendah|baik|buruk)|di\s+bawah|di\s+atas|kurang\s+dari|lebih\s+dari)\b/i.test(
+      q
+    );
+  const hasNationalDaerahRanking =
+    /\bdaerah\s+dengan\b/i.test(q) && hasExtremeOrThreshold;
+
+  if (hasCountOrRanking && (hasRegionLevelWord || hasExtremeOrThreshold)) {
+    return true;
+  }
+  if (hasRegionLevelWord && hasExtremeOrThreshold) {
+    return true;
+  }
+  if (hasNationalDaerahRanking) {
+    return true;
+  }
+
+  return false;
+}
+
 export async function handleAiRequest(
   request: Request,
   env: AiFunctionEnv,
@@ -132,6 +203,50 @@ export async function handleAiRequest(
       return errorResponse(validated.status, validated.code, validated.message, env);
     }
     const { message, history, pageContext } = validated.payload;
+
+    // 4b. Shared Tahap 1 resolver guard (prevents Lampung fallback for non-Lampung, ambiguous, unknown, unsupported, or unavailable requests)
+    const sharedResolved = resolveRegionAndIndicator(message);
+    const isNonLampungResolved =
+      (sharedResolved.status === "resolved" ||
+        sharedResolved.status === "unknown_indicator" ||
+        sharedResolved.status === "missing_year") &&
+      (sharedResolved.region.kind === "province"
+        ? sharedResolved.region.bpsCode !== "18"
+        : sharedResolved.region.parentProvinceBpsCode !== "18");
+
+    const isNationalAggregate =
+      sharedResolved.status === "needs_clarification" &&
+      isNationalAggregateIntent(message, pageContext?.pathname);
+
+    if (
+      sharedResolved.status === "ambiguous" ||
+      sharedResolved.status === "not_found" ||
+      sharedResolved.status === "unsupported_indicator" ||
+      sharedResolved.status === "unavailable_data" ||
+      isNonLampungResolved ||
+      isNationalAggregate
+    ) {
+      const isAmbiguous = sharedResolved.status === "ambiguous";
+      const summaryText = isNationalAggregate
+        ? "Pertanyaan ini merupakan analisis atau peringkat tingkat nasional/lintas wilayah. Endpoint /api/ai hanya melayani data regional Provinsi Lampung (15 kabupaten/kota). Silakan gunakan asisten utama ARUNIKA untuk pertanyaan nasional (38 provinsi dan 514 kabupaten/kota)."
+        : isNonLampungResolved
+          ? `Wilayah ${sharedResolved.region.officialName} (BPS ${sharedResolved.region.bpsCode}${sharedResolved.region.parentProvinceName ? `, ${sharedResolved.region.parentProvinceName}` : ""}) berada di luar cakupan endpoint regional Lampung (/api/ai). Gunakan halaman Peta & Data Kabupaten/Kota untuk melihat data provinsi tersebut.`
+          : buildResolverClarificationMessage(sharedResolved);
+      const responseBody = {
+        status: isAmbiguous ? "clarification_required" : "out_of_scope",
+        capability: null,
+        mode: isAmbiguous ? "clarification" : "scope_refusal",
+        summary: summaryText,
+        keyFindings: [],
+        evidence: [],
+        provenance: null,
+        followUpSuggestions: [],
+      };
+      return jsonResponse(responseBody as never, 200, env, {
+        "X-Lampung-AI-Mode": responseBody.mode,
+        "X-Lampung-AI-Provider": "deterministic",
+      });
+    }
 
     // 5. Phase 2A Deterministic Intent Router & Fail-Closed Scope Guard (0 LLM calls on refusal/clarification)
     const route = routeUserQuery(message, pageContext);

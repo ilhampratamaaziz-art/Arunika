@@ -149,6 +149,39 @@ export function LampungAiAssistantLoader() {
 
       setIsSending(true);
 
+      // Route verified individual non-Lampung regency/city queries directly
+      // against static `/data/regencies/{prov}.json` (514 units, 2021–2025, lineage d/p/g/u).
+      try {
+        const { tryAnswerNationalRegencyQueryAsync } = await import(
+          "@/lib/ai/national-regency-retrieval"
+        );
+        const regencyHit = await tryAnswerNationalRegencyQueryAsync(
+          trimmed,
+          priorHistory
+        );
+        if (regencyHit) {
+          if (activeAbortRef.current !== controller) {
+            return;
+          }
+          activeAbortRef.current = null;
+          setIsSending(false);
+          setServiceStatus("deterministic_mode");
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              role: "assistant",
+              content: regencyHit.summary,
+              response: regencyHit,
+              providerHeader: "deterministic",
+            },
+          ]);
+          return;
+        }
+      } catch {
+        // Continue to standard national/regional pipeline if retrieval chunk fails
+      }
+
       // Route verified national 38-province 2025, cross-regional, and unsupported queries
       // directly on the client dataset engine so answers never fall back to Lampung-only `/api/ai`.
       try {
