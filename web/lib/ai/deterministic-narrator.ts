@@ -854,18 +854,18 @@ export function narrateRouteBoundary(
   if (route.status === "greeting") {
     let summary: string;
     if (route.greetingKind === "time_of_day") {
-      summary = `${route.greetingLead}! Silakan tanyakan apa pun seputar data ARUNIKA.`;
+      summary = `${route.greetingLead}! Silakan tanyakan apa pun seputar data pembangunan Indonesia di ARUNIKA.`;
     } else if (route.greetingKind === "how_are_you") {
-      summary = `${route.greetingLead}! Saya siap membantu kamu mengeksplorasi data Lampung. Ada yang ingin dibahas?`;
+      summary = `${route.greetingLead}! Saya siap membantu kamu mengeksplorasi data pembangunan Indonesia di ARUNIKA. Ada yang ingin dibahas?`;
     } else if (route.greetingKind === "salam") {
       summary =
-        "Waalaikumsalam! Saya siap membantu kamu menelusuri data kemiskinan, pendidikan (RLS), dan kesehatan (UHH) Provinsi Lampung periode 2021–2025.";
+        "Waalaikumsalam! Saya siap membantu kamu menelusuri data kemiskinan, pendidikan (RLS), dan kesehatan (UHH) di 38 provinsi dan 514 kabupaten/kota Indonesia, termasuk data historis Provinsi Lampung periode 2021–2025.";
     } else if (route.greetingKind === "thanks") {
       summary =
-        "Sama-sama! Jika masih ada indikator atau perbandingan kabupaten/kota Lampung yang ingin ditelusuri, silakan tanyakan kembali.";
+        "Sama-sama! Jika masih ada indikator atau perbandingan provinsi maupun kabupaten/kota yang ingin ditelusuri, silakan tanyakan kembali.";
     } else {
       summary =
-        "Halo! Ada yang ingin kamu ketahui tentang data dan kondisi pembangunan Provinsi Lampung?";
+        "Halo! Ada yang ingin kamu ketahui tentang data dan kondisi pembangunan Indonesia di ARUNIKA?";
     }
 
     return Object.freeze({

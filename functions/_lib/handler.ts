@@ -243,9 +243,13 @@ export async function handleAiRequest(
       !hasLampungScope &&
       !isNationalAggregate;
 
-    if (isUnscopedMissingRegion) {
+    if (isUnscopedMissingRegion || isNationalAggregate) {
       const preRoute = routeUserQuery(message, pageContext);
-      if (preRoute.status === "greeting" || preRoute.status === "out_of_scope") {
+      if (
+        preRoute.status === "greeting" ||
+        (preRoute.status === "out_of_scope" &&
+          (isUnscopedMissingRegion || preRoute.reason === "out_of_domain_topic"))
+      ) {
         const boundaryResponse = narrateRouteBoundary(preRoute);
         return jsonResponse(boundaryResponse, 200, env, {
           "X-Lampung-AI-Mode": boundaryResponse.mode,
