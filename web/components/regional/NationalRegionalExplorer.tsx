@@ -248,6 +248,8 @@ export function NationalRegionalExplorer({
   lampungGeoMeta,
 }: NationalRegionalExplorerProps) {
   const [selectedProvCode, setSelectedProvCode] = useState<string>("18");
+  const [urlProvApplied, setUrlProvApplied] = useState<string | null>(null);
+  const [invalidProvParam, setInvalidProvParam] = useState<string | null>(null);
   const [selectedYear, setSelectedYear] = useState<ApprovedYear>(2025);
   const [indicatorId, setIndicatorId] = useState<IndicatorId>("kemiskinan");
   const [searchProv, setSearchProv] = useState<string>("");
@@ -268,6 +270,30 @@ export function NationalRegionalExplorer({
   const [aiAnswer, setAiAnswer] = useState<string | null>(null);
 
   const comboRef = useRef<HTMLDivElement | null>(null);
+
+  // Sync initial province deep-link (?prov=XX) safely on client mount (SSG-safe)
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("prov");
+    if (!raw) return;
+    const normalized = raw.trim();
+    const matched = initialIndex.provinces.find((p) => p.bpsCode === normalized);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      if (matched) {
+        setSelectedProvCode(matched.bpsCode);
+        setUrlProvApplied(matched.bpsCode);
+        setInvalidProvParam(null);
+        setLoadingProv(matched.bpsCode !== initialLampungChunk.provinceBpsCode);
+      } else {
+        setInvalidProvParam(normalized.slice(0, 24));
+        setUrlProvApplied(null);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [initialIndex.provinces, initialLampungChunk.provinceBpsCode]);
 
   // Close province dropdown on outside click
   useEffect(() => {
@@ -328,6 +354,8 @@ export function NationalRegionalExplorer({
 
   const handleSelectProvince = (bpsCode: string) => {
     setSelectedProvCode(bpsCode);
+    setUrlProvApplied(bpsCode);
+    setInvalidProvParam(null);
     setLoadError(null);
     setLoadingProv(!chunkCache[bpsCode]);
     setDropdownOpen(false);
@@ -335,6 +363,29 @@ export function NationalRegionalExplorer({
     setTableSearch("");
     setSelectedRegencies([]);
     setAiAnswer(null);
+    if (typeof window !== "undefined") {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set("prov", bpsCode);
+      window.history.replaceState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+    }
+  };
+
+  const handleClearProvinceFilter = () => {
+    setSelectedProvCode("18");
+    setUrlProvApplied(null);
+    setInvalidProvParam(null);
+    setLoadError(null);
+    setLoadingProv(false);
+    setDropdownOpen(false);
+    setSearchProv("");
+    setTableSearch("");
+    setSelectedRegencies([]);
+    setAiAnswer(null);
+    if (typeof window !== "undefined") {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.delete("prov");
+      window.history.replaceState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+    }
   };
 
   const def = INDICATOR_DEFINITIONS[indicatorId];
@@ -632,8 +683,53 @@ export function NationalRegionalExplorer({
                   ? "GeoJSON Terverifikasi (Peta Aktif)"
                   : "Mode Tabel (GeoJSON Belum Tersedia)"}
               </Badge>
+              {urlProvApplied && (
+                <button
+                  type="button"
+                  onClick={handleClearProvinceFilter}
+                  data-testid="clear-province-filter"
+                  className="inline-flex min-h-8 cursor-pointer items-center rounded-lg border border-li-border bg-white px-2.5 text-[11px] font-semibold text-li-navy hover:border-li-border-strong hover:bg-li-canvas"
+                >
+                  Hapus filter provinsi
+                </button>
+              )}
             </div>
           </div>
+          {urlProvApplied && (
+            <div
+              role="status"
+              data-testid="active-province-filter-banner"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-li-info-border bg-li-soft-blue/70 px-3.5 py-2 text-xs text-li-navy"
+            >
+              <span>
+                Filter provinsi aktif: <strong>{activeProvMeta.name}</strong> (BPS {activeProvMeta.bpsCode} · {activeProvMeta.regencyCount} kab/kota). URL ini dapat dibagikan atau dimuat ulang.
+              </span>
+              <a
+                href="/eksplorasi-nasional/"
+                className="font-semibold text-li-blue-text underline underline-offset-2 hover:text-li-navy"
+              >
+                Kembali ke seluruh 38 provinsi →
+              </a>
+            </div>
+          )}
+          {invalidProvParam && (
+            <div
+              role="alert"
+              data-testid="invalid-province-param-banner"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-3.5 py-2 text-xs text-[#92400E]"
+            >
+              <span>
+                Kode provinsi <strong>&ldquo;{invalidProvParam}&rdquo;</strong> pada tautan tidak ditemukan. Menampilkan tampilan awal (Lampung, BPS 18) agar data tetap akurat.
+              </span>
+              <button
+                type="button"
+                onClick={handleClearProvinceFilter}
+                className="cursor-pointer font-semibold underline underline-offset-2 hover:text-[#78350F]"
+              >
+                Bersihkan tautan
+              </button>
+            </div>
+          )}
         </div>
       </Card>
 
@@ -695,7 +791,7 @@ export function NationalRegionalExplorer({
             <p className="mt-1 font-mono text-base font-bold tabular-nums text-li-navy">
               {summary.median !== null ? formatIndicatorValue(summary.median, indicatorId) : "—"}
             </p>
-            <p className="text-[10px] text-li-secondary">Nilai tengah (R-7)</p>
+            <p className="text-[10px] text-li-secondary">Nilai tengah (kuartil R-7)</p>
           </div>
           <div className="rounded-xl border border-li-border bg-white p-3">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-li-secondary">

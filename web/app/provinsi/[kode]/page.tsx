@@ -57,7 +57,7 @@ export default async function ProvinceProfilePage({ params }: ProvincePageProps)
           { label: "Eksplorasi Nasional", href: "/eksplorasi-nasional/" },
           { label: p.name },
         ]}
-        contextLabel={`Province Intelligence Profile · ${p.islandGroup}`}
+        contextLabel={`Profil Intelijen Provinsi · ${p.islandGroup}`}
         title={`Provinsi ${p.name}`}
         description={`Snapshot terverifikasi tahun 2025 untuk ${p.officialBpsName} (Kode BPS: ${p.bpsCode}, Kode Kemendagri PUM: ${p.kemendagriCode}). Posisi pada distribusi 38 provinsi, benchmark resmi BPS vs rata-rata sederhana, serta perbandingan kelompok pulau ${p.islandGroup}.`}
         heroArtwork={{
@@ -94,11 +94,19 @@ export default async function ProvinceProfilePage({ params }: ProvincePageProps)
             >
               Selain snapshot tingkat provinsi 2025 di halaman ini (angka resmi provinsi berbobot penduduk: Kemiskinan 10,00%, RLS 8,61 Tahun, UHH 74,71 Tahun), ARUNIKA menyediakan dataset historis 15 kabupaten/kota Lampung tahun 2021–2025.{" "}
               <Link
-                href="/peta-interaktif/"
+                href="/peta-interaktif/?prov=18"
                 prefetch={false}
                 className="font-semibold underline underline-offset-2 hover:text-li-navy"
               >
-                Buka Studi Regional Lampung →
+                Buka Peta Kab/Kota Lampung →
+              </Link>
+              {" · "}
+              <Link
+                href="/analisis-data/"
+                prefetch={false}
+                className="font-semibold underline underline-offset-2 hover:text-li-navy"
+              >
+                Analisis Mendalam Lampung →
               </Link>
             </Alert>
           )}
@@ -113,6 +121,13 @@ export default async function ProvinceProfilePage({ params }: ProvincePageProps)
               className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-border bg-white px-5 text-sm font-semibold text-li-navy hover:bg-li-soft-blue"
             >
               ← Kembali ke Eksplorasi 38 Provinsi
+            </Link>
+            <Link
+              href={`/peta-interaktif/?prov=${p.bpsCode}`}
+              prefetch={false}
+              className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-li-info-border bg-li-soft-blue px-5 text-sm font-semibold text-li-navy hover:bg-white"
+            >
+              Lihat Kab/Kota {p.name}
             </Link>
             <Link
               href="/insight-pembangunan/"
