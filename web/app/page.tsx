@@ -573,16 +573,6 @@ export default function HomePage() {
                       Bandingkan Provinsi
                     </Link>
                   </div>
-                  <p className="mt-4 text-xs text-li-secondary">
-                    Studi kasus regional mendalam:{" "}
-                    <Link
-                      href="/analisis-data/"
-                      prefetch={false}
-                      className="font-semibold text-li-blue-text underline underline-offset-2 hover:text-li-navy"
-                    >
-                      Analisis Provinsi Lampung (15 Kab/Kota, 2021–2025) →
-                    </Link>
-                  </p>
                 </div>
                 <div className="relative min-h-55 bg-li-surface-muted lg:col-span-5">
                   <Image

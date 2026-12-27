@@ -91,13 +91,6 @@ export default function EksplorasiNasionalPage() {
                   Peta &amp; Data Kabupaten/Kota: 38 Provinsi &amp; 514 Wilayah (2021–2025) →
                 </Link>
               </p>
-              <Link
-                href="/analisis-data/"
-                prefetch={false}
-                className="shrink-0 font-semibold text-li-secondary underline underline-offset-2 hover:text-li-navy"
-              >
-                Studi kasus regional Lampung →
-              </Link>
             </div>
           </ScrollReveal>
         </Container>

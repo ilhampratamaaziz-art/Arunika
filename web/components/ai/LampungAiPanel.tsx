@@ -572,9 +572,6 @@ export function LampungAiPanel({
                   <span className="inline-flex items-center rounded-full border border-li-info-border bg-li-soft-blue px-2.5 py-0.5 text-li-navy">
                     38 Provinsi · 2025
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-li-border bg-li-canvas px-2.5 py-0.5 text-li-secondary">
-                    Studi Regional Lampung · 15 Kabupaten/Kota · 2021–2025
-                  </span>
                 </div>
                 <p className="mt-2.5 rounded-lg bg-li-soft-blue/70 px-2.5 py-1.5 text-[11.5px] text-li-blue-text">
                   {pageContextView.contextSummary}
@@ -781,7 +778,7 @@ export function LampungAiPanel({
                   if (inputHint) setInputHint(null);
                 }}
                 onKeyDown={handleTextareaKeyDown}
-                placeholder="Tanyakan data 38 provinsi Indonesia (2025) atau Lampung (2021–2025)…"
+                placeholder="Tanyakan data pembangunan Indonesia tahun 2025..."
                 className="max-h-30 min-h-11 flex-1 resize-none bg-transparent px-2.5 py-2 text-[13.5px] leading-[1.45] text-li-text placeholder:text-li-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
               />
               <button

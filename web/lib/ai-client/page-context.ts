@@ -59,10 +59,10 @@ export interface PageAiContextView {
 
 export const CORE_STARTER_PROMPTS: readonly string[] = Object.freeze([
   "Bandingkan tingkat kemiskinan seluruh provinsi.",
-  "Bagaimana posisi Lampung dibandingkan Indonesia?",
+  "Bagaimana perkembangan kemiskinan Indonesia 2021–2025?",
   "Provinsi mana yang memiliki RLS tertinggi?",
-  "Bandingkan UHH DKI Jakarta dan Lampung.",
-  "Bagaimana perkembangan kemiskinan kabupaten/kota di Lampung?",
+  "Bandingkan UHH DKI Jakarta dan Jawa Barat.",
+  "Provinsi mana yang memiliki kemiskinan terendah?",
 ]);
 
 function normalizePathname(rawPathname: string | null | undefined): string {
@@ -126,7 +126,7 @@ export function buildPageAiContext(
   let activeYear: ApprovedYear | undefined = queryYear;
   let pageLabel = "Beranda ARUNIKA";
   let contextSummary =
-    "Cakupan aktif: 38 Provinsi · 2025 (114 observasi BPS) serta Studi Regional Lampung · 15 Kab/Kota · 2021–2025.";
+    "Cakupan aktif: 38 Provinsi · 2025 (114 observasi BPS).";
   let contextualPrompts: readonly string[] = [];
 
   switch (pathname) {

@@ -83,7 +83,7 @@ export default function GlobalErrorPage({
           >
             Maaf, tampilan utama ARUNIKA mengalami kendala saat
             ditampilkan. Silakan muat ulang tampilan atau kembali ke halaman
-            Beranda untuk melanjutkan eksplorasi data Provinsi Lampung.
+            Beranda untuk melanjutkan eksplorasi data pembangunan Indonesia.
           </p>
 
           <div

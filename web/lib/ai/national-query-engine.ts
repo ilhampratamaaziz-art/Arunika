@@ -1004,7 +1004,7 @@ function buildNationalRankingResponse(indId: IndicatorId): AiVerifiedResponse {
     followUpSuggestions: [
       "Bagaimana posisi Lampung dibandingkan Indonesia?",
       "Bandingkan UHH DKI Jakarta dan Lampung.",
-      "Bagaimana perkembangan kemiskinan kabupaten/kota di Lampung?",
+      "Bagaimana perkembangan kemiskinan antarprovinsi di Indonesia?",
     ],
   };
 }
@@ -1085,7 +1085,7 @@ function buildProvinceVsIndonesiaResponse(
       `Bandingkan ${prov.name} dengan DKI Jakarta.`,
       "Provinsi mana yang memiliki RLS tertinggi?",
       prov.bps_code === "18"
-        ? "Bagaimana perkembangan kemiskinan kabupaten/kota di Lampung?"
+        ? "Bagaimana perkembangan kemiskinan antarprovinsi di Indonesia?"
         : "Bagaimana posisi Lampung dibandingkan Indonesia?",
     ],
   };
@@ -1164,7 +1164,7 @@ function buildMultiProvinceComparisonResponse(
     followUpSuggestions: [
       "Bandingkan tingkat kemiskinan seluruh provinsi.",
       "Bagaimana hubungan antara kemiskinan dan UHH di Indonesia?",
-      "Bagaimana perkembangan kemiskinan kabupaten/kota di Lampung?",
+      "Bagaimana perkembangan kemiskinan antarprovinsi di Indonesia?",
     ],
   };
 }
