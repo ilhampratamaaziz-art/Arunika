@@ -3041,7 +3041,7 @@ export function tryHandleNationalQuery(
       ),
     };
   }
-  if (sharedResolved.status === "not_found" && !isLampungRegencyQuery(q)) {
+  if (sharedResolved.status === "not_found") {
     return {
       status: "clarification_required",
       capability: null,

@@ -674,21 +674,127 @@ function resolveByPrefixKind(
   return null;
 }
 
+function extractUnknownRegionInCompoundQuery(q: string): string | null {
+  const compoundNonPlace = new Set([
+    "tahun", "persen", "berapa", "mana", "yang", "dan", "atau", "dengan", "tanpa",
+    "dari", "untuk", "pada", "dalam", "sejak", "hingga", "sampai", "antara",
+    "indonesia", "nasional", "provinsi", "kabupaten", "kab", "kota", "daerah", "wilayah",
+    "pulau", "sumatera", "jawa", "bali", "kalimantan", "sulawesi", "maluku", "papua",
+    "tertinggi", "terendah", "terbesar", "terkecil", "termiskin", "terbaik", "terburuk",
+    "rendah", "tinggi", "baik", "buruk", "besar", "kecil", "menurut", "antarwilayah",
+    "antarprovinsi", "antardaerah", "lintas", "paling", "lebih", "kurang", "bawah", "atas",
+    "sama", "beda", "berbeda", "naik", "turun", "meningkat", "menurun", "peningkatan",
+    "penurunan", "kenaikan", "perubahan", "berubah", "tren", "rata", "median", "nilai",
+    "angka", "data", "ranking", "peringkat", "daftar", "banding", "bandingkan",
+    "prediksi", "proyeksi", "estimasi", "perbandingan", "selisih", "gap",
+    "saya", "kami", "kita", "anda", "tidak", "bukan", "belum", "sudah",
+    "akan", "adalah", "yaitu", "memiliki", "punya", "mencapai", "sebesar", "sekitar",
+    "seluruh", "semua", "masing", "setiap", "korelasi", "hubungan", "pengaruh",
+    "sebaran", "distribusi", "statistik", "indikator", "metode", "sumber", "dong",
+    "maret", "september", "januari", "desember", "periode", "seri", "historis",
+    "bagaimana", "apakah", "mengapa", "kenapa", "siapa", "kapan", "dimana",
+    "tolong", "coba", "mohon", "kalau", "jika", "bila", "saat", "ketika",
+    "kemiskinan", "miskin", "rls", "uhh", "pendidikan", "kesehatan", "sekolah", "hidup",
+    "umur", "harapan", "lama", "penduduk", "masyarakat", "warga", "perkotaan", "perdesaan",
+    "sebab", "akibat", "faktor", "alasan", "dampak", "cara", "solusi", "kebijakan",
+    "fokus", "detail", "lengkap", "rinci", "ringkasan", "grafik", "peta", "tabel",
+    "tingkat", "status", "kondisi", "posisi", "perkembangan", "pertumbuhan",
+    "sekarang", "terbaru", "awal", "akhir", "sebelumnya", "terakhir", "lain", "lainnya",
+    "sebelum", "sesudah", "setelah", "pemekaran", "ekspansi", "lalu", "berikut",
+    "termiskinnya", "tertingginya", "terendahnya", "terbesarnya", "terkecilnya",
+    "versus", "serta", "maupun", "seperti", "misalnya", "dibanding", "dibandingkan",
+  ]);
+
+  const isKnownPlacePhrase = (phrase: string): boolean => {
+    const clean = phrase.trim().toLowerCase();
+    if (!clean) return false;
+    if (BARE_REGENCY_INDEX.has(clean)) return true;
+    if (SORTED_PROVINCE_NAMES.some((p) => p.name === clean)) return true;
+    if (SORTED_ALIASES.some((a) => a.alias === clean)) return true;
+    // Allow trailing non-place word trimmed (e.g. "surabaya tahun" -> "surabaya")
+    const parts = clean.split(/\s+/);
+    if (parts.length > 1) {
+      const first = parts[0]!;
+      if (BARE_REGENCY_INDEX.has(first)) return true;
+      if (SORTED_PROVINCE_NAMES.some((p) => p.name === first)) return true;
+      if (SORTED_ALIASES.some((a) => a.alias === first)) return true;
+      const firstTwo = parts.slice(0, 2).join(" ");
+      if (BARE_REGENCY_INDEX.has(firstTwo)) return true;
+      if (SORTED_PROVINCE_NAMES.some((p) => p.name === firstTwo)) return true;
+      if (SORTED_ALIASES.some((a) => a.alias === firstTwo)) return true;
+    }
+    return false;
+  };
+
+  // 1. Scan ALL explicit prefixed region cues ("kota X", "kabupaten X", "kab X", "provinsi X")
+  const explicitCueRe = /\b(kota|kabupaten|kab|provinsi)\s+([a-z]+(?:\s+[a-z]+){0,3})\b/gi;
+  for (const m of q.matchAll(explicitCueRe)) {
+    const prefix = m[1]?.toLowerCase() ?? "";
+    const rawWords = (m[2] ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    const placeWords: string[] = [];
+    for (const w of rawWords) {
+      if (NON_PLACE_WORDS.has(w) || compoundNonPlace.has(w) || /^(19|20)\d{2}$/.test(w)) {
+        break;
+      }
+      placeWords.push(w);
+    }
+    if (placeWords.length === 0) continue;
+    const candidate = placeWords.join(" ");
+    if (!isKnownPlacePhrase(candidate)) {
+      return `${prefix} ${candidate}`;
+    }
+  }
+
+  // 2. Scan comparison/conjunction targets ("bandingkan A dengan B", "A vs B", "A dan B")
+  const hasComparisonCue =
+    /\b(banding|bandingkan|perbandingan|dibanding|dibandingkan|vs\.?|versus|selisih)\b/i.test(q);
+  if (hasComparisonCue) {
+    const conjRe = /\b(?:dengan|dan|vs\.?|versus|serta|maupun)\s+(?:(?:kota|kabupaten|kab|provinsi)\s+)?([a-z]{4,}(?:\s+[a-z]{4,})?)\b/gi;
+    for (const m of q.matchAll(conjRe)) {
+      const rawWords = (m[1] ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+      const placeWords: string[] = [];
+      for (const w of rawWords) {
+        if (NON_PLACE_WORDS.has(w) || compoundNonPlace.has(w) || /^(19|20)\d{2}$/.test(w)) {
+          break;
+        }
+        placeWords.push(w);
+      }
+      if (placeWords.length === 0) continue;
+      const candidate = placeWords.join(" ");
+      if (!isKnownPlacePhrase(candidate)) {
+        return candidate;
+      }
+    }
+  }
+
+  return null;
+}
+
 function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDetection {
+  const finalizeResolved = (det: RegionDetection): RegionDetection => {
+    if (det.kind === "resolved") {
+      const mixedUnknown = extractUnknownRegionInCompoundQuery(rawNormalized);
+      if (mixedUnknown) {
+        return { kind: "not_found", unmatchedTerm: mixedUnknown };
+      }
+    }
+    return det;
+  };
+
   // 1. Explicit "kota X" / "kabupaten X" / "kab X"
   const prefixed = resolveByPrefixKind(rawNormalized, options.scopedProvinceBpsCode);
-  if (prefixed) return prefixed;
+  if (prefixed) return finalizeResolved(prefixed);
 
   // 2. Verified aliases (longest-first so "kota jogja" beats "jogja", "papua pegunungan" beats "papua")
   for (const { alias, bpsCode } of SORTED_ALIASES) {
     if (!containsWholePhrase(rawNormalized, alias)) continue;
     const prov = PROVINCE_BY_CODE.get(bpsCode);
     if (prov) {
-      return { kind: "resolved", region: toProvinceEntity(prov, alias) };
+      return finalizeResolved({ kind: "resolved", region: toProvinceEntity(prov, alias) });
     }
     const reg = REGENCY_BY_CODE.get(bpsCode);
     if (reg) {
-      return { kind: "resolved", region: toRegencyEntity(reg, alias) };
+      return finalizeResolved({ kind: "resolved", region: toRegencyEntity(reg, alias) });
     }
   }
 
@@ -701,7 +807,7 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
     if (containsWholePhrase(rawNormalized, `provinsi ${bare}`)) {
       const provMatch = CATALOG.provinces.find((p) => p.name.toLowerCase() === bare);
       if (provMatch) {
-        return { kind: "resolved", region: toProvinceEntity(provMatch, `provinsi ${bare}`) };
+        return finalizeResolved({ kind: "resolved", region: toProvinceEntity(provMatch, `provinsi ${bare}`) });
       }
     }
 
@@ -712,7 +818,7 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
     const pool = scoped.length > 0 ? scoped : matches;
 
     if (pool.length === 1) {
-      return { kind: "resolved", region: toRegencyEntity(pool[0]!, bare) };
+      return finalizeResolved({ kind: "resolved", region: toRegencyEntity(pool[0]!, bare) });
     }
     if (pool.length > 1) {
       return {
@@ -726,7 +832,7 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
   // 4. Official province names (longest-first)
   for (const { name, prov } of SORTED_PROVINCE_NAMES) {
     if (containsWholePhrase(rawNormalized, name)) {
-      return { kind: "resolved", region: toProvinceEntity(prov, name) };
+      return finalizeResolved({ kind: "resolved", region: toProvinceEntity(prov, name) });
     }
   }
 

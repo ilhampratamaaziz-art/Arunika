@@ -166,7 +166,7 @@ describe("Final Client Routing Regression (LampungAiAssistantLoader)", () => {
     expect(sendAiQuerySpy.mock.calls.length).toBe(callsAfterTurn1);
   });
 
-  it("C. Lampung exception regression on not_found && !isLampungRegencyQuery(q)", () => {
+  it("C. Lampung exception regression on not_found && !isLampungRegencyQuery(q)", async () => {
     // 1. Unknown region without Lampung mention -> clarification_required
     for (const q of ["kemiskinan Hogwarts", "kemiskinan Kota Atlantis 2025"]) {
       expect(resolveRegionAndIndicator(q).status).toBe("not_found");
@@ -176,19 +176,33 @@ describe("Final Client Routing Regression (LampungAiAssistantLoader)", () => {
       expect(nat?.summary).not.toMatch(/10,00%|10,93%/);
     }
 
-    // 2. Unknown region WITH Lampung regency mention -> inspect behavior (must not silently serve wrong data)
-    for (const q of [
+    // 2. Unknown region WITH Lampung regency mention -> unconditional not_found + clarification_required
+    const mixedQueries = [
       "kemiskinan Kota Atlantis dan Pesawaran",
       "bandingkan Pesawaran dengan Hogwarts",
-    ]) {
+    ];
+    for (const q of mixedQueries) {
       const resolved = resolveRegionAndIndicator(q);
+      expect(resolved.status, `resolver for "${q}"`).toBe("not_found");
       const nat = tryHandleNationalQuery(q);
-      if (resolved.status === "not_found") {
-        expect(
-          nat?.status,
-          `Unexpected bypass for "${q}" (resolved=not_found): got status=${nat?.status} summary=${nat?.summary}`
-        ).toBe("clarification_required");
-      }
+      expect(nat?.status, `national engine status for "${q}"`).toBe("clarification_required");
+      expect(nat?.mode, `national engine mode for "${q}"`).toBe("clarification");
+      expect(nat?.summary).not.toMatch(/pesawaran|10,00%|10,93%/i);
+    }
+
+    // Verify both mixed queries through full LampungAiAssistantLoader boundary
+    render(<LampungAiAssistantLoader />);
+    fireEvent.click(screen.getByTestId("ai-assistant-launcher"));
+    for (const q of mixedQueries) {
+      await openAndSend(q);
+      await waitFor(() => {
+        const msgs = screen.getAllByTestId("msg-assistant");
+        const last = msgs[msgs.length - 1];
+        expect(last?.getAttribute("data-status")).toBe("clarification_required");
+        expect(last?.getAttribute("data-mode")).toBe("clarification");
+        expect(last?.textContent ?? "").not.toMatch(/pesawaran|10,00%|10,93%/i);
+      });
+      expect(sendAiQuerySpy).not.toHaveBeenCalled();
     }
 
     // 3. Valid Pesawaran -> resolves cleanly and hands off to Lampung regional engine (null from national engine)
@@ -202,6 +216,12 @@ describe("Final Client Routing Regression (LampungAiAssistantLoader)", () => {
     expect(mtrRes.status).toBe("resolved");
     const mtrNat = tryHandleNationalQuery("berapa kemiskinan Kota Metro 2025?");
     expect(mtrNat).toBeNull();
+
+    // 4b. Valid Lampung comparison (Pesawaran vs Bandar Lampung) -> NOT blocked as not_found
+    const cmpRes = resolveRegionAndIndicator("bandingkan Pesawaran dengan Bandar Lampung");
+    expect(cmpRes.status).not.toBe("not_found");
+    const cmpNat = tryHandleNationalQuery("bandingkan Pesawaran dengan Bandar Lampung");
+    expect(cmpNat).toBeNull();
 
     // 5. National query -> still routed to national engine
     const rankNat = tryHandleNationalQuery("10 provinsi termiskin 2025");
