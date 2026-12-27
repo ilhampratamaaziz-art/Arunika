@@ -270,7 +270,7 @@ export function NationalInsightEngineView({
       {/* Compact Statistical Summary Strip */}
       <Card className="overflow-hidden">
         <div className="border-b border-li-divider bg-li-surface-muted/80 px-5 py-3 text-xs font-semibold text-li-navy">
-          Ringkasan Sebaran 38 Provinsi ({bundle.stats.validCount}/38 terukur · simpangan baku populasi N = 38 · metode kuartil R-7)
+          Ringkasan Sebaran 38 Provinsi ({bundle.stats.validCount}/38 wilayah memiliki data resmi BPS)
         </div>
         <div className="grid grid-cols-2 divide-x divide-y divide-li-border-soft sm:grid-cols-3 lg:grid-cols-5">
           {[
@@ -293,6 +293,14 @@ export function NationalInsightEngineView({
             </div>
           ))}
         </div>
+        <details className="border-t border-li-divider bg-li-canvas/60 px-5 py-3 text-xs text-li-secondary">
+          <summary className="cursor-pointer font-semibold text-li-navy">
+            Detail Teknis Statistik (R-7, IQR, Tukey, SD &amp; CV)
+          </summary>
+          <p className="mt-2 leading-relaxed">
+            Kuartil dihitung dengan metode <strong>R-7</strong>; simpangan baku (SD) dan varians memakai pembagi populasi <strong>N = 38</strong>. <strong>IQR</strong> (Q3 − Q1) mengukur rentang 50% provinsi di tengah sebaran, <strong>CV</strong> (koefisien variasi) mengukur seberapa lebar sebaran relatif terhadap rata-rata, dan nilai ekstrem ditandai menggunakan batas <strong>Tukey 1,5×IQR</strong>. Poin persentase (<strong>pp</strong>) menunjukkan selisih absolut antarangka persen, berbeda dari perubahan persen relatif.
+          </p>
+        </details>
       </Card>
 
       {/* Histogram + Box Plot */}

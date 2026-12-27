@@ -76,6 +76,15 @@ const INDICATOR_PALETTES: Readonly<Record<IndicatorId, readonly ClassBreak[]>> =
   ],
 };
 
+const LEGEND_DIRECTION_HINT: Readonly<Record<IndicatorId, string>> = {
+  kemiskinan:
+    "Arti warna: lebih terang = persentase kemiskinan lebih rendah (kondisi lebih baik); lebih gelap = beban kemiskinan lebih tinggi (kondisi lebih berat).",
+  rls:
+    "Arti warna: lebih terang = rata-rata lama sekolah lebih pendek; lebih gelap = rata-rata lama sekolah lebih panjang (kondisi lebih baik).",
+  uhh:
+    "Arti warna: lebih terang = umur harapan hidup lebih pendek; lebih gelap = umur harapan hidup lebih panjang (kondisi lebih baik).",
+};
+
 const INDICATOR_TABS = [
   { id: "kemiskinan", label: "Kemiskinan" },
   { id: "rls", label: "RLS" },
@@ -619,6 +628,9 @@ export function NationalIndonesiaMap({
             </span>
           )}
         </div>
+        <p data-testid="national-map-legend-direction" className="text-[11.5px] leading-relaxed text-li-secondary">
+          {LEGEND_DIRECTION_HINT[indicatorId]}
+        </p>
 
         {/* Live Statistical Summary Strip */}
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">

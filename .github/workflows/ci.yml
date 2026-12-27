@@ -1,0 +1,50 @@
+name: ARUNIKA CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    name: Typecheck, Lint, Tests, Data Validation & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies (reproducible lockfile)
+        run: npm ci
+
+      - name: Typecheck (web)
+        run: npm run typecheck
+
+      - name: Typecheck (Cloudflare Functions)
+        run: npm run typecheck:functions
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Unit & Integration Tests
+        run: npm run test:unit
+
+      - name: Validate National Dataset (NG1–NG8)
+        run: npm run data:validate:national
+
+      - name: Production Build & Cross-Page HTML Audit
+        run: npm run build

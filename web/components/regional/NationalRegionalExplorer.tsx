@@ -7,6 +7,10 @@ import { INDICATOR_DEFINITIONS } from "@/lib/data/constants";
 import { formatIndicatorNumeric, formatIndicatorValue } from "@/lib/data/formatters";
 import { calculateAverageRanks } from "@/lib/data/statistics";
 import { computeIndicatorDistributionStats } from "@/lib/data/national-insight-engine";
+import {
+  buildResolverClarificationMessage,
+  resolveRegionAndIndicator,
+} from "@/lib/ai/region-indicator-resolver";
 import { EChartsRenderer } from "@/components/charts/EChartsRenderer";
 import { ProvinceRegencyMap } from "@/components/regional/ProvinceRegencyMap";
 import { Badge, Card, Tabs } from "@/components/ui";
@@ -191,6 +195,48 @@ function answerScopedRegionalAi(
   const direction = def.preferredDirection;
   const ranked = direction === "lower" ? sortedAsc : [...sortedAsc].reverse();
 
+  // Shared Tahap 1 resolver guard: fail closed on unsupported indicators, ambiguous names, or unknown places
+  const sharedResolved = resolveRegionAndIndicator(question, {
+    defaultYear: year,
+    scopedProvinceBpsCode: chunk.provinceBpsCode,
+  });
+  if (
+    sharedResolved.status === "unsupported_indicator" ||
+    sharedResolved.status === "ambiguous" ||
+    sharedResolved.status === "not_found"
+  ) {
+    return buildResolverClarificationMessage(sharedResolved);
+  }
+  // Never answer with active province's summary when user explicitly asked about another province/regency
+  if (
+    sharedResolved.status === "resolved" ||
+    sharedResolved.status === "unknown_indicator" ||
+    sharedResolved.status === "missing_year" ||
+    sharedResolved.status === "unavailable_data"
+  ) {
+    const targetProvCode =
+      sharedResolved.region.kind === "province"
+        ? sharedResolved.region.bpsCode
+        : sharedResolved.region.parentProvinceBpsCode;
+    if (targetProvCode && targetProvCode !== chunk.provinceBpsCode) {
+      const parentInfo = sharedResolved.region.parentProvinceName
+        ? `, ${sharedResolved.region.parentProvinceName}`
+        : "";
+      return `Wilayah ${sharedResolved.region.officialName} (BPS ${sharedResolved.region.bpsCode}${parentInfo}) berada di luar provinsi yang sedang aktif (${chunk.provinceName}). Silakan pilih provinsi ${sharedResolved.region.parentProvinceName ?? sharedResolved.region.officialName} pada kotak pencarian di atas untuk melihat datanya.`;
+    }
+    if (sharedResolved.status === "unavailable_data") {
+      return buildResolverClarificationMessage(sharedResolved);
+    }
+  }
+  // Never dump default province summary for unrelated/incomprehensible prompts
+  const isProvinceScopedIntent =
+    /(ringkasan|terbaik|tertinggi|terendah|termiskin|banding|perbanding|selisih|tren|ranking|peringkat|benchmark|papua|pemekaran|dob|null|kosong|hilang|kenapa|mengapa|kemiskinan|rls|lama sekolah|pendidikan|uhh|harapan hidup|kesehatan|kabupaten|kota)/i.test(
+      q
+    );
+  if (sharedResolved.status === "needs_clarification" && !isProvinceScopedIntent) {
+    return `Pertanyaan belum dipahami untuk konteks Provinsi ${chunk.provinceName}. Contoh yang dapat ditanyakan: ringkasan ${def.shortLabel} ${year}, wilayah tertinggi/terendah, atau sebutkan nama kabupaten/kota di ${chunk.provinceName}.`;
+  }
+
   // Check if user asks about a specific regency in THIS province
   const mentionedReg = chunk.regencies.find((r) => {
     const bare = r.name.replace(/^(KAB\.|KOTA)\s+/i, "").trim().toLowerCase();
@@ -268,6 +314,8 @@ export function NationalRegionalExplorer({
 
   const [aiInput, setAiInput] = useState<string>("");
   const [aiAnswer, setAiAnswer] = useState<string | null>(null);
+  const [summaryRegCode, setSummaryRegCode] = useState<string>("");
+  const [summaryCopyStatus, setSummaryCopyStatus] = useState<string | null>(null);
 
   const comboRef = useRef<HTMLDivElement | null>(null);
 
@@ -538,6 +586,84 @@ export function NationalRegionalExplorer({
   const showPapuaCaveat = Boolean(activeChunk?.isPapuaRegion && selectedYear <= 2023);
   const unitShort = indicatorId === "kemiskinan" ? "pp" : "Thn";
 
+  // Active regency for Public Summary (follows explicit dropdown -> selected checkbox -> first regency)
+  const activeSummaryReg = useMemo(() => {
+    if (!activeChunk) return null;
+    if (summaryRegCode) {
+      const found = activeChunk.regencies.find((r) => r.bpsCode === summaryRegCode);
+      if (found) return found;
+    }
+    if (selectedRegencies.length > 0) {
+      const found = activeChunk.regencies.find((r) => r.bpsCode === selectedRegencies[0]);
+      if (found) return found;
+    }
+    return activeChunk.regencies[0] ?? null;
+  }, [activeChunk, summaryRegCode, selectedRegencies]);
+
+  const regencySummaryText = useMemo(() => {
+    if (!activeChunk || !activeSummaryReg) return "";
+    const yr = String(selectedYear);
+    const kindLabel = activeSummaryReg.type === "kota" ? "Kota" : "Kabupaten";
+    const lineageLabel = (lin: "d" | "p" | "g" | "u") => {
+      if (lin === "d") return "Pengukuran langsung BPS pada identitas wilayah saat ini";
+      if (lin === "p")
+        return `Sumber historis provinsi induk (kode BPS ${activeSummaryReg.historicalParentBpsCode}) — bukan pengukuran langsung wilayah DOB saat ini`;
+      if (lin === "g")
+        return `Hasil pengelompokan ulang BPS era pra-pemekaran (${activeSummaryReg.historicalParentBpsCode}) — tidak setara langsung dengan seri pasca-pemekaran`;
+      return "Data tidak tersedia (null, tidak diubah menjadi nol)";
+    };
+
+    const lines: string[] = [
+      `RINGKASAN WILAYAH — ${activeSummaryReg.name} (${kindLabel})`,
+      `Kode BPS: ${activeSummaryReg.bpsCode} | Provinsi Induk: ${activeChunk.provinceName} (BPS ${activeChunk.provinceBpsCode}) | Tahun: ${selectedYear}`,
+      "",
+      "TIGA INDIKATOR UTAMA (BPS RI):",
+    ];
+    for (const ind of ["kemiskinan", "rls", "uhh"] as const) {
+      const defItem = INDICATOR_DEFINITIONS[ind];
+      const val = activeChunk.values[activeSummaryReg.bpsCode]?.[ind]?.[yr] ?? null;
+      const lin = activeChunk.lineage[activeSummaryReg.bpsCode]?.[ind]?.[yr] ?? "u";
+      const src = activeChunk.sources[ind];
+      const valText = val !== null ? formatIndicatorValue(val, ind) : "Data tidak tersedia (null)";
+      lines.push(
+        `- ${defItem.shortLabel}: ${valText}`,
+        `  Status data/lineage: ${lineageLabel(lin)}`,
+        `  Sumber resmi: ${src.title} (${src.url})`
+      );
+    }
+    lines.push(
+      "",
+      "CATATAN KETERBATASAN & PENYANGKALAN:",
+      "- Angka bersifat deskriptif dan bukan penilaian menyeluruh terhadap kualitas wilayah maupun kinerja pemerintah.",
+      "- Rata-rata Lama Sekolah (RLS) mengukur rata-rata tahun sekolah penduduk usia 25+, bukan persentase kelulusan.",
+      "- Tidak semua wilayah memiliki seri historis yang sebanding lintas tahun (khususnya wilayah pemekaran Papua 2021–2023).",
+      "- Ringkasan ini disusun oleh ARUNIKA dari data resmi BPS RI, bukan dokumen resmi pemerintah."
+    );
+    return lines.join("\n");
+  }, [activeChunk, activeSummaryReg, selectedYear]);
+
+  const handleCopyRegencySummary = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setSummaryCopyStatus(label);
+      window.setTimeout(() => setSummaryCopyStatus(null), 2600);
+    } catch {
+      setSummaryCopyStatus("Gagal menyalin otomatis. Silakan salin teks dari kotak ringkasan di bawah.");
+    }
+  };
+
+  const handleDownloadRegencySummary = () => {
+    if (!activeSummaryReg || !regencySummaryText) return;
+    const slug = slugifyProv(activeSummaryReg.name);
+    triggerBlobDownload(
+      `arunika_ringkasan_${activeSummaryReg.bpsCode}_${slug}_${selectedYear}.txt`,
+      regencySummaryText + "\n",
+      "text/plain;charset=utf-8"
+    );
+    setSummaryCopyStatus("Ringkasan kabupaten/kota (.txt) berhasil diunduh.");
+    window.setTimeout(() => setSummaryCopyStatus(null), 2600);
+  };
+
   return (
     <div className="flex flex-col gap-5">
       {/* Control Bar: Searchable 38-Province Selector, Year Selector & Indicator Tabs */}
@@ -592,7 +718,7 @@ export function NationalRegionalExplorer({
                 <ul
                   id="province-listbox"
                   role="listbox"
-                  className="absolute left-0 right-0 z-[500] mt-1 max-h-72 overflow-y-auto rounded-lg border border-li-border bg-white py-1 shadow-li-2"
+                  className="absolute left-0 right-0 z-500 mt-1 max-h-72 overflow-y-auto rounded-lg border border-li-border bg-white py-1 shadow-li-2"
                 >
                   {filteredProvinces.length === 0 ? (
                     <li className="px-3 py-2 text-xs text-li-secondary">
@@ -1115,7 +1241,7 @@ export function NationalRegionalExplorer({
             </p>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-li-border bg-white shadow-li-1">
-            <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+            <table className="w-full min-w-160 border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-li-border bg-[#F8FAFC] text-[11px] font-bold uppercase tracking-wider text-li-navy">
                   <th className="px-4 py-3">Kode BPS</th>
@@ -1153,6 +1279,98 @@ export function NationalRegionalExplorer({
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {/* B2. Ringkasan Wilayah Kabupaten/Kota (Siap Dibagikan / Diskusi Publik) */}
+      {activeChunk && activeSummaryReg && (
+        <section
+          id="ringkasan-kabkota"
+          data-testid="regency-public-summary"
+          className="space-y-3 pt-2"
+        >
+          <Card className="border-li-info-border bg-white p-5 shadow-li-1">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-li-blue-text">
+                  Ringkasan Wilayah · Bahan Diskusi Publik
+                </p>
+                <h3 className="mt-1 font-heading text-lg font-extrabold text-li-navy">
+                  {activeSummaryReg.name} — {activeChunk.provinceName} ({selectedYear})
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-li-secondary">
+                  Ringkasan fakta deskriptif bersumber langsung dari BPS RI (lengkap dengan status lineage historis dan penafian non-pemerintah).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-end gap-2">
+                <div>
+                  <label
+                    htmlFor="summary-regency-select"
+                    className="mb-1 block text-[11px] font-semibold text-li-secondary"
+                  >
+                    Pilih Kab/Kota
+                  </label>
+                  <select
+                    id="summary-regency-select"
+                    value={activeSummaryReg.bpsCode}
+                    onChange={(e) => setSummaryRegCode(e.target.value)}
+                    className="min-h-10 rounded-xl border border-li-border bg-[#FAFBFD] px-3 text-xs font-semibold text-li-navy focus:border-[#12345A] focus:outline-none"
+                  >
+                    {activeChunk.regencies.map((r) => (
+                      <option key={r.bpsCode} value={r.bpsCode}>
+                        {r.name} (BPS {r.bpsCode})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <button
+                  type="button"
+                  data-testid="copy-regency-summary"
+                  onClick={() =>
+                    handleCopyRegencySummary(
+                      regencySummaryText,
+                      "Ringkasan kabupaten/kota berhasil disalin."
+                    )
+                  }
+                  className="min-h-10 cursor-pointer rounded-xl bg-li-navy px-3.5 text-xs font-semibold text-white hover:bg-li-navy-hover"
+                >
+                  Salin Ringkasan
+                </button>
+                <button
+                  type="button"
+                  data-testid="download-regency-summary"
+                  onClick={handleDownloadRegencySummary}
+                  className="min-h-10 cursor-pointer rounded-xl border border-li-border-strong bg-white px-3.5 text-xs font-semibold text-li-navy hover:bg-li-soft-blue"
+                >
+                  Unduh (.txt)
+                </button>
+                <button
+                  type="button"
+                  data-testid="copy-regency-url"
+                  onClick={() =>
+                    handleCopyRegencySummary(
+                      typeof window !== "undefined" ? window.location.href : "",
+                      "Tautan halaman wilayah berhasil disalin."
+                    )
+                  }
+                  className="min-h-10 cursor-pointer rounded-xl border border-li-border bg-li-canvas px-3.5 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
+                >
+                  Salin Tautan
+                </button>
+              </div>
+            </div>
+            {summaryCopyStatus && (
+              <p role="status" className="mt-2.5 text-xs font-semibold text-[#0F766E]">
+                {summaryCopyStatus}
+              </p>
+            )}
+            <pre
+              data-testid="regency-summary-preview"
+              className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-xl border border-li-border bg-li-canvas p-3.5 font-mono text-[11px] leading-relaxed text-li-text"
+            >
+              {regencySummaryText}
+            </pre>
+          </Card>
         </section>
       )}
 

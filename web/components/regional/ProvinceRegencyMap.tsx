@@ -405,6 +405,13 @@ export function ProvinceRegencyMap({
           </div>
           <span>Sumber batas: BPS Wilkerstat 2025 Periode 1</span>
         </div>
+        <p data-testid="regional-map-legend-direction" className="text-[10.5px] text-li-secondary">
+          {indicatorId === "kemiskinan"
+            ? "Arti warna: lebih terang = persentase kemiskinan lebih rendah (lebih baik); lebih gelap = lebih tinggi (beban lebih berat)."
+            : indicatorId === "rls"
+              ? "Arti warna: lebih terang = rata-rata lama sekolah lebih pendek; lebih gelap = lebih panjang (lebih baik)."
+              : "Arti warna: lebih terang = umur harapan hidup lebih pendek; lebih gelap = lebih panjang (lebih baik)."}
+        </p>
         {chunk.isPapuaDob && selectedYear <= 2023 && (
           <p className="text-[10.5px] text-[#92400E]">
             Catatan {selectedYear}: benchmark provinsi <strong>{chunk.provinceName}</strong> bernilai <strong>null</strong>. Poligon berwarna abu-abu (#CBD5E1) karena berisi data historis non-langsung (provinsi induk / dikelompokkan ulang BPS) — bukan pengukuran langsung provinsi DOB.

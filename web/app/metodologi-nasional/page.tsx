@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container, Section } from "@/components/layout";
 import { NationalHeroBanner } from "@/components/national/NationalHeroBanner";
 import { Alert, Badge, Card, ScrollReveal, StaggerGroup, StaggerItem } from "@/components/ui";
@@ -266,16 +265,6 @@ export default function MetodologiNasionalPage() {
                 <code className="rounded bg-white/70 px-1 py-0.5 font-mono text-[11px]">arunika-bright-archipelago.jpg</code>,{" "}
                 <code className="rounded bg-white/70 px-1 py-0.5 font-mono text-[11px]">arunika-bright-civic.jpg</code>, dan{" "}
                 <code className="rounded bg-white/70 px-1 py-0.5 font-mono text-[11px]">arunika-hero-indonesia.jpg</code> (beserta derivatif WebP aktifnya).
-              </li>
-              <li>
-                Untuk metodologi dan unduhan dataset historis Lampung, rujuk{" "}
-                <Link
-                  href="/metodologi/"
-                  prefetch={false}
-                  className="font-semibold underline underline-offset-2"
-                >
-                  halaman Metodologi Studi Regional Lampung →
-                </Link>
               </li>
             </ul>
           </Alert>
