@@ -122,19 +122,29 @@ export function LampungAiAssistantLoader() {
       const controller = new AbortController();
       activeAbortRef.current = controller;
 
-      // Build sanitized history from prior completed turns (never includes errors)
+      // Build sanitized history from prior completed turns (never includes errors or junk lines)
       const priorHistory: AiClientHistoryTurn[] = messagesRef.current
         .filter((m) => !m.error)
         .map((m) => ({
           role: m.role,
-          content: m.response ? m.response.summary : m.content,
+          content: m.response ? m.response.summary : (m.effectiveQuery ?? m.content),
         }));
+
+      // Isolate the bottom-most valid question so irrelevant lines or equations
+      // (e.g., `x=87>9`) placed above never hijack intent or pollute history.
+      const {
+        resolveLatestValidQuestion,
+        buildUnrecognizedMultilineClarification,
+      } = await import("@/lib/ai/latest-question-resolver");
+      const questionResolution = resolveLatestValidQuestion(trimmed);
+      const effectiveQuery = questionResolution.effectiveQuery;
 
       if (appendUserBubble) {
         const userMessage: AiChatMessage = {
           id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           role: "user",
           content: trimmed,
+          effectiveQuery,
         };
         setMessages((prev) => [...prev, userMessage]);
       } else {
@@ -147,6 +157,27 @@ export function LampungAiAssistantLoader() {
         });
       }
 
+      if (questionResolution.isMultiline && !questionResolution.hasValidQuestion) {
+        if (activeAbortRef.current !== controller) {
+          return;
+        }
+        activeAbortRef.current = null;
+        setIsSending(false);
+        setServiceStatus("deterministic_mode");
+        const clarification = buildUnrecognizedMultilineClarification();
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            role: "assistant",
+            content: clarification.summary,
+            response: clarification,
+            providerHeader: "deterministic",
+          },
+        ]);
+        return;
+      }
+
       setIsSending(true);
 
       // Route verified individual non-Lampung regency/city queries directly
@@ -156,7 +187,7 @@ export function LampungAiAssistantLoader() {
           "@/lib/ai/national-regency-retrieval"
         );
         const regencyHit = await tryAnswerNationalRegencyQueryAsync(
-          trimmed,
+          effectiveQuery,
           priorHistory
         );
         if (regencyHit) {
@@ -188,7 +219,7 @@ export function LampungAiAssistantLoader() {
         const { tryHandleNationalQuery } = await import(
           "@/lib/ai/national-query-engine"
         );
-        const nationalHit = tryHandleNationalQuery(trimmed, priorHistory);
+        const nationalHit = tryHandleNationalQuery(effectiveQuery, priorHistory);
         if (nationalHit) {
           if (activeAbortRef.current !== controller) {
             return;
@@ -214,7 +245,7 @@ export function LampungAiAssistantLoader() {
 
       const result = await sendAiQuery(
         {
-          message: trimmed,
+          message: effectiveQuery,
           history: priorHistory,
           pageContext: pageContextView.contextHint,
         },
@@ -254,7 +285,7 @@ export function LampungAiAssistantLoader() {
             code: result.code,
             message: result.message,
             retryable: result.retryable,
-            retryPrompt: trimmed,
+            retryPrompt: effectiveQuery,
           },
         };
         setMessages((prev) => [...prev, errorMessage]);
@@ -266,7 +297,7 @@ export function LampungAiAssistantLoader() {
             "@/lib/ai-client/deterministic-fallback"
           );
           const fallbackResponse = runClientDeterministicFallback(
-            trimmed,
+            effectiveQuery,
             pageContextView.contextHint,
             priorHistory
           );
@@ -291,7 +322,7 @@ export function LampungAiAssistantLoader() {
               message:
                 "Maaf, asisten data sedang memproses ulang permintaan Anda. Silakan coba kembali.",
               retryable: true,
-              retryPrompt: trimmed,
+              retryPrompt: effectiveQuery,
             },
           };
           setMessages((prev) => [...prev, safeErrorMessage]);

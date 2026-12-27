@@ -3455,8 +3455,13 @@ export function tryHandleNationalQuery(
   const thresholdMatch = q.match(
     /(di\s+bawah|kurang\s+dari|<=|>=|<|>|di\s+atas|lebih\s+dari)\s*(\d+(?:[.,]\d+)?)\s*(%|persen|tahun)?/i
   );
+  const isInlineEquationNoise =
+    thresholdMatch !== null &&
+    (thresholdMatch[1] === "<" || thresholdMatch[1] === ">" || thresholdMatch[1] === "<=" || thresholdMatch[1] === ">=") &&
+    /\b[a-z]\s*=\s*\d+(?:[.,]\d+)?\s*(?:<=|>=|<|>)\s*\d+/i.test(q);
   if (
     thresholdMatch &&
+    !isInlineEquationNoise &&
     (effectiveIndicators.length > 0 || /kemiskinan|miskin|rls|uhh/i.test(q)) &&
     (mentionsIndonesia || includesWord(q, "provinsi") || !isLampungRegencyQuery(q))
   ) {

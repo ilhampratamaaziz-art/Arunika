@@ -30,7 +30,10 @@ export type AiServiceStatus =
 export interface AiChatMessage {
   readonly id: string;
   readonly role: "user" | "assistant";
+  /** Original text displayed to the user in the chat bubble. */
   readonly content: string;
+  /** Isolated valid query sent to AI engines & conversation history (never replaces `content`). */
+  readonly effectiveQuery?: string;
   readonly response?: AiVerifiedResponse;
   readonly providerHeader?: AiServiceProviderHeader;
   readonly error?: {

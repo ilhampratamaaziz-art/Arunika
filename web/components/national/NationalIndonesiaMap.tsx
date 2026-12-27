@@ -126,10 +126,13 @@ export function NationalIndonesiaMap({
   const layerRef = useRef<import("leaflet").GeoJSON | null>(null);
   const userInteractedRef = useRef(false);
   const dataBoundsRef = useRef<import("leaflet").LatLngBounds | null>(null);
+  const selectedProvCodeRef = useRef<string | null>(null);
+  const isMobileViewportRef = useRef(false);
   const [indicatorId, setIndicatorId] = useState<IndicatorId>(defaultIndicator);
   const [selectedYear, setSelectedYear] = useState<NationalMapYear>(2025);
   const [geoData, setGeoData] = useState<GeoJsonObject | null>(null);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
+  const [selectedProvCode, setSelectedProvCode] = useState<string | null>(null);
   const [hovered, setHovered] = useState<{
     readonly code: string;
     readonly name: string;
@@ -140,6 +143,30 @@ export function NationalIndonesiaMap({
     readonly rank: number | null;
     readonly deltaFromOfficial: number | null;
   } | null>(null);
+
+  // Sync mobile viewport media query (< 640px, below Tailwind `sm`) and guard doubleClickZoom
+  useEffect(() => {
+    if (compact || typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => {
+      isMobileViewportRef.current = mq.matches;
+      const map = mapRef.current;
+      if (map) {
+        if (mq.matches) {
+          map.doubleClickZoom.disable();
+        } else {
+          map.doubleClickZoom.enable();
+        }
+      }
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, [compact]);
+
+  useEffect(() => {
+    selectedProvCodeRef.current = selectedProvCode;
+  }, [selectedProvCode]);
 
   const coverage = useMemo(
     () => getNationalYearCoverageInfo(selectedYear),
@@ -159,6 +186,50 @@ export function NationalIndonesiaMap({
     }
     return map;
   }, [activeRows]);
+
+  const geoPropsLookup = useMemo(() => {
+    const map = new Map<string, GeoFeatureProps>();
+    if (!geoData || geoData.type !== "FeatureCollection") return map;
+    const fc = geoData as unknown as {
+      readonly features?: readonly { readonly properties?: GeoFeatureProps }[];
+    };
+    for (const f of fc.features ?? []) {
+      if (f.properties?.bps_code) {
+        map.set(f.properties.bps_code, f.properties);
+      }
+    }
+    return map;
+  }, [geoData]);
+
+  const selectedProvinceDetail = useMemo(() => {
+    if (!selectedProvCode || !coverage.isAvailable) return null;
+    const props = geoPropsLookup.get(selectedProvCode);
+    const rankEntry = rankLookup.get(selectedProvCode);
+    if (!props && !rankEntry) return null;
+    const code = props?.bps_code ?? rankEntry!.provinceBpsCode;
+    const name = props?.province_name ?? rankEntry!.provinceName;
+    const island = props?.island_group ?? rankEntry!.islandGroup;
+    const kemendagri = props?.kemendagri_code ?? "";
+    const value = rankEntry?.value ?? null;
+    const raw = rankEntry?.rawValuePrecision ?? null;
+    const rank = rankEntry?.rank ?? null;
+    const deltaFromOfficial = rankEntry?.deltaFromOfficialIndonesia ?? null;
+    const isPreExpansionDob =
+      value === null &&
+      coverage.isPreExpansionPapua &&
+      PAPUA_DOB_BPS_CODES.has(code);
+    return {
+      code,
+      name,
+      island,
+      kemendagri,
+      value,
+      raw,
+      rank,
+      deltaFromOfficial,
+      isPreExpansionDob,
+    };
+  }, [selectedProvCode, coverage.isAvailable, coverage.isPreExpansionPapua, geoPropsLookup, rankLookup]);
 
   const def = INDICATOR_DEFINITIONS[indicatorId];
   const benchmark = useMemo(() => {
@@ -217,6 +288,7 @@ export function NationalIndonesiaMap({
         const map = L.map(mapHostRef.current, {
           zoomControl: true,
           scrollWheelZoom: false,
+          doubleClickZoom: compact ? true : !isMobileViewportRef.current,
           attributionControl: false,
           // Fractional zoom enables tight framing across desktop (~4.9), tablet (~4.1), and mobile (~3.1)
           zoomSnap: 0.1,
@@ -256,10 +328,11 @@ export function NationalIndonesiaMap({
           const props = feature?.properties as GeoFeatureProps | undefined;
           const rankEntry = props ? rankLookup.get(props.bps_code) : undefined;
           const val = rankEntry?.value ?? null;
+          const isSelected = !compact && props?.bps_code === selectedProvCodeRef.current;
           return {
             fillColor: getColorForValue(indicatorId, val),
-            weight: 1.15,
-            color: "#FFFFFF",
+            weight: isSelected ? 2.8 : 1.15,
+            color: isSelected ? "#0A2240" : "#FFFFFF",
             fillOpacity: val === null ? 0.8 : 0.95,
           };
         },
@@ -317,10 +390,42 @@ export function NationalIndonesiaMap({
               });
             },
             mouseout: (e) => {
-              geoLayer.resetStyle(e.target as import("leaflet").Path);
+              const pathLayer = e.target as import("leaflet").Path;
+              geoLayer.resetStyle(pathLayer);
+              if (!compact && props.bps_code === selectedProvCodeRef.current) {
+                pathLayer.setStyle({ weight: 2.8, color: "#0A2240" });
+              }
               setHovered(null);
             },
             click: () => {
+              if (!compact && isMobileViewportRef.current) {
+                if (selectedProvCodeRef.current === props.bps_code) {
+                  router.push(`/provinsi/${props.bps_code}/`);
+                  return;
+                }
+                selectedProvCodeRef.current = props.bps_code;
+                setSelectedProvCode(props.bps_code);
+                geoLayer.eachLayer((sub) => {
+                  const fl = sub as import("leaflet").GeoJSON & {
+                    feature?: { properties?: GeoFeatureProps };
+                  };
+                  if (typeof (sub as import("leaflet").Path).setStyle === "function") {
+                    const subCode = fl.feature?.properties?.bps_code;
+                    if (subCode === props.bps_code) {
+                      (sub as import("leaflet").Path).setStyle({
+                        weight: 2.8,
+                        color: "#0A2240",
+                      });
+                      if (typeof (sub as import("leaflet").Path).bringToFront === "function") {
+                        (sub as import("leaflet").Path).bringToFront();
+                      }
+                    } else {
+                      geoLayer.resetStyle(sub as import("leaflet").Path);
+                    }
+                  }
+                });
+                return;
+              }
               router.push(`/provinsi/${props.bps_code}/`);
             },
           });
@@ -368,7 +473,7 @@ export function NationalIndonesiaMap({
       disposed = true;
       ro?.disconnect();
     };
-  }, [loadState, geoData, indicatorId, rankLookup, router, coverage.isAvailable, coverage.isPreExpansionPapua, denom, selectedYear]);
+  }, [loadState, geoData, indicatorId, rankLookup, router, coverage.isAvailable, coverage.isPreExpansionPapua, denom, selectedYear, compact]);
 
   // Clean up Leaflet instance on unmount
   useEffect(() => {
@@ -498,7 +603,7 @@ export function NationalIndonesiaMap({
           <div
             role="status"
             data-testid="map-year-unavailable"
-            className="flex min-h-[340px] flex-col items-center justify-center gap-3 px-6 py-10 text-center sm:min-h-[420px]"
+            className="flex min-h-85 flex-col items-center justify-center gap-3 px-6 py-10 text-center sm:min-h-105"
           >
             <span className="inline-flex rounded-full border border-[#F59E0B]/40 bg-[#FEF3C7] px-3 py-1 text-xs font-bold text-[#92400E]">
               Cakupan: 0/{coverage.expectedProvinceCount} Provinsi · {selectedYear}
@@ -529,12 +634,12 @@ export function NationalIndonesiaMap({
         ) : (
           <>
             {loadState === "loading" && (
-              <div className="flex h-[380px] items-center justify-center text-sm font-medium text-li-secondary sm:h-[460px]">
+              <div className="flex h-95 items-center justify-center text-sm font-medium text-li-secondary sm:h-115">
                 Memuat peta 38 provinsi Indonesia…
               </div>
             )}
             {loadState === "error" && (
-              <div className="flex h-[300px] flex-col items-center justify-center gap-2 p-6 text-center">
+              <div className="flex h-75 flex-col items-center justify-center gap-2 p-6 text-center">
                 <p className="font-heading text-sm font-bold text-li-navy">
                   Peta interaktif belum dapat dimuat
                 </p>
@@ -551,8 +656,8 @@ export function NationalIndonesiaMap({
           aria-label={`Peta koroplet 38 provinsi Indonesia untuk ${def.officialName} tahun ${selectedYear}`}
           className={
             compact
-              ? "li-leaflet-map h-[220px] w-full sm:h-[340px] lg:h-[410px]"
-              : "li-leaflet-map h-[240px] w-full sm:h-[380px] lg:h-[490px]"
+              ? "li-leaflet-map h-55 w-full sm:h-85 lg:h-102.5"
+              : "li-leaflet-map h-60 w-full sm:h-95 lg:h-122.5"
           }
           style={{
             display: coverage.isAvailable && loadState === "ready" ? "block" : "none",
@@ -561,7 +666,7 @@ export function NationalIndonesiaMap({
 
         {/* Floating Province Inspector Pill (Desktop) */}
         {coverage.isAvailable && hovered && (
-          <div className="pointer-events-none absolute top-3 left-3 z-[400] hidden rounded-xl border border-li-border bg-white/95 px-3.5 py-2.5 shadow-li-2 backdrop-blur-sm sm:block">
+          <div className="pointer-events-none absolute top-3 left-3 z-400 hidden rounded-xl border border-li-border bg-white/95 px-3.5 py-2.5 shadow-li-2 backdrop-blur-sm sm:block">
             <p className="font-heading text-sm font-extrabold text-li-navy">
               {hovered.name}
             </p>
@@ -592,6 +697,101 @@ export function NationalIndonesiaMap({
           </div>
         )}
       </div>
+
+      {/* 3b. Mobile Two-Tap Province Detail Panel (only on /eksplorasi-nasional/, < sm) */}
+      {!compact && coverage.isAvailable && (
+        <div
+          aria-live="polite"
+          data-testid="mobile-map-province-panel"
+          className="border-t border-li-divider bg-[#FAFBFD] px-4 py-3 sm:hidden"
+        >
+          {selectedProvinceDetail ? (
+            <div className="space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono text-[11px] font-semibold text-li-muted">
+                      BPS {selectedProvinceDetail.code}
+                    </span>
+                    <Badge variant="neutral">{selectedProvinceDetail.island}</Badge>
+                  </div>
+                  <p
+                    data-testid="mobile-map-selected-name"
+                    className="mt-1 font-heading text-base font-extrabold text-li-navy"
+                  >
+                    {selectedProvinceDetail.name}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    selectedProvCodeRef.current = null;
+                    setSelectedProvCode(null);
+                  }}
+                  aria-label={`Tutup pilihan ${selectedProvinceDetail.name}`}
+                  className="inline-flex min-h-8 shrink-0 cursor-pointer items-center rounded-lg border border-li-border bg-white px-2.5 text-[11px] font-semibold text-li-secondary hover:text-li-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue"
+                >
+                  Tutup
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-li-border bg-white px-3 py-2">
+                <div>
+                  <p className="text-[11px] font-medium text-li-secondary">
+                    {def.shortLabel} · {selectedYear}
+                  </p>
+                  <p className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-li-navy">
+                    {selectedProvinceDetail.value !== null ? (
+                      formatIndicatorValue(
+                        selectedProvinceDetail.value,
+                        indicatorId,
+                        selectedProvinceDetail.raw
+                      )
+                    ) : (
+                      <span className="font-sans text-xs font-semibold text-li-secondary">
+                        {selectedProvinceDetail.isPreExpansionDob
+                          ? "Belum tersedia (pra-pemekaran BPS)"
+                          : "Data tidak tersedia"}
+                      </span>
+                    )}
+                  </p>
+                </div>
+                {selectedProvinceDetail.value !== null && (
+                  <div className="text-right">
+                    <p className="text-xs font-bold text-[#1976D2]">
+                      Peringkat #{selectedProvinceDetail.rank ?? "—"}/{denom}
+                    </p>
+                    <p className="text-[11px] text-li-secondary">
+                      Δ BPS RI: {fmtSignedDelta(selectedProvinceDetail.deltaFromOfficial, indicatorId)}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Link
+                  href={`/provinsi/${selectedProvinceDetail.code}/`}
+                  prefetch={false}
+                  data-testid="mobile-map-profile-cta"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-li-navy px-4 text-xs font-bold text-white hover:bg-li-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue"
+                >
+                  Lihat Profil {selectedProvinceDetail.name} →
+                </Link>
+                <p className="text-center text-[11px] text-li-secondary">
+                  Ketuk kembali wilayah yang sama pada peta untuk langsung membuka profilnya.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <p
+              data-testid="mobile-map-hint"
+              className="text-xs leading-relaxed text-li-secondary"
+            >
+              Ketuk salah satu provinsi pada peta untuk melihat nama dan ringkasan datanya.
+            </p>
+          )}
+        </div>
+      )}
 
       {/* 4. Legend, Live Statistical Summary & Interpretation */}
       <div className="flex flex-col gap-4 border-t border-li-divider bg-white px-4 py-4 sm:px-6">

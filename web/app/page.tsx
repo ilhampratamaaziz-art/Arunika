@@ -147,7 +147,7 @@ export default function HomePage() {
          ================================================================ */}
       <section
         aria-labelledby="arunika-hero-title"
-        className="relative flex min-h-[580px] flex-col justify-between overflow-hidden bg-[#0A2240] pt-24 text-white sm:min-h-[640px] lg:min-h-[680px]"
+        className="relative flex min-h-145 flex-col justify-between overflow-hidden bg-[#0A2240] pt-24 text-white sm:min-h-160 lg:min-h-170"
       >
         <div
           aria-hidden="true"
@@ -188,10 +188,13 @@ export default function HomePage() {
             </h1>
 
             <p className="li-hero-desc mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-[#E2EDF8] sm:text-[1.0625rem]">
-              ARUNIKA membantu masyarakat memahami kondisi pembangunan daerah melalui{" "}
-              <strong className="font-semibold text-white">data resmi BPS</strong>{" "}
-              ({payload.summary.province_count} provinsi dan 514 kabupaten/kota),
-              perbandingan antarwilayah, dan penjelasan yang mudah dipahami.
+              Data pembangunan Indonesia tersebar di berbagai tabel dan publikasi,
+              sehingga sulit ditelusuri dan dibandingkan. ARUNIKA membantu masyarakat
+              mengeksplorasi sumber data, membandingkan kondisi antarwilayah, dan
+              memahami indikator kemiskinan, pendidikan, serta kesehatan berdasarkan{" "}
+              <strong className="font-semibold text-white">statistik BPS</strong>{" "}
+              ({payload.summary.province_count} provinsi dan 514 kabupaten/kota)
+              dengan metodologi yang transparan.
             </p>
 
             <div className="li-hero-actions mt-7 flex flex-wrap items-center gap-3">
@@ -581,7 +584,7 @@ export default function HomePage() {
                     </Link>
                   </p>
                 </div>
-                <div className="relative min-h-[220px] bg-li-surface-muted lg:col-span-5">
+                <div className="relative min-h-55 bg-li-surface-muted lg:col-span-5">
                   <Image
                     src="/images/arunika-bright-archipelago.webp"
                     alt="Ilustrasi kepulauan Indonesia untuk eksplorasi pembangunan nasional 38 provinsi"
@@ -605,7 +608,7 @@ export default function HomePage() {
           <ScrollReveal variant="fade" className="flex flex-col gap-3 text-xs leading-relaxed text-li-secondary sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-3xl">
               <strong className="font-semibold text-li-navy">Transparansi Data:</strong>{" "}
-              ARUNIKA merupakan platform literasi informasi publik independen (bukan situs resmi BPS atau pemerintah). Data nasional bersumber langsung dari tabel resmi Badan Pusat Statistik (BPS) RI periode 2021–2025 (34 provinsi pada 2021–2023 dan 38 provinsi pada 2024–2025; snapshot 2025 berisi 114 observasi) tanpa interpolasi maupun pengisian angka nol.
+              ARUNIKA merupakan platform literasi informasi publik independen (bukan situs resmi BPS atau pemerintah). Data nasional bersumber langsung dari tabel resmi Badan Pusat Statistik (BPS) RI periode 2021–2025 (34 provinsi pada 2021–2023 dan 38 provinsi pada 2024–2025; snapshot 2025 berisi 114 observasi) tanpa interpolasi maupun pengisian angka nol. Angka referensi nasional BPS berbeda dari rata-rata sederhana antarprovinsi karena dihitung pada populasi nasional, bukan rerata aritmetika provinsi.
             </p>
             <Link
               href="/metodologi-nasional/"
