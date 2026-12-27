@@ -57,6 +57,26 @@ import {
   getPovertyChangeCheck2021To2025,
   type NationalMapYear,
 } from "@/lib/data/national-map-helpers";
+import {
+  buildResolverClarificationMessage,
+  resolveRegionAndIndicator,
+} from "@/lib/ai/region-indicator-resolver";
+import regency2025SnapshotRaw from "@/lib/data/generated/regency-2025-snapshot.generated.json";
+
+interface RegencySnapshot2025Item {
+  readonly bpsCode: string;
+  readonly name: string;
+  readonly type: "kabupaten" | "kota";
+  readonly provinceBpsCode: string;
+  readonly provinceName: string;
+  readonly kemiskinan: number | null;
+  readonly rls: number | null;
+  readonly uhh: number | null;
+}
+
+const REGENCY_2025_ITEMS = (
+  regency2025SnapshotRaw as { readonly items: readonly RegencySnapshot2025Item[] }
+).items;
 
 const LAMPUNG_REGENCY_PATTERNS = [
   "lampung barat",
@@ -553,14 +573,15 @@ function buildLargestProvinceChangeResponse(
   indId: IndicatorId,
   startYear: NationalMapYear,
   endYear: NationalMapYear,
-  explicitAssumption?: string
+  explicitAssumption?: string,
+  direction: "increase" | "decrease" | "not_decrease" | "improve" = "improve"
 ): AiVerifiedResponse {
   const def = INDICATOR_DEFINITIONS[indId];
   const unitDelta = indId === "kemiskinan" ? "pp" : "Tahun";
   const excludedCodes = new Set(["91", "92", "94", "95", "96", "97"]); // 2 mother + 4 DOB Papua (boundary shift)
   const provinces = getNationalProvinces2025();
 
-  const changes: {
+  const allChanges: {
     readonly code: string;
     readonly name: string;
     readonly island: string;
@@ -576,7 +597,7 @@ function buildLargestProvinceChangeResponse(
     const vStart = s.find((x) => x.year === startYear)?.value ?? null;
     const vEnd = s.find((x) => x.year === endYear)?.value ?? null;
     if (vStart === null || vEnd === null) continue;
-    changes.push({
+    allChanges.push({
       code: p.bps_code,
       name: p.name,
       island: p.island_group,
@@ -587,24 +608,84 @@ function buildLargestProvinceChangeResponse(
     });
   }
 
-  // Sort by largest improvement (higher RLS/UHH or lower poverty)
-  changes.sort((a, b) =>
-    indId === "kemiskinan" ? a.absDelta - b.absDelta : b.absDelta - a.absDelta
-  );
-  const top5 = changes.slice(0, 5);
-  const winner = top5[0];
+  // Filter strictly according to requested direction (never substitute opposite direction)
+  const filtered =
+    direction === "increase"
+      ? allChanges.filter((c) => c.absDelta > 0)
+      : direction === "decrease"
+        ? allChanges.filter((c) => c.absDelta < 0)
+        : direction === "not_decrease"
+          ? allChanges.filter((c) => c.absDelta >= 0)
+          : allChanges;
 
-  const evidence: EvidenceItem[] = winner
-    ? [makeEvidence(winner.code, winner.name, indId)].filter((ev): ev is EvidenceItem => ev !== null)
-    : [];
+  if (filtered.length === 0) {
+    const dirDesc =
+      direction === "increase"
+        ? "kenaikan (delta > 0)"
+        : direction === "decrease"
+          ? "penurunan (delta < 0)"
+          : "tidak turun (delta ≥ 0)";
+    return {
+      status: "ok",
+      capability: "insight_generator",
+      mode: "deterministic_primary",
+      summary: `${explicitAssumption ? `${explicitAssumption} ` : ""}Tidak ditemukan provinsi (0 dari ${allChanges.length} provinsi yang sebanding secara batas wilayah, ${startYear}–${endYear}) yang mengalami ${dirDesc} pada indikator ${def.shortLabel}. 6 provinsi wilayah Papua dikecualikan karena perubahan batas pemekaran 2022.`,
+      keyFindings: [
+        {
+          title: `Hasil Filter Arah Perubahan (${startYear}–${endYear})`,
+          detail: `Seluruh ${allChanges.length} provinsi sebanding dievaluasi langsung dari selisih ${endYear} − ${startYear}. Tidak ada wilayah yang memenuhi kriteria ${dirDesc}, dan ARUNIKA tidak mengambil wilayah dari arah berlawanan.`,
+          classification: "descriptive_fact",
+        },
+      ],
+      evidence: [],
+      provenance: buildNationalProvenance([
+        `Evaluasi arah perubahan ${endYear} − ${startYear} pada ${allChanges.length} provinsi sebanding.`,
+      ]),
+      followUpSuggestions: [
+        `Bagaimana tren ${def.shortLabel} Indonesia dari 2021 sampai 2025?`,
+        "Mengapa jumlah provinsi pada 2023 berbeda dengan 2024?",
+      ],
+    };
+  }
+
+  const effectiveOrder =
+    direction === "increase" || direction === "not_decrease"
+      ? "desc"
+      : direction === "decrease"
+        ? "asc"
+        : indId === "kemiskinan"
+          ? "asc"
+          : "desc";
+
+  filtered.sort((a, b) =>
+    effectiveOrder === "asc" ? a.absDelta - b.absDelta : b.absDelta - a.absDelta
+  );
+
+  const top5 = filtered.slice(0, 5);
+  const winner = top5[0]!;
+  const isNegative = winner.absDelta < 0;
+  const changeWord =
+    winner.absDelta > 0
+      ? "peningkatan absolut"
+      : winner.absDelta < 0
+        ? "penurunan absolut"
+        : "perubahan nol";
+  const povertyImproveNote =
+    indId === "kemiskinan" && isNegative
+      ? " (penurunan persentase kemiskinan menunjukkan kondisi membaik)"
+      : "";
+  const captionWord =
+    effectiveOrder === "asc" ? "Penurunan" : "Peningkatan";
+
+  const evidence: EvidenceItem[] = [makeEvidence(winner.code, winner.name, indId)].filter(
+    (ev): ev is EvidenceItem => ev !== null
+  );
 
   return {
     status: "ok",
     capability: "insight_generator",
     mode: "deterministic_primary",
-    summary: winner
-      ? `${explicitAssumption ? `${explicitAssumption} ` : ""}Di antara ${changes.length} provinsi yang sebanding secara batas wilayah (${startYear}–${endYear}), peningkatan absolut ${def.shortLabel} terbesar tercatat di ${winner.name}: ${formatIndicatorValue(winner.vStart, indId)} (${startYear}) menjadi ${formatIndicatorValue(winner.vEnd, indId)} (${endYear}), atau ${winner.absDelta > 0 ? "+" : winner.absDelta < 0 ? "\u2212" : ""}${formatIndicatorNumeric(Math.abs(winner.absDelta), indId)} ${unitDelta} (${winner.relPct > 0 ? "+" : winner.relPct < 0 ? "\u2212" : ""}${Math.abs(winner.relPct).toFixed(2).replace(".", ",")}%).`
-      : `Tidak ada data yang cukup untuk menghitung perubahan ${def.shortLabel} ${startYear}–${endYear}.`,
+    summary: `${explicitAssumption ? `${explicitAssumption} ` : ""}Di antara ${allChanges.length} provinsi yang sebanding secara batas wilayah (${startYear}–${endYear}), ${changeWord} ${def.shortLabel} terbesar tercatat di ${winner.name}: ${formatIndicatorValue(winner.vStart, indId)} (${startYear}) menjadi ${formatIndicatorValue(winner.vEnd, indId)} (${endYear}), atau ${winner.absDelta > 0 ? "+" : winner.absDelta < 0 ? "\u2212" : ""}${formatIndicatorNumeric(Math.abs(winner.absDelta), indId)} ${unitDelta} (${winner.relPct > 0 ? "+" : winner.relPct < 0 ? "\u2212" : ""}${Math.abs(winner.relPct).toFixed(2).replace(".", ",")}%)${povertyImproveNote}.`,
     keyFindings: [
       ...(explicitAssumption
         ? [
@@ -616,17 +697,17 @@ function buildLargestProvinceChangeResponse(
           ]
         : []),
       {
-        title: `Perbandingan Ketat ${changes.length} Provinsi Sebanding`,
+        title: `Perbandingan Ketat ${allChanges.length} Provinsi Sebanding`,
         detail:
           startYear <= 2023 && endYear >= 2024
             ? "6 provinsi wilayah Papua (BPS 91, 92, 94, 95, 96, 97) dikecualikan dari peringkat perubahan 2021–2025 karena perubahan batas pemekaran DOB Papua 2022."
-            : `Seluruh ${changes.length} provinsi dihitung langsung dari selisih ${endYear} − ${startYear}.`,
+            : `Seluruh ${allChanges.length} provinsi dihitung langsung dari selisih ${endYear} − ${startYear}.`,
         classification: "scope_boundary",
       },
     ],
     evidence,
     comparisonTable: {
-      caption: `5 Provinsi dengan Peningkatan ${def.shortLabel} Terbesar (${startYear}–${endYear})`,
+      caption: `${top5.length} Provinsi dengan ${captionWord} ${def.shortLabel} Terbesar (${startYear}–${endYear})`,
       columns: ["No", "Provinsi", String(startYear), String(endYear), `Δ Absolut (${unitDelta})`, "Δ Relatif (%)"],
       rows: top5.map((r, idx) => [
         `#${idx + 1}`,
@@ -638,12 +719,187 @@ function buildLargestProvinceChangeResponse(
       ]),
     },
     provenance: buildNationalProvenance([
-      `Perhitungan deterministik ${endYear} − ${startYear} pada ${changes.length} provinsi sebanding secara administratif.`,
+      `Perhitungan deterministik ${endYear} − ${startYear} pada ${allChanges.length} provinsi sebanding secara administratif.`,
     ]),
     followUpSuggestions: [
       `Bagaimana tren ${def.shortLabel} Indonesia dari 2021 sampai 2025?`,
       "Mengapa jumlah provinsi pada 2023 berbeda dengan 2024?",
       "5 provinsi termiskin?",
+    ],
+  };
+}
+
+function buildTopNProvinceRankingResponse(
+  indId: IndicatorId,
+  n: number,
+  sortOrder: "highest" | "lowest",
+  year: NationalMapYear,
+  explicitAssumption?: string
+): AiVerifiedResponse {
+  const def = INDICATOR_DEFINITIONS[indId];
+  const rows = (
+    year === 2025 ? getNationalIndicatorRanking(indId) : getNationalHistoricalRankings(year, indId)
+  ).filter((r): r is typeof r & { readonly value: number } => r.value !== null);
+
+  rows.sort((a, b) => (sortOrder === "highest" ? b.value - a.value : a.value - b.value));
+  const limit = Math.max(1, Math.min(rows.length, n));
+  const top = rows.slice(0, limit);
+  const orderLabel = sortOrder === "highest" ? "tertinggi" : "terendah";
+
+  const evidence: EvidenceItem[] =
+    year === 2025
+      ? top
+          .map((r) => makeEvidence(r.provinceBpsCode, r.provinceName, indId))
+          .filter((ev): ev is EvidenceItem => ev !== null)
+      : [];
+
+  return {
+    status: "ok",
+    capability: "regional_comparison",
+    mode: "deterministic_primary",
+    summary: `${explicitAssumption ? `${explicitAssumption} ` : ""}Berikut tepat ${top.length} provinsi dengan nilai ${def.shortLabel} ${orderLabel} di Indonesia tahun ${year} (cakupan ${rows.length} provinsi valid BPS RI): ${top.map((r, idx) => `${idx + 1}. ${r.provinceName} (${formatIndicatorValue(r.value, indId)})`).join(", ")}.`,
+    keyFindings: [
+      {
+        title: `${top.length} Provinsi ${def.shortLabel} ${orderLabel === "tertinggi" ? "Tertinggi" : "Terendah"} (${year})`,
+        detail: `Diurutkan secara deterministik dari nilai ${orderLabel === "tertinggi" ? "terbesar ke terkecil" : "terkecil ke terbesar"} pada level provinsi.`,
+        classification: "descriptive_fact",
+      },
+    ],
+    evidence,
+    comparisonTable: {
+      caption: `${top.length} Provinsi dengan ${def.shortLabel} ${orderLabel === "tertinggi" ? "Tertinggi" : "Terendah"} (${year})`,
+      columns: ["No", "Provinsi", "Kelompok Pulau", def.shortLabel],
+      rows: top.map((r, idx) => [
+        `#${idx + 1}`,
+        r.provinceName,
+        r.islandGroup,
+        formatIndicatorValue(r.value, indId),
+      ]),
+    },
+    provenance: buildNationalProvenance([
+      `Peringkat eksak ${top.length} provinsi untuk ${def.officialName} tahun ${year}.`,
+    ]),
+    followUpSuggestions: [
+      "5 provinsi termiskin?",
+      "Provinsi dengan kemiskinan di bawah 5 persen?",
+      "Bagaimana tren Indonesia dari 2021 sampai 2025?",
+    ],
+  };
+}
+
+function buildTopNRegencyRankingResponse(
+  indId: IndicatorId,
+  n: number,
+  level: "kabupaten" | "kota" | "kabupaten_kota",
+  sortOrder: "highest" | "lowest",
+  explicitAssumption?: string
+): AiVerifiedResponse {
+  const def = INDICATOR_DEFINITIONS[indId];
+  const levelLabel =
+    level === "kabupaten"
+      ? "kabupaten"
+      : level === "kota"
+        ? "kota"
+        : "kabupaten/kota";
+
+  const pool = REGENCY_2025_ITEMS.filter((item) => {
+    if (level === "kabupaten" && item.type !== "kabupaten") return false;
+    if (level === "kota" && item.type !== "kota") return false;
+    return item[indId] !== null;
+  });
+
+  pool.sort((a, b) => {
+    const va = a[indId]!;
+    const vb = b[indId]!;
+    return sortOrder === "highest" ? vb - va : va - vb;
+  });
+
+  const limit = Math.max(1, Math.min(pool.length, n));
+  const top = pool.slice(0, limit);
+  const orderLabel = sortOrder === "highest" ? "tertinggi" : "terendah";
+
+  return {
+    status: "ok",
+    capability: "regional_comparison",
+    mode: "deterministic_primary",
+    summary: `${explicitAssumption ? `${explicitAssumption} ` : ""}Berikut tepat ${top.length} ${levelLabel} dengan nilai ${def.shortLabel} ${orderLabel} di Indonesia tahun 2025 (dihitung dari ${pool.length} ${levelLabel} valid dalam basis data 514 kab/kota BPS RI): ${top.map((r, idx) => `${idx + 1}. ${r.name} (${r.provinceName}, ${formatIndicatorValue(r[indId], indId)})`).join(", ")}.`,
+    keyFindings: [
+      {
+        title: `Peringkat Level ${levelLabel.toUpperCase()} (Bukan Provinsi)`,
+        detail: `Seluruh ${top.length} hasil difilter ketat pada jenis wilayah '${levelLabel}' dari dataset 514 kabupaten/kota BPS 2025 (nilai null dikecualikan, tidak dianggap nol).`,
+        classification: "descriptive_fact",
+      },
+    ],
+    evidence: [],
+    comparisonTable: {
+      caption: `${top.length} ${levelLabel === "kabupaten" ? "Kabupaten" : levelLabel === "kota" ? "Kota" : "Kabupaten/Kota"} dengan ${def.shortLabel} ${orderLabel === "tertinggi" ? "Tertinggi" : "Terendah"} (2025)`,
+      columns: ["No", "Wilayah", "Provinsi", "Kode BPS", def.shortLabel],
+      rows: top.map((r, idx) => [
+        `#${idx + 1}`,
+        r.name,
+        r.provinceName,
+        r.bpsCode,
+        formatIndicatorValue(r[indId], indId),
+      ]),
+    },
+    provenance: buildNationalProvenance([
+      `Peringkat dihitung dari snapshot 2025 seluruh 514 kabupaten/kota ARUNIKA (sumber: BPS RI).`,
+    ]),
+    followUpSuggestions: [
+      "5 provinsi termiskin?",
+      "3 provinsi dengan pendidikan tertinggi?",
+      "Provinsi dengan kemiskinan di bawah 5 persen?",
+    ],
+  };
+}
+
+function buildCausalWhyRefusalResponse(
+  prov: NationalProvinceEntry,
+  indId: IndicatorId,
+  year: NationalMapYear
+): AiVerifiedResponse {
+  const def = INDICATOR_DEFINITIONS[indId];
+  const obs =
+    year === 2025
+      ? getNationalObservation2025(prov.bps_code, indId)
+      : getNationalObservationForYear(year, prov.bps_code, indId);
+  const val = obs?.value ?? null;
+  const rawPrec =
+    obs && "raw_value_precision" in obs ? obs.raw_value_precision : undefined;
+  const sourceTable =
+    obs && "source_table_name" in obs ? obs.source_table_name : "BPS RI";
+  const valText =
+    val !== null
+      ? `${def.shortLabel} Provinsi ${prov.name} (BPS ${prov.bps_code}) pada tahun ${year} tercatat sebesar ${formatIndicatorValue(val, indId, rawPrec)}`
+      : `data ${def.shortLabel} Provinsi ${prov.name} (BPS ${prov.bps_code}) pada tahun ${year} belum tersedia (bernilai null)`;
+  const evidence =
+    year === 2025 ? [makeEvidence(prov.bps_code, prov.name, indId)].filter((e): e is EvidenceItem => e !== null) : [];
+
+  return {
+    status: "ok",
+    capability: "data_assistant",
+    mode: "deterministic_primary",
+    summary: `Dataset ARUNIKA bersifat deskriptif dan tidak cukup untuk menentukan penyebab kondisi pembangunan (faktor ekonomi, geografis, maupun sosial tidak dapat disimpulkan dari peringkat atau korelasi). Secara deskriptif, ${valText} menurut data resmi BPS RI.`,
+    keyFindings: [
+      {
+        title: "Batas Kausalitas Data",
+        detail:
+          "ARUNIKA tidak menyimpulkan alasan atau penyebab mengapa suatu wilayah memiliki angka kemiskinan, RLS, atau UHH tertentu tanpa sumber penelitian primer khusus.",
+        classification: "scope_boundary",
+      },
+      {
+        title: `Data Deskriptif Tersedia (${year})`,
+        detail: `${valText}. Sumber: ${sourceTable}.`,
+        classification: "descriptive_fact",
+      },
+    ],
+    evidence,
+    provenance: buildNationalProvenance([
+      "Penjelasan batas kausalitas non-kausal ARUNIKA (tidak mengarang faktor penyebab).",
+    ]),
+    followUpSuggestions: [
+      `Bagaimana posisi ${prov.name} dibandingkan Indonesia pada 2025?`,
+      "Apa keterbatasan data ARUNIKA yang perlu diperhatikan?",
     ],
   };
 }
@@ -2299,8 +2555,9 @@ function buildProvinceTrendResponse(
     summary = `${prov.name} (BPS ${prov.bps_code}, Kemendagri ${prov.kemendagri_code}) merupakan provinsi induk yang terdampak pemekaran DOB Papua. Pada era pra-pemekaran (34 provinsi), ${def.shortLabel} tercatat ${formatIndicatorValue(p23?.value ?? null, indId, p23?.rawValuePrecision)} (2023), sedangkan pada era pasca-pemekaran (38 provinsi) tercatat ${formatIndicatorValue(p24?.value ?? null, indId, p24?.rawValuePrecision)} (2024) dan ${formatIndicatorValue(lastValid?.value ?? null, indId, lastValid?.rawValuePrecision)} (2025). Perbedaan antara 2023 dan 2024 tidak dapat ditafsirkan sebagai kenaikan/penurunan riil murni karena cakupan wilayahnya berbeda.`;
   } else if (firstValid && lastValid) {
     const delta = Number((lastValid.value! - firstValid.value!).toFixed(4));
+    const deltaWord = delta > 0 ? "meningkat" : delta < 0 ? "menurun" : "tidak berubah";
     const deltaStr = `${delta > 0 ? "+" : delta < 0 ? "\u2212" : ""}${formatIndicatorNumeric(Math.abs(delta), indId)} ${unitShort}`;
-    summary = `${def.shortLabel} Provinsi ${prov.name} (BPS ${prov.bps_code}) berubah dari ${formatIndicatorValue(firstValid.value, indId, firstValid.rawValuePrecision)} (${firstValid.year}) menjadi ${formatIndicatorValue(lastValid.value, indId, lastValid.rawValuePrecision)} (${lastValid.year}), atau perubahan sebesar ${deltaStr}.`;
+    summary = `${def.shortLabel} Provinsi ${prov.name} (BPS ${prov.bps_code}) ${deltaWord} dari ${formatIndicatorValue(firstValid.value, indId, firstValid.rawValuePrecision)} (${firstValid.year}) menjadi ${formatIndicatorValue(lastValid.value, indId, lastValid.rawValuePrecision)} (${lastValid.year}), atau perubahan sebesar ${deltaStr}.`;
   } else {
     summary = `Data historis ${def.shortLabel} untuk ${prov.name} belum lengkap pada periode yang diminta.`;
   }
@@ -2688,6 +2945,89 @@ export function tryHandleNationalQuery(
     return buildUnsupportedIndicatorResponse(unknownIndexMatch[1]!);
   }
 
+  // 1a. Shared Tahap 1 resolver guard (ambiguous / unknown non-Lampung regions)
+  const sharedResolved = resolveRegionAndIndicator(raw);
+  if (
+    sharedResolved.status === "ambiguous" &&
+    !isLampungRegencyQuery(q) &&
+    !/(banding|perbanding|selisih)/i.test(q)
+  ) {
+    return {
+      status: "clarification_required",
+      capability: null,
+      mode: "clarification",
+      summary: buildResolverClarificationMessage(sharedResolved),
+      keyFindings: [],
+      evidence: [],
+      provenance: buildNationalProvenance([
+        "Resolver wilayah bersama mendeteksi nama kabupaten/kota yang ambigu tanpa memilih otomatis.",
+      ]),
+      followUpSuggestions: sharedResolved.candidates.map(
+        (c) => `Berapa kemiskinan ${c.officialName} tahun 2025?`
+      ),
+    };
+  }
+  if (sharedResolved.status === "not_found" && !isLampungRegencyQuery(q)) {
+    return {
+      status: "out_of_scope",
+      capability: null,
+      mode: "scope_refusal",
+      summary: buildResolverClarificationMessage(sharedResolved),
+      keyFindings: [],
+      evidence: [],
+      provenance: buildNationalProvenance([
+        "Resolver wilayah bersama menolak nama wilayah tidak dikenal tanpa fallback ke Lampung.",
+      ]),
+      followUpSuggestions: [
+        "Berapa kemiskinan Kota Surabaya tahun 2025?",
+        "Berapa kemiskinan Provinsi Jawa Barat tahun 2025?",
+      ],
+    };
+  }
+  if (
+    (sharedResolved.status === "resolved" ||
+      sharedResolved.status === "missing_year") &&
+    sharedResolved.region.kind !== "province" &&
+    sharedResolved.region.parentProvinceBpsCode !== "18"
+  ) {
+    const r = sharedResolved.region;
+    const kindLabel = r.kind === "city" ? "kota" : "kabupaten";
+    return {
+      status: "out_of_scope",
+      capability: null,
+      mode: "scope_refusal",
+      summary: `Wilayah ${r.officialName} (BPS ${r.bpsCode}, ${r.parentProvinceName}) teridentifikasi sebagai ${kindLabel}. Asisten utama saat ini belum memuat rincian statistik tingkat kabupaten/kota di luar Lampung — data ${r.officialName} dapat ditelusuri di halaman Peta & Data Kabupaten/Kota (/peta-interaktif/?prov=${r.parentProvinceBpsCode}).`,
+      keyFindings: [],
+      evidence: [],
+      provenance: buildNationalProvenance([
+        "Mencegah fallback ke Lampung atau substitusi angka provinsi induk untuk pertanyaan kab/kota non-Lampung.",
+      ]),
+      followUpSuggestions: [
+        `Berapa ${sharedResolved.indicator.id === "kemiskinan" ? "kemiskinan" : sharedResolved.indicator.id} Provinsi ${r.parentProvinceName} tahun 2025?`,
+      ],
+    };
+  }
+  if (
+    sharedResolved.status === "unknown_indicator" &&
+    sharedResolved.region.kind !== "province" &&
+    sharedResolved.region.parentProvinceBpsCode !== "18"
+  ) {
+    return {
+      status: "clarification_required",
+      capability: null,
+      mode: "clarification",
+      summary: buildResolverClarificationMessage(sharedResolved),
+      keyFindings: [],
+      evidence: [],
+      provenance: buildNationalProvenance([
+        "Pertanyaan tanpa indikator tidak otomatis dipetakan ke kemiskinan maupun Lampung.",
+      ]),
+      followUpSuggestions: [
+        `Berapa kemiskinan ${sharedResolved.region.officialName} tahun 2025?`,
+      ],
+    };
+  }
+
   // 1b. Statistical & methodological reasoning explainers (C3, C5, C6)
   if (
     /(korelasi|hubungan).*(nasional|indonesia|agregat|antarprovinsi).*(diterapkan|berlaku|tiap provinsi|setiap provinsi|masing-masing provinsi)/i.test(
@@ -3042,7 +3382,67 @@ export function tryHandleNationalQuery(
     return buildLargestChangeIndicatorResponse(matchedProvs[0]!);
   }
 
-  // 2d. Specific Top-N poorest provinces & numeric threshold filter & largest province increase
+  // 2d. Specific Top-N kabupaten/kota OR Top-N provinsi rankings, threshold filters, causal-why & direction-aware trend change
+  const regencyRankMatch = q.match(
+    /(?:top\s*)?(\d+)?\s*(kabupaten\/kota|kab\/kota|kabupaten|kota)\b.*?(tertinggi|terendah|terbaik|terburuk|termiskin|\bmiskin\b)/i
+  );
+  if (regencyRankMatch && !/(lampung)/i.test(q)) {
+    const requestedYr = detectedYears[0] ?? carriedYear ?? 2025;
+    if (requestedYr !== 2025) {
+      return {
+        status: "out_of_scope",
+        capability: null,
+        mode: "scope_refusal",
+        summary: `Ranking tingkat kabupaten/kota nasional pada asisten utama saat ini hanya tersedia untuk snapshot tahun 2025 (bukan ${requestedYr}). ARUNIKA tidak menggunakan angka 2025 untuk menjawab pertanyaan tahun ${requestedYr}. Untuk menelusuri data historis ${requestedYr} per provinsi, buka halaman Peta & Data Kabupaten/Kota (/peta-interaktif/).`,
+        keyFindings: [],
+        evidence: [],
+        provenance: buildNationalProvenance([
+          `Guard tahun historis mencegah substitusi snapshot 2025 pada ranking kab/kota tahun ${requestedYr}.`,
+        ]),
+        followUpSuggestions: [
+          "10 kabupaten termiskin di Indonesia tahun 2025?",
+          `5 provinsi termiskin tahun ${requestedYr}?`,
+        ],
+      };
+    }
+    const rawLevel = regencyRankMatch[2]!.toLowerCase();
+    const level: "kabupaten" | "kota" | "kabupaten_kota" =
+      rawLevel === "kabupaten" ? "kabupaten" : rawLevel === "kota" ? "kota" : "kabupaten_kota";
+    const n = regencyRankMatch[1] ? Number(regencyRankMatch[1]) : 5;
+    const indId: IndicatorId = effectiveIndicators[0] ?? "kemiskinan";
+    const sortOrder: "highest" | "lowest" =
+      /\bterendah\b/i.test(q) ||
+      (/\bterbaik\b/i.test(q) && indId === "kemiskinan") ||
+      (/\bterburuk\b/i.test(q) && indId !== "kemiskinan")
+        ? "lowest"
+        : "highest";
+    const explicitAssumption =
+      /pendidikan/i.test(q) && !/\brls\b|rata-rata lama sekolah/i.test(q)
+        ? "Catatan asumsi: istilah 'pendidikan' pada data ARUNIKA merujuk ke Rata-rata Lama Sekolah (RLS Metode Baru, usia 25+)."
+        : undefined;
+    return buildTopNRegencyRankingResponse(indId, n, level, sortOrder, explicitAssumption);
+  }
+
+  const provRankMatch = q.match(
+    /(?:top\s*)?(\d+)\s+provinsi\b.*?(tertinggi|terendah|terbaik|terburuk|termiskin|\bmiskin\b)/i
+  );
+  if (provRankMatch && !/(di\s+bawah|di\s+atas|kurang\s+dari|lebih\s+dari)/i.test(q)) {
+    const n = Number(provRankMatch[1]);
+    const indId: IndicatorId = effectiveIndicators[0] ?? "kemiskinan";
+    const sortOrder: "highest" | "lowest" =
+      /\bterendah\b/i.test(q) ||
+      (/\bterbaik\b/i.test(q) && indId === "kemiskinan") ||
+      (/\bterburuk\b/i.test(q) && indId !== "kemiskinan")
+        ? "lowest"
+        : "highest";
+    const validYr = detectedYears.find(isNationalMapYear) ?? carriedYear ?? 2025;
+    const explicitAssumption =
+      /pendidikan/i.test(q) && !/\brls\b|rata-rata lama sekolah/i.test(q)
+        ? "Catatan asumsi: istilah 'pendidikan' pada data ARUNIKA merujuk ke Rata-rata Lama Sekolah (RLS Metode Baru, usia 25+)."
+        : undefined;
+    return buildTopNProvinceRankingResponse(indId, n, sortOrder, validYr, explicitAssumption);
+  }
+
   const topPoorestMatch = q.match(
     /(?:top\s*)?(\d+)\s+provinsi\s+(?:paling\s+)?(termiskin|miskin|kemiskinan\s+tertinggi)/i
   );
@@ -3078,9 +3478,13 @@ export function tryHandleNationalQuery(
   }
 
   if (
-    /provinsi\s+mana/i.test(q) &&
-    /(paling|terbesar).*(meningkat|naik|membaik|berubah|turun)/i.test(q) &&
-    /(pendidikan|rls|sekolah|kemiskinan|miskin|uhh|kesehatan|harapan hidup)/i.test(q)
+    /provinsi/i.test(q) &&
+    /(tidak\s+(?:turun|menurun)|penurunan|turun|menurun|peningkatan|meningkat|kenaikan|naik|membaik|perubahan|berubah)/i.test(q) &&
+    /(terbesar|tertinggi|terkecil|terendah|paling\s+(?:besar|tinggi|cepat|signifikan|turun|naik|menurun|meningkat)|mana|tidak\s+(?:turun|menurun))/i.test(q) &&
+    /(pendidikan|rls|sekolah|kemiskinan|miskin|uhh|kesehatan|harapan hidup)/i.test(q) &&
+    !/seluruh\s+provinsi\s+mengalami\s+penurunan/i.test(q) &&
+    !/rata-rata\s+nasional|agregat\s+indonesia/i.test(q) &&
+    matchedProvs.length === 0
   ) {
     const indId: IndicatorId =
       effectiveIndicators[0] ??
@@ -3095,11 +3499,34 @@ export function tryHandleNationalQuery(
         : undefined;
     const startYr = detectedYears.find(isNationalMapYear) ?? 2021;
     const endYr = detectedYears.filter(isNationalMapYear).slice(-1)[0] ?? 2025;
+    const direction: "increase" | "decrease" | "not_decrease" | "improve" = /tidak\s+(?:turun|menurun)/i.test(q)
+      ? "not_decrease"
+      : /(penurunan|turun|menurun)/i.test(q)
+        ? "decrease"
+        : /(peningkatan|meningkat|kenaikan|naik)/i.test(q)
+          ? "increase"
+          : "improve";
     return buildLargestProvinceChangeResponse(
       indId,
       (startYr === endYr ? 2021 : Math.min(startYr, endYr)) as NationalMapYear,
       (startYr === endYr ? 2025 : Math.max(startYr, endYr)) as NationalMapYear,
-      explicitAssumption
+      explicitAssumption,
+      direction
+    );
+  }
+
+  // Causal-why question refusal (P0-E: never return ranking/comparison as a causal answer)
+  if (
+    matchedProvs.length === 1 &&
+    /(kenapa|mengapa|apa penyebab|faktor penyebab|\bsebab\b)/i.test(q) &&
+    /(miskin|kemiskinan|rls|pendidikan|uhh|kesehatan|rendah|tinggi|buruk|tertinggal)/i.test(q) &&
+    !/(tidak memiliki|belum punya|tidak punya|memiliki data|punya data|tidak ada|kosong|null|hilang|belum tersedia|beda|berbeda|pemekaran|dob)/i.test(q)
+  ) {
+    const validYr = detectedYears.find(isNationalMapYear) ?? carriedYear ?? 2025;
+    return buildCausalWhyRefusalResponse(
+      matchedProvs[0]!,
+      effectiveIndicators[0] ?? "kemiskinan",
+      validYr
     );
   }
 
