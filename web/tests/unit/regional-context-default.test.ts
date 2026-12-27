@@ -22,14 +22,16 @@ const TEST_ENV = {
   AI_ALLOWED_ORIGINS: "https://arunika-id.pages.dev",
 };
 
-function makeApiRequest(message: string, pathname = "/") {
+function makeApiRequest(message: string, pathname?: string) {
   return new Request("https://arunika-id.pages.dev/api/ai", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Origin: "https://arunika-id.pages.dev",
     },
-    body: JSON.stringify({ message, pageContext: { pathname } }),
+    body: JSON.stringify(
+      pathname === undefined ? { message } : { message, pageContext: { pathname } }
+    ),
   });
 }
 
@@ -62,6 +64,50 @@ describe("Regional Context Resolution & Follow-up Fix", () => {
       expect(body.status).toBe("clarification_required");
       expect(body.summary.toLowerCase()).toContain("wilayah");
       expect(body.summary).not.toContain("10,00%");
+    });
+
+    it("fails closed when /api/ai is called without pageContext", async () => {
+      // Unscoped indicator query without pageContext -> clarification_required
+      const unscopedRes = await handleAiRequest(
+        makeApiRequest("berapa tingkat kemiskinan 2025?"),
+        TEST_ENV
+      );
+      const unscopedBody = (await unscopedRes.json()) as { status: string; summary: string };
+      expect(unscopedBody.status).toBe("clarification_required");
+      expect(unscopedBody.summary.toLowerCase()).toContain("wilayah");
+      expect(unscopedBody.summary).not.toContain("10,00%");
+
+      // Unknown regions (Hogwarts, Narnia) without pageContext -> no Lampung data
+      for (const q of ["kemiskinan Hogwarts", "di Narnia orang miskinnya banyak gak?"]) {
+        const res = await handleAiRequest(makeApiRequest(q), TEST_ENV);
+        const body = (await res.json()) as { status: string; summary: string };
+        expect(body.status).toBe("out_of_scope");
+        expect(body.summary).not.toContain("10,00%");
+        expect(body.summary).not.toContain("10,93%");
+        expect(body.summary.toLowerCase()).not.toContain("lampung");
+      }
+
+      // Explicit Lampung regency (Pesawaran) without pageContext -> still works
+      const pswRes = await handleAiRequest(
+        makeApiRequest("berapa kemiskinan di Pesawaran?"),
+        TEST_ENV
+      );
+      const pswBody = (await pswRes.json()) as { status: string; summary: string };
+      expect(pswBody.status).toBe("ok");
+      expect(pswBody.summary).toContain("Pesawaran");
+      expect(pswBody.summary).toContain("10,93");
+
+      // Non-Lampung region without pageContext -> redirected to national scope, not Lampung data
+      const sbyRes = await handleAiRequest(
+        makeApiRequest("berapa kemiskinan di Kota Surabaya 2025?"),
+        TEST_ENV
+      );
+      const sbyBody = (await sbyRes.json()) as { status: string; summary: string };
+      expect(sbyBody.status).toBe("out_of_scope");
+      expect(sbyBody.summary).toContain("KOTA SURABAYA");
+      expect(sbyBody.summary).toContain("3578");
+      expect(sbyBody.summary).not.toContain("10,00%");
+      expect(sbyBody.summary).not.toContain("10,93%");
     });
   });
 

@@ -1014,8 +1014,14 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       ];
 
       for (const spec of llmSpecs) {
-        // Mode A: Deterministic Fallback (no API key)
-        const detRes = await handleAiRequest(makePostRequest({ message: spec.q }), {});
+        // Mode A: Deterministic Fallback (no API key; explicit Lampung dedicated page scope)
+        const detRes = await handleAiRequest(
+          makePostRequest({
+            message: spec.q,
+            pageContext: { pathname: "/analisis-data/" },
+          }),
+          {}
+        );
         expect(detRes.status).toBe(200);
         const detBody = (await detRes.json()) as AiVerifiedResponse;
         expect(detBody.status, `Fallback ${spec.q}`).toBe("ok");
@@ -1092,7 +1098,10 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
         );
 
         const llmRes = await handleAiRequest(
-          makePostRequest({ message: spec.q }),
+          makePostRequest({
+            message: spec.q,
+            pageContext: { pathname: "/analisis-data/" },
+          }),
           { GEMINI_API_KEY: FAKE_GEMINI_KEY },
           { fetchImpl: fetchMock }
         );
@@ -1120,7 +1129,10 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       expect(spyZero).not.toHaveBeenCalled();
 
       const missingIndRes = await handleAiRequest(
-        makePostRequest({ message: "Wilayah mana yang paling tinggi?" }),
+        makePostRequest({
+          message: "Wilayah mana yang paling tinggi?",
+          pageContext: { pathname: "/analisis-data/" },
+        }),
         { GEMINI_API_KEY: FAKE_GEMINI_KEY },
         { fetchImpl: spyZero }
       );
@@ -1196,6 +1208,7 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
         const res = await handleAiRequest(
           makePostRequest({
             message: "Wilayah mana yang kemiskinannya tertinggi tahun 2025?",
+            pageContext: { pathname: "/analisis-data/" },
           }),
           { GEMINI_API_KEY: FAKE_GEMINI_KEY, GROQ_API_KEY: FAKE_GROQ_KEY },
           { fetchImpl: spuriousClarificationFetch }

@@ -206,13 +206,18 @@ export async function handleAiRequest(
 
     // 4b. Shared Tahap 1 resolver guard (prevents Lampung fallback for non-Lampung, ambiguous, unknown, unsupported, or unavailable requests)
     const sharedResolved = resolveRegionAndIndicator(message);
-    const isNonLampungResolved =
+    const isLampungResolved =
       (sharedResolved.status === "resolved" ||
         sharedResolved.status === "unknown_indicator" ||
         sharedResolved.status === "missing_year") &&
       (sharedResolved.region.kind === "province"
-        ? sharedResolved.region.bpsCode !== "18"
-        : sharedResolved.region.parentProvinceBpsCode !== "18");
+        ? sharedResolved.region.bpsCode === "18"
+        : sharedResolved.region.parentProvinceBpsCode === "18");
+    const isNonLampungResolved =
+      (sharedResolved.status === "resolved" ||
+        sharedResolved.status === "unknown_indicator" ||
+        sharedResolved.status === "missing_year") &&
+      !isLampungResolved;
 
     const isLampungDedicatedPage = Boolean(
       pageContext?.pathname &&
@@ -222,20 +227,32 @@ export async function handleAiRequest(
     );
     const hasExplicitLampungMention = /\blampung\b/i.test(message);
 
+    // Fail-closed regional scope provenance: Lampung is ONLY allowed when the user
+    // explicitly mentions Lampung, the resolver matches Provinsi Lampung (18) or one
+    // of its 15 kabupaten/kota, or pageContext.pathname explicitly identifies a
+    // dedicated Lampung page. Missing pathname is NEVER treated as a Lampung page.
+    const hasLampungScope =
+      hasExplicitLampungMention || isLampungResolved || isLampungDedicatedPage;
+
     const isNationalAggregate =
       sharedResolved.status === "needs_clarification" &&
       isNationalAggregateIntent(message, pageContext?.pathname);
 
-    // Explicit regional scope rule: on non-Lampung pages (when pathname is explicitly known
-    // and not a Lampung-dedicated page), never default to Lampung when no region was identified.
-    const isExplicitNonLampungPage = Boolean(
-      pageContext?.pathname && !isLampungDedicatedPage
-    );
     const isUnscopedMissingRegion =
       sharedResolved.status === "needs_clarification" &&
-      isExplicitNonLampungPage &&
-      !hasExplicitLampungMention &&
+      !hasLampungScope &&
       !isNationalAggregate;
+
+    if (isUnscopedMissingRegion) {
+      const preRoute = routeUserQuery(message, pageContext);
+      if (preRoute.status === "greeting" || preRoute.status === "out_of_scope") {
+        const boundaryResponse = narrateRouteBoundary(preRoute);
+        return jsonResponse(boundaryResponse, 200, env, {
+          "X-Lampung-AI-Mode": boundaryResponse.mode,
+          "X-Lampung-AI-Provider": "deterministic",
+        });
+      }
+    }
 
     if (
       sharedResolved.status === "ambiguous" ||
