@@ -237,7 +237,7 @@ Static-only hosts can serve `web/out/` directly; `/api/ai` requires Cloudflare P
 
 ## License
 
-- **Source code:** ARUNIKA's original source code is licensed under the **MIT License** — see [`LICENSE`](LICENSE) (`Copyright (c) 2026 Tim Trio Ombak, Universitas Teknokrat Indonesia`).
+- **Source code:** ARUNIKA's original source code is licensed under the **MIT License** — see [`LICENSE`](LICENSE) (`Copyright (c) 2026 Tim baru ngerjain h-2, Universitas Teknokrat Indonesia`).
 - **Statistical data (NOT covered by MIT):** All statistical observations remain the property of **Badan Pusat Statistik (BPS) RI** and **BPS Provinsi Lampung** and are subject to BPS terms of use (`https://www.bps.go.id/id/term-of-use`).
 - **Community GeoJSON (separate MIT license):** `web/public/geojson/indonesia_38_provinces_2025.geojson` originates from [`denyherianto/indonesia-geojson-topojson-maps-with-38-provinces`](https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces) under its own upstream MIT license (`data/raw/national/indonesia_38_provinces_LICENSE.txt`).
 - **Decorative AI imagery (NOT covered by MIT):** The three active editorial hero images (`arunika-bright-archipelago.webp`, `arunika-bright-civic.webp`, `arunika-hero-indonesia.webp`, and their `.jpg` originals carrying `C2PA`/`JUMBF`/`Google` metadata) are AI-generated illustrations subject to the generator's terms of service, used solely as non-evidentiary visual backdrops.

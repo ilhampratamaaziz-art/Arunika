@@ -1183,7 +1183,7 @@ export default function MetodologiPage() {
                   Nama Tim
                 </dt>
                 <dd className="mt-1 font-heading text-base font-extrabold text-li-navy">
-                  Tim Trio Ombak
+                  Tim baru ngerjain h-2
                 </dd>
               </div>
               <div className="rounded-xl border border-li-border bg-li-surface-muted px-4 py-3">

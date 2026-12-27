@@ -980,14 +980,14 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     );
     expect(analisisInsightOpenDetails).toBe(0);
 
-    // Metodologi page: preserves AI Assistance Disclosure & Tim Trio Ombak while removing subtema/lomba label
+    // Metodologi page: preserves AI Assistance Disclosure & Tim baru ngerjain h-2 while removing subtema/lomba label
     await page.goto("/metodologi/", { waitUntil: "networkidle" });
     await dismissOpeningWelcomeIfActive(page);
     await expect(page.getByText(/Subtema:/i)).toHaveCount(0);
     await expect(page.getByText(/Challenge/i)).toHaveCount(0);
     await expect(page.locator("#ai-disclosure").getByText("Gemini (Google Antigravity)")).toBeVisible();
     await expect(page.locator("#ai-disclosure").getByText("Claude (Anthropic)")).toBeVisible();
-    await expect(page.locator("#tim-pengembang").getByText("Tim Trio Ombak")).toBeVisible();
+    await expect(page.locator("#tim-pengembang").getByText("Tim baru ngerjain h-2")).toBeVisible();
     await expect(page.locator("#tim-pengembang").getByText("Universitas Teknokrat Indonesia")).toBeVisible();
   });
 
