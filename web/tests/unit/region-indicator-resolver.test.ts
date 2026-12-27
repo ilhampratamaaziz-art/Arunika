@@ -209,4 +209,38 @@ describe("Tahap 1 — Shared Region & Indicator Resolver (TDD)", () => {
       expect(res.availableYears).toEqual([2021, 2022, 2023, 2024, 2025]);
     }
   });
+
+  it("20. handles Bug A/B/C QA regressions (comparison unknown, compound explicit unknown, superlative -nya)", () => {
+    // Bug A: comparison with two unknown regions -> not_found (no catalog region needed)
+    const hogNarnia = resolveRegionAndIndicator("Bandingkan Hogwarts dengan Narnia");
+    expect(hogNarnia.status).toBe("not_found");
+
+    // Bug B: valid explicit cue followed by comparison + unknown explicit cue -> not_found
+    const metroFiktif = resolveRegionAndIndicator("Kemiskinan Kota Metro dibandingkan Kabupaten Fiktif");
+    expect(metroFiktif.status).toBe("not_found");
+
+    // Mixed valid + unknown variants
+    expect(resolveRegionAndIndicator("Kemiskinan Pesawaran dan Kota Atlantis").status).toBe("not_found");
+    expect(resolveRegionAndIndicator("Bandingkan Bandar Lampung dengan Hogwarts").status).toBe("not_found");
+    expect(resolveRegionAndIndicator("RLS Jawa Barat dan Provinsi Wakanda").status).toBe("not_found");
+
+    // Bug C: superlatives with -nya suffix must NOT trigger false positive not_found
+    for (const q of [
+      "Kabupaten termiskinnya apa?",
+      "Kabupaten tertingginya apa?",
+      "Kabupaten terendahnya apa?",
+      "Provinsi termiskinnya apa?",
+      "Kabupaten terbesar apa?",
+    ]) {
+      expect(resolveRegionAndIndicator(q).status, `superlative "${q}"`).not.toBe("not_found");
+    }
+
+    // Valid anomaly check: both Pesawaran & Bandar Lampung are valid, missing indicator -> unknown_indicator
+    const validCmp = resolveRegionAndIndicator("Bandingkan Pesawaran dengan Bandar Lampung");
+    expect(validCmp.status).toBe("unknown_indicator");
+    expect(resolveRegionAndIndicator("Kemiskinan Pesawaran sebelum dan sesudah pemekaran").status).toBe("missing_year");
+    expect(resolveRegionAndIndicator("Kemiskinan Kota Metro dan Kabupaten Pringsewu").status).toBe("missing_year");
+    expect(resolveRegionAndIndicator("RLS Jawa Barat dibandingkan Jawa Tengah").status).toBe("missing_year");
+    expect(resolveRegionAndIndicator("10 provinsi dengan kemiskinan tertinggi tahun 2025").status).toBe("needs_clarification");
+  });
 });

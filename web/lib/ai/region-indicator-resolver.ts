@@ -481,6 +481,13 @@ const NON_PLACE_WORDS = new Set<string>([
   "termiskin",
   "terbaik",
   "terburuk",
+  "tertingginya",
+  "terendahnya",
+  "termiskinnya",
+  "terbaiknya",
+  "terburuknya",
+  "terbesarnya",
+  "terkecilnya",
   "termaju",
   "maju",
   "terkaya",
@@ -702,6 +709,7 @@ function extractUnknownRegionInCompoundQuery(q: string): string | null {
     "sekarang", "terbaru", "awal", "akhir", "sebelumnya", "terakhir", "lain", "lainnya",
     "sebelum", "sesudah", "setelah", "pemekaran", "ekspansi", "lalu", "berikut",
     "termiskinnya", "tertingginya", "terendahnya", "terbesarnya", "terkecilnya",
+    "kesalahan", "outlier", "pencilan", "iqr", "valid", "invalid", "bps", "salah", "benar", "anomali", "error",
     "versus", "serta", "maupun", "seperti", "misalnya", "dibanding", "dibandingkan",
   ]);
 
@@ -727,7 +735,10 @@ function extractUnknownRegionInCompoundQuery(q: string): string | null {
   };
 
   // 1. Scan ALL explicit prefixed region cues ("kota X", "kabupaten X", "kab X", "provinsi X")
-  const explicitCueRe = /\b(kota|kabupaten|kab|provinsi)\s+([a-z]+(?:\s+[a-z]+){0,3})\b/gi;
+  // Stop before delimiters or another region prefix so "Kota Metro dibandingkan Kabupaten Fiktif"
+  // produces two separate matches instead of swallowing the second cue into match 1.
+  const explicitCueRe =
+    /\b(kota|kabupaten|kab|provinsi)\s+([a-z]+(?:\s+(?!(?:kota|kabupaten|kab|provinsi|dan|dengan|vs|versus|dibanding|dibandingkan|serta|maupun)\b)[a-z]+){0,2})\b/gi;
   for (const m of q.matchAll(explicitCueRe)) {
     const prefix = m[1]?.toLowerCase() ?? "";
     const rawWords = (m[2] ?? "").toLowerCase().split(/\s+/).filter(Boolean);
@@ -836,8 +847,11 @@ function detectRegion(rawNormalized: string, options: ResolveOptions): RegionDet
     }
   }
 
-  // 5. Explicit unknown place cue (e.g., "Kota Atlantis", "Kabupaten Fiktif")
-  const unknownCue = extractExplicitUnknownCue(rawNormalized) ?? extractBareUnknownAfterIndicator(rawNormalized);
+  // 5. Explicit unknown place cue (e.g., "Kota Atlantis", "Kabupaten Fiktif") or comparison unknown
+  const unknownCue =
+    extractExplicitUnknownCue(rawNormalized) ??
+    extractUnknownRegionInCompoundQuery(rawNormalized) ??
+    extractBareUnknownAfterIndicator(rawNormalized);
   if (unknownCue) {
     return { kind: "not_found", unmatchedTerm: unknownCue };
   }
